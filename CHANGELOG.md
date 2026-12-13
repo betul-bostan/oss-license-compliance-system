@@ -1,12 +1,13 @@
 # Değişiklik Günlüğü
 
-- RES-005 SPDX ve OSI araştırması, ifade analizi ve kavramsal lisans normalizasyonu.
 Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yaklaşımı teknoloji ve yayın stratejisi belirlendiğinde kesinleştirilecektir.
 
 ## [Unreleased]
 
 ### Added
 
+- RES-006 OpenChain araştırması, ISO/IEC 5230 madde eşleştirmesi ve kavramsal yönetişim akışı.
+- RES-005 SPDX ve OSI araştırması, ifade analizi ve kavramsal lisans normalizasyonu.
 - RES-004 yönlü lisans uyumluluğu araştırması, örnek matris ve kavramsal kurallar.
 - RES-003 lisans aileleri araştırması, özellik matrisi ve kavramsal bilgi tabanı.
 - GNU, FSF, Linux ve GNU lisans ailesi araştırması (RES-002).

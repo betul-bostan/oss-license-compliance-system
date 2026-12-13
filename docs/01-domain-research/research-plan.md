@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.5 |
+| Sürüm | 0.1.6 |
 | Durum | Aktif |
 | Oluşturulma / güncellenme tarihi | 2026-12-13 |
 
@@ -22,7 +22,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 incelemeye hazır. RES-006–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007–RES-009 planlandı.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -62,7 +62,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-005 — SPDX ve OSI
 
-[RES-005 çıktıları](spdx-and-osi.md) incelemeye hazır. Kullanıcı incelemesi bekleniyor.
+[RES-005 çıktıları](spdx-and-osi.md). RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı.
 
 - **Araştırma soruları:** SPDX lisans kimlikleri ve ifadeleri nasıl yapılandırılır? OSI onayı neyi ifade eder ve neyi ifade etmez? Bu yapıların analiz sistemindeki olası rolleri nelerdir?
 - **Yöntem:** Güncel resmî belirtim, şema, liste ve kurum açıklamalarını incelemek; örnek ifadeleri resmî kurallarla doğrulamak.
@@ -71,6 +71,8 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 - **Tamamlanma kriterleri:** Sürüm bilgileri kaydedilmiş; örnekler resmî belirtime uygun; kurum rolleri yanlış eşdeğerlenmemiş.
 
 ## RES-006 — OpenChain ve OSS Governance
+
+[RES-006 çıktıları](openchain-and-governance.md) incelemeye hazır. Kullanıcı incelemesi bekleniyor.
 
 - **Araştırma soruları:** OSS Governance hangi politika ve süreçleri kapsar? OpenChain standartları hangi uyumluluk süreçlerini tanımlar? Sistem çıktıları yönetişim süreçlerini nasıl destekleyebilir?
 - **Yöntem:** OpenChain ve ilişkili standart belgelerini incelemek; süreçleri proje MVP'siyle ilişkilendirmeden önce kapsam sınırlarını analiz etmek.
@@ -122,3 +124,4 @@ RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yü
 | 0.1.3 | 2026-12-13 | RES-003 çıktıları incelemeye sunuldu. |
 | 0.1.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
 | 0.1.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
+| 0.1.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |

@@ -22,7 +22,7 @@ Teknoloji yığını ve ayrıntılı kapsam henüz kesinleştirilmemiştir.
 
 ## Mevcut aşama
 
-Aşama 01 devam ediyor. [RES-005 SPDX ve OSI araştırması](docs/01-domain-research/spdx-and-osi.md) kullanıcı incelemesini bekliyor.
+Aşama 01 devam ediyor. [RES-006 OpenChain ve OSS Governance araştırması](docs/01-domain-research/openchain-and-governance.md) kullanıcı incelemesini bekliyor.
 
 ## Dokümantasyon
 

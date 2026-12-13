@@ -3,22 +3,22 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.5 |
+| Sürüm | 0.2.6 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.5 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.6 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.5 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.6 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.0 | Başlangıç taslağı | 00–03 |
-| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.5 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.5 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.5 | Aktif | Tümü |
+| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.6 | Aktif taslak | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.6 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.6 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.5 | Aktif | Tümü |
-| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.5 | Aktif | 01 |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.6 | Aktif | Tümü |
+| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.6 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-003 | `docs/01-domain-research/license-taxonomy.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -27,9 +27,12 @@
 | RES-004 | `docs/01-domain-research/license-compatibility.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-MTX-004 | `docs/01-domain-research/license-compatibility-matrix.md` | 0.1 | İncelemeye hazır | 01 |
 | RES-RUL-004 | `docs/01-domain-research/compatibility-rules-concept.md` | 0.1 | İncelemeye hazır | 01 |
-| RES-005 | `docs/01-domain-research/spdx-and-osi.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-005 | `docs/01-domain-research/spdx-and-osi.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-EXP-005 | `docs/01-domain-research/spdx-expression-analysis.md` | 0.1 | İncelemeye hazır | 01 |
 | RES-NRM-005 | `docs/01-domain-research/license-normalization-concept.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-006 | `docs/01-domain-research/openchain-and-governance.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-MAP-006 | `docs/01-domain-research/openchain-requirements-mapping.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-WFL-006 | `docs/01-domain-research/governance-workflow-concept.md` | 0.1 | İncelemeye hazır | 01 |
 | DIR-BEN-001 | `docs/02-benchmark/README.md` | 0.1.0 | Yer tutucu | 02 |
 | DIR-REQ-001 | `docs/03-requirements/README.md` | 0.1.0 | Yer tutucu | 04 |
 | DIR-ARC-001 | `docs/04-architecture/README.md` | 0.1.0 | Yer tutucu | 05 |
@@ -54,3 +57,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.3 | 2026-12-13 | RES-003 çıktıları incelemeye sunuldu. |
 | 0.2.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
 | 0.2.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
+| 0.2.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
