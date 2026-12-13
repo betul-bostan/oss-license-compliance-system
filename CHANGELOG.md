@@ -1,5 +1,7 @@
 # Değişiklik Günlüğü
 
+- RES-003 lisans aileleri araştırması, özellik matrisi ve kavramsal bilgi tabanı.
+
 Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yaklaşımı teknoloji ve yayın stratejisi belirlendiğinde kesinleştirilecektir.
 
 ## [Unreleased]

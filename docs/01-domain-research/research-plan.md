@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.2 |
+| Sürüm | 0.1.3 |
 | Durum | Aktif |
 | Oluşturulma / güncellenme tarihi | 2026-12-13 |
 
@@ -22,7 +22,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 incelemeye hazır. RES-003–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 incelemeye hazır ve kullanıcı incelemesi bekleniyor. RES-004–RES-009 planlandı.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -32,7 +32,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-002 — GNU, FSF ve Linux
 
-[RES-002 araştırması](gnu-fsf-linux.md) incelemeye hazır.
+[RES-002 araştırması](gnu-fsf-linux.md). RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı.
 
 - **Araştırma soruları:** GNU ve FSF'nin özgür yazılım hareketindeki rolleri nelerdir? Linux çekirdeği ile GNU projesinin ilişkisi nasıl açıklanmalıdır? Tarihsel gelişim lisans yaklaşımını nasıl etkilemiştir?
 - **Yöntem:** Kurumların resmî tarihçelerini ve proje belgelerini kronolojik olarak incelemek; akademik/tarihsel kaynaklarla çapraz doğrulamak.
@@ -41,6 +41,8 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 - **Tamamlanma kriterleri:** Tarihsel iddialar kaynaklı; GNU, FSF ve Linux rolleri karıştırılmadan açıklanmış.
 
 ## RES-003 — Açık kaynak lisans aileleri
+
+[RES-003 çıktıları](license-taxonomy.md) incelemeye hazır. Kullanıcı incelemesi bekleniyor.
 
 - **Araştırma soruları:** Permissive, weak copyleft ve strong copyleft ailelerinin ayırt edici özellikleri nelerdir? Yaygın lisansların yükümlülükleri hangi boyutlarda karşılaştırılabilir? İstisnalar ve çoklu lisanslama nasıl ele alınır?
 - **Yöntem:** Özgün lisans metinlerini ve resmî lisans listelerini tanımlı karşılaştırma ölçütleriyle incelemek.
@@ -113,3 +115,4 @@ RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yü
 | 0.1.0 | 2026-12-13 | Alan araştırması görev planı oluşturuldu |
 | 0.1.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
 | 0.1.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |
+| 0.1.3 | 2026-12-13 | RES-003 çıktıları incelemeye sunuldu. |
