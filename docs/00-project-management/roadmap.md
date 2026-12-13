@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-RMP-001 |
-| Sürüm | 0.1.0 |
+| Sürüm | 0.2.0 |
 | Durum | Aktif taslak |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -16,7 +16,7 @@ Durum değerleri: **Planlandı**, **Devam ediyor**, **Tamamlandı**, **Engellend
 - **Yapılacak işler:** Ortam doğrulama; çalışma kuralları, doküman yapısı, şablonlar ve Git iş akışını oluşturma.
 - **Beklenen çıktılar:** ENV-001 raporu, proje yönetim belgeleri, araştırma planı ve Issue şablonları.
 - **Tamamlanma kriterleri:** ENV-001–ENV-006 doğrulanmış; değişiklikler commit ve push edilmiş; yerel/uzak branch eşleşmiş.
-- **Mevcut durum:** Devam ediyor — ENV-006 doğrulama, commit ve push sonucu bekleniyor.
+- **Mevcut durum:** Tamamlandı — ENV-001–ENV-006 doğrulandı; ana altyapı commit'i push edildi ve yerel/uzak eşleşme doğrulandı.
 
 ## 01 — Alan araştırması
 
@@ -113,3 +113,4 @@ Durum değerleri: **Planlandı**, **Devam ediyor**, **Tamamlandı**, **Engellend
 | Sürüm | Tarih | Açıklama |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | İlk yol haritası oluşturuldu |
+| 0.2.0 | 2026-12-13 | Aşama 00 tamamlandı olarak güncellendi |

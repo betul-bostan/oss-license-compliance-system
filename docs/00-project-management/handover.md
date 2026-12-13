@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.1.0 |
+| Sürüm | 0.2.0 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -36,12 +36,13 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 - ENV-003 — Dokümantasyon altyapısı oluşturuldu.
 - ENV-004 — Proje yönetim altyapısı oluşturuldu.
 - ENV-005 — Devir belgesi ve alan araştırması planı oluşturuldu.
+- ENV-006 — Yapı, bağlantı, envanter, kimlik, gizli bilgi ve diff kontrolleri tamamlandı; ana commit `fab0017` normal push ile gönderildi ve `origin/main` eşleşmesi doğrulandı.
 
-ENV-006 dosya, bağlantı, envanter, görev kimliği, gizli bilgi ve diff kontrolleri başarıyla tamamlandı. Commit, push ve yerel/uzak eşleşme adımları tamamlanmadan görev tamamlandı sayılmayacaktır.
+İlk push, GitHub özel e-posta koruması nedeniyle reddedildi ve uzak branch değişmedi. Yayımlanmamış commit GitHub no-reply e-postasıyla yeniden oluşturuldu; sonraki normal push ve fetch tabanlı doğrulama başarılı oldu.
 
 ## Mevcut aşama
 
-**Aşama 00 — Proje çalışma ortamının kurulması.** ENV-006 commit ve push adımları beklenmektedir. Uygulama kodu yazılmamış, framework/bağımlılık kurulmamış ve alan araştırması yapılmamıştır.
+**Aşama 00 — Proje çalışma ortamının kurulması tamamlandı.** Uygulama kodu yazılmamış, framework/bağımlılık kurulmamış ve alan araştırması yapılmamıştır. Aşama 01 yalnızca planlanmıştır.
 
 ## Henüz kesinleşmemiş kararlar
 
@@ -59,13 +60,13 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Açık sorunlar
 
-- ENV-006'nın içerik kontrolleri tamamlandı; commit, push ve uzak eşleşme doğrulaması bekleniyor.
+- Açık teknik engel bulunmamaktadır.
 - Teknoloji ve kapsam kararları, ilgili araştırma ve gereksinim aşamalarından önce alınmamalıdır.
 - Yer tutucu klasörler çıktıların tamamlandığı anlamına gelmez.
 
 ## Sonraki görev
 
-ENV-006'yı tamamlamak. Sonrasında kullanıcıdan yeni talimat beklemek; RES-001 araştırmasını kendiliğinden başlatmamak.
+Kullanıcıdan yeni talimat beklemek. Planlanan sonraki görev RES-001'dir; araştırmayı kendiliğinden başlatmamak.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -82,3 +83,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | Sürüm | Tarih | Açıklama |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | İlk devir kaydı oluşturuldu |
+| 0.2.0 | 2026-12-13 | ENV-006 tamamlanma ve push doğrulama sonuçları eklendi |

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.1.0 |
+| Sürüm | 0.2.0 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -17,7 +17,7 @@ Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle 
 | ENV-003 | 2026-12-13 | Tamamlandı | Dokümantasyon klasörleri, başlangıç belgeleri, yer tutucu README'ler, şablon ve kök proje dosyaları oluşturuldu. |
 | ENV-004 | 2026-12-13 | Tamamlandı | Proje tanımlama belgesi, ayrıntılı yol haritası, ortam raporu, doküman envanteri ve dört GitHub Issue şablonu oluşturuldu. |
 | ENV-005 | 2026-12-13 | Tamamlandı | Sohbetler arası devamlılık için `handover.md` ve Aşama 01 için yalnızca araştırma planı oluşturuldu. |
-| ENV-006 | 2026-12-13 | Devam ediyor | Dosya yapısı, 24 Markdown dosyasındaki iç bağlantılar, 20 belgeli envanter eşleşmesi, görev kimlikleri, `git diff --check`, gizli bilgi taraması ve `LICENSE` yokluğu başarıyla doğrulandı. Commit, push ve yerel/uzak eşleşme doğrulaması bekleniyor. |
+| ENV-006 | 2026-12-13 | Tamamlandı | Tüm içerik kontrolleri geçti. `fab0017` commit'i normal push ile `origin/main` adresine gönderildi; fetch sonrası yerel ve uzak commit kimlikleri eşit, branch farkı `0/0` ve çalışma ağacı temiz olarak doğrulandı. |
 
 ## ENV-006 doğrulama kaydı
 
@@ -30,14 +30,19 @@ Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle 
 | Gizli bilgi örüntü taraması | Başarılı — bulgu yok |
 | `LICENSE` yokluğu | Başarılı — dosya oluşturulmadı |
 | `git diff --check` | Başarılı |
-| Commit ve push | Bekleniyor |
+| İlk push denemesi | Başarısız — GitHub özel e-posta koruması commit'i reddetti; uzak branch değişmedi |
+| Düzeltme | Yayımlanmamış commit, repository yapılandırmasını değiştirmeden GitHub no-reply e-postasıyla yeniden oluşturuldu |
+| Ana commit | `fab0017` — `chore: initialize project documentation and engineering workflow` |
+| Normal push | Başarılı — `origin/main` |
+| Push sonrası doğrulama | Başarılı — `HEAD` = `origin/main` = `fab0017b672e1aba65f6cd659417a2b2129bdcf1`; fark `0/0`; çalışma ağacı temiz |
 
 ## Sonraki görev
 
-ENV-006 doğrulamasını tamamlamak; ardından yeni kullanıcı talimatını beklemek. RES-001 kendiliğinden başlatılmayacaktır.
+Kullanıcının yeni talimatını beklemek. Planlanan sonraki araştırma görevi RES-001'dir; kendiliğinden başlatılmayacaktır.
 
 ## Değişiklik geçmişi
 
 | Sürüm | Tarih | Açıklama |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | ENV-000–ENV-006 başlangıç durumları ve ilk doğrulama sonuçları kaydedildi |
+| 0.2.0 | 2026-12-13 | ENV-006 commit, push ve uzak eşleşme sonuçları kaydedildi |

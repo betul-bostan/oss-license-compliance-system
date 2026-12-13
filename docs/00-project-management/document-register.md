@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.1.0 |
+| Sürüm | 0.2.0 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -13,9 +13,9 @@
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
 | ROOT-CHG-001 | `CHANGELOG.md` | 0.1.0 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.0 | Başlangıç taslağı | 00–03 |
-| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.1.0 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.1.0 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.1.0 | Aktif | Tümü |
+| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.0 | Aktif taslak | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.0 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.0 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
 | PM-REG-001 | `docs/00-project-management/document-register.md` | 0.1.0 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.0 | Planlandı | 01 |
@@ -37,3 +37,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | Sürüm | Tarih | Açıklama |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | İlk doküman envanteri oluşturuldu |
+| 0.2.0 | 2026-12-13 | ENV-006 sonrası belge sürümleri güncellendi |
