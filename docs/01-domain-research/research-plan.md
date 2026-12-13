@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.3 |
+| Sürüm | 0.1.4 |
 | Durum | Aktif |
 | Oluşturulma / güncellenme tarihi | 2026-12-13 |
 
@@ -22,7 +22,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 incelemeye hazır ve kullanıcı incelemesi bekleniyor. RES-004–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 incelemeye hazır. RES-005–RES-009 planlandı.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -42,7 +42,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-003 — Açık kaynak lisans aileleri
 
-[RES-003 çıktıları](license-taxonomy.md) incelemeye hazır. Kullanıcı incelemesi bekleniyor.
+[RES-003 çıktıları](license-taxonomy.md). RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı.
 
 - **Araştırma soruları:** Permissive, weak copyleft ve strong copyleft ailelerinin ayırt edici özellikleri nelerdir? Yaygın lisansların yükümlülükleri hangi boyutlarda karşılaştırılabilir? İstisnalar ve çoklu lisanslama nasıl ele alınır?
 - **Yöntem:** Özgün lisans metinlerini ve resmî lisans listelerini tanımlı karşılaştırma ölçütleriyle incelemek.
@@ -51,6 +51,8 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 - **Tamamlanma kriterleri:** Aile sınıfları gerekçeli; her örnek özgün metne bağlı; genellemeler ve istisnalar açıkça ayrılmış.
 
 ## RES-004 — Lisans uyumluluğu ve yükümlülükler
+
+[RES-004 çıktıları](license-compatibility.md) incelemeye hazır. Kullanıcı incelemesi bekleniyor.
 
 - **Araştırma soruları:** Lisans uyumluluğu hangi bağlamlarda değerlendirilir? Atıf, bildirim, kaynak kodu sağlama ve yeniden dağıtım gibi yükümlülükler nasıl modellenebilir? Lisans kombinasyonlarında belirsizlik nasıl gösterilir?
 - **Yöntem:** Lisans metinlerini senaryo temelli incelemek; resmî uyumluluk açıklamalarını çapraz karşılaştırmak; hukuki görüş üretmemek.
@@ -116,3 +118,4 @@ RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yü
 | 0.1.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
 | 0.1.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |
 | 0.1.3 | 2026-12-13 | RES-003 çıktıları incelemeye sunuldu. |
+| 0.1.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |

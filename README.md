@@ -22,7 +22,7 @@ Teknoloji yığını ve ayrıntılı kapsam henüz kesinleştirilmemiştir.
 
 ## Mevcut aşama
 
-Aşama 01 devam ediyor. [RES-003 lisans aileleri araştırması](docs/01-domain-research/license-taxonomy.md) kullanıcı incelemesini bekliyor.
+Aşama 01 devam ediyor. [RES-004 lisans uyumluluğu araştırması](docs/01-domain-research/license-compatibility.md) kullanıcı incelemesini bekliyor.
 
 ## Dokümantasyon
 

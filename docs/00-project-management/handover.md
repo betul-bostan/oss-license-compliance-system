@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.3 |
+| Sürüm | 0.2.4 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -42,7 +42,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-Aşama 01 devam ediyor. RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 incelemeye hazır ve kullanıcı incelemesi bekleniyor. RES-004–RES-009 planlandı.
+Aşama 01 devam ediyor. RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 incelemeye hazır. RES-005–RES-009 planlandı.
 
 ## Henüz kesinleşmemiş kararlar
 
@@ -66,7 +66,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-RES-003 için kullanıcı incelemesini beklemek. Sıradaki planlı görev RES-004.
+RES-004 için kullanıcı incelemesini beklemek. Sıradaki planlı görev RES-005.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -87,3 +87,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
 | 0.2.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |
 | 0.2.3 | 2026-12-13 | RES-003 çıktıları incelemeye sunuldu. |
+| 0.2.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
