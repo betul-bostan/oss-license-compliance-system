@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.4 |
+| Sürüm | 0.2.5 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -38,13 +38,15 @@ Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle 
 
 ## Sonraki görev
 
-RES-004 için kullanıcı incelemesi bekleniyor. Sıradaki planlı görev RES-005.
+RES-005 için kullanıcı incelemesi bekleniyor. Sıradaki planlı görev RES-006.
+
+RES-005 belge kontrolünde üç şablon ve envanter kaydı, 26 senaryo, FND-037–FND-046, kaynak ve aday kimlikleri, Markdown bağlantıları ve Mermaid AST'nin metinsel yapısı doğrulandı. SPDX License List v3.29.0 sabit JSON verisinde 10 örnek kimlik ve Linux-syscall-note istisnası kontrol edildi. Senaryolar gelecekteki test adaylarıdır. Mermaid görsel kontrolü yapılmadı.
 
 RES-004 belge kontrolünde üç şablon ve envanter kaydı, 13 matris ve kural eşleşmesi, dört teknik durum, FND-027–FND-036, kaynak ve aday kimlikleri ile Markdown bağlantıları doğrulandı. Kural kayıtlarındaki gelecekteki testler belge içeriği olarak incelendi.
 
 RES-003 tesliminde 12 SPDX kimliği ve OSI onay alanı, üç tablonun 36 lisans satırı, 14 veri alanı, beş kavramsal kayıt, kaynak ve bulgu kimlikleri, Markdown bağlantıları ve belge envanteri kontrol edildi. Mermaid bağlantılarının metinsel yapısı doğrulandı. Görsel doğrulama yapılmadı.
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 incelemeye hazır. RES-005–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 incelemeye hazır. RES-006–RES-009 planlandı.
 
 ## Değişiklik geçmişi
 
@@ -56,3 +58,4 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 | 0.2.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |
 | 0.2.3 | 2026-12-13 | RES-003 çıktıları incelemeye sunuldu. |
 | 0.2.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
+| 0.2.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |

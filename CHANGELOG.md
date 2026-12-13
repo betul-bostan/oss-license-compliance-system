@@ -1,5 +1,6 @@
 # Değişiklik Günlüğü
 
+- RES-005 SPDX ve OSI araştırması, ifade analizi ve kavramsal lisans normalizasyonu.
 Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yaklaşımı teknoloji ve yayın stratejisi belirlendiğinde kesinleştirilecektir.
 
 ## [Unreleased]
