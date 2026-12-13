@@ -6,4 +6,6 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- RES-001 temel kavramlar araştırması incelemeye hazırlandı.
+
 - Proje dokümantasyonu ve mühendislik çalışma altyapısı.

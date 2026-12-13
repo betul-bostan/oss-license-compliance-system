@@ -3,8 +3,8 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.0 |
-| Durum | Planlandı — araştırma başlatılmadı |
+| Sürüm | 0.1.1 |
+| Durum | Aktif |
 | Oluşturulma / güncellenme tarihi | 2026-12-13 |
 
 ## Amaç ve kapsam
@@ -21,6 +21,8 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 6. Hukuki yorum yapılmaz; teknik değerlendirmelerin sınırları belirtilir.
 
 ## RES-001 — OSS ve özgür yazılım
+
+[Görev çıktısı](open-source-fundamentals.md) incelemeye hazır. Kullanıcı onayı bekleniyor.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -107,3 +109,4 @@ RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yü
 | Sürüm | Tarih | Açıklama |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | Alan araştırması görev planı oluşturuldu |
+| 0.1.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |

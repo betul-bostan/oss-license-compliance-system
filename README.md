@@ -22,7 +22,7 @@ Teknoloji yığını ve ayrıntılı kapsam henüz kesinleştirilmemiştir.
 
 ## Mevcut aşama
 
-**Aşama 00 — Proje çalışma ortamının kurulması.** Uygulama geliştirme ve alan araştırması henüz başlatılmamıştır.
+Aşama 01 başladı. [RES-001 araştırması](docs/01-domain-research/open-source-fundamentals.md) incelemeye hazır. Kullanıcı onayı bekleniyor.
 
 ## Dokümantasyon
 

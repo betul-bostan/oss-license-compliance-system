@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.0 |
+| Sürüm | 0.2.1 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -42,7 +42,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-**Aşama 00 — Proje çalışma ortamının kurulması tamamlandı.** Uygulama kodu yazılmamış, framework/bağımlılık kurulmamış ve alan araştırması yapılmamıştır. Aşama 01 yalnızca planlanmıştır.
+Aşama 01 devam ediyor. RES-001 incelemeye hazır. Kullanıcı onayı bekleniyor. RES-002–RES-009 planlandı.
 
 ## Henüz kesinleşmemiş kararlar
 
@@ -66,7 +66,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Kullanıcıdan yeni talimat beklemek. Planlanan sonraki görev RES-001'dir; araştırmayı kendiliğinden başlatmamak.
+RES-001 için kullanıcı incelemesini beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -84,3 +84,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 |---|---|---|
 | 0.1.0 | 2026-12-13 | İlk devir kaydı oluşturuldu |
 | 0.2.0 | 2026-12-13 | ENV-006 tamamlanma ve push doğrulama sonuçları eklendi |
+| 0.2.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
