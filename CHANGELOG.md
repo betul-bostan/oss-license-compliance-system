@@ -6,6 +6,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- GNU, FSF, Linux ve GNU lisans ailesi araştırması (RES-002).
+
 - RES-001 temel kavramlar araştırması incelemeye hazırlandı.
 
 - Proje dokümantasyonu ve mühendislik çalışma altyapısı.

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.1 |
+| Sürüm | 0.1.2 |
 | Durum | Aktif |
 | Oluşturulma / güncellenme tarihi | 2026-12-13 |
 
@@ -22,7 +22,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-[Görev çıktısı](open-source-fundamentals.md) incelemeye hazır. Kullanıcı onayı bekleniyor.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 incelemeye hazır. RES-003–RES-009 planlandı.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -31,6 +31,8 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 - **Tamamlanma kriterleri:** Temel terimler birincil kaynaklarla tanımlanmış; benzerlik/farklar kanıtlarla açıklanmış; sınırlılıklar belirtilmiş.
 
 ## RES-002 — GNU, FSF ve Linux
+
+[RES-002 araştırması](gnu-fsf-linux.md) incelemeye hazır.
 
 - **Araştırma soruları:** GNU ve FSF'nin özgür yazılım hareketindeki rolleri nelerdir? Linux çekirdeği ile GNU projesinin ilişkisi nasıl açıklanmalıdır? Tarihsel gelişim lisans yaklaşımını nasıl etkilemiştir?
 - **Yöntem:** Kurumların resmî tarihçelerini ve proje belgelerini kronolojik olarak incelemek; akademik/tarihsel kaynaklarla çapraz doğrulamak.
@@ -110,3 +112,4 @@ RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yü
 |---|---|---|
 | 0.1.0 | 2026-12-13 | Alan araştırması görev planı oluşturuldu |
 | 0.1.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
+| 0.1.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |

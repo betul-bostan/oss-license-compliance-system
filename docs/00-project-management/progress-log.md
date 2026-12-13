@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.1 |
+| Sürüm | 0.2.2 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -38,7 +38,7 @@ Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle 
 
 ## Sonraki görev
 
-RES-001 incelemeye hazır. Kullanıcı onayı bekleniyor. RES-002–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 incelemeye hazır. RES-003–RES-009 planlandı.
 
 ## Değişiklik geçmişi
 
@@ -47,3 +47,4 @@ RES-001 incelemeye hazır. Kullanıcı onayı bekleniyor. RES-002–RES-009 plan
 | 0.1.0 | 2026-12-13 | ENV-000–ENV-006 başlangıç durumları ve ilk doğrulama sonuçları kaydedildi |
 | 0.2.0 | 2026-12-13 | ENV-006 commit, push ve uzak eşleşme sonuçları kaydedildi |
 | 0.2.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
+| 0.2.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |

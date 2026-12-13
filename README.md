@@ -22,7 +22,7 @@ Teknoloji yığını ve ayrıntılı kapsam henüz kesinleştirilmemiştir.
 
 ## Mevcut aşama
 
-Aşama 01 başladı. [RES-001 araştırması](docs/01-domain-research/open-source-fundamentals.md) incelemeye hazır. Kullanıcı onayı bekleniyor.
+Aşama 01 devam ediyor. [RES-002 araştırması](docs/01-domain-research/gnu-fsf-linux.md) kullanıcı incelemesini bekliyor.
 
 ## Dokümantasyon
 

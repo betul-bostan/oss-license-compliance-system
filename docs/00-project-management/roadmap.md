@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-RMP-001 |
-| Sürüm | 0.2.1 |
+| Sürüm | 0.2.2 |
 | Durum | Aktif taslak |
 | Güncellenme tarihi | 2026-12-13 |
 
@@ -25,7 +25,7 @@ Durum değerleri: **Planlandı**, **Devam ediyor**, **Tamamlandı**, **Engellend
 - **Yapılacak işler:** RES-001–RES-009 araştırmalarını ayrı ve kaynaklı biçimde yürütmek.
 - **Beklenen çıktılar:** Kavram sözlüğü, kaynakça ve bütünleşik alan araştırma raporu.
 - **Tamamlanma kriterleri:** Araştırma soruları yanıtlanmış, kaynaklar doğrulanmış ve sınırlılıklar belirtilmiş.
-- **Mevcut durum:** Devam ediyor. RES-001 incelemeye hazır. Kullanıcı onayı bekleniyor. RES-002–RES-009 planlandı.
+- **Mevcut durum:** Devam ediyor. RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 incelemeye hazır. RES-003–RES-009 planlandı.
 
 ## 02 — Mevcut sistemlerin analizi
 
@@ -115,3 +115,4 @@ Durum değerleri: **Planlandı**, **Devam ediyor**, **Tamamlandı**, **Engellend
 | 0.1.0 | 2026-12-13 | İlk yol haritası oluşturuldu |
 | 0.2.0 | 2026-12-13 | Aşama 00 tamamlandı olarak güncellendi |
 | 0.2.1 | 2026-12-13 | RES-001 araştırması incelemeye sunuldu. |
+| 0.2.2 | 2026-12-13 | RES-002 incelemeye sunuldu. |
