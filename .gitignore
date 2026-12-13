@@ -1,0 +1,32 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Dependency and build outputs (technology-neutral common paths)
+node_modules/
+dist/
+build/
+target/
+coverage/
+
+# Language caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

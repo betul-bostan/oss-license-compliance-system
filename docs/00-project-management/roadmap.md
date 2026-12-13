@@ -1,0 +1,115 @@
+# Proje Yol Haritası
+
+| Alan | Değer |
+|---|---|
+| Doküman kimliği | PM-RMP-001 |
+| Sürüm | 0.1.0 |
+| Durum | Aktif taslak |
+| Güncellenme tarihi | 2026-12-13 |
+
+Durum değerleri: **Planlandı**, **Devam ediyor**, **Tamamlandı**, **Engellendi**. Bir aşama yalnızca tüm tamamlanma kriterleri kanıtlandığında tamamlandı sayılır.
+
+## 00 — Proje çalışma ortamının kurulması
+
+- **Amaç:** İzlenebilir ve güvenli mühendislik çalışma altyapısını kurmak.
+- **Girdiler:** Proje başlangıç talimatı, repository ve ENV görevleri.
+- **Yapılacak işler:** Ortam doğrulama; çalışma kuralları, doküman yapısı, şablonlar ve Git iş akışını oluşturma.
+- **Beklenen çıktılar:** ENV-001 raporu, proje yönetim belgeleri, araştırma planı ve Issue şablonları.
+- **Tamamlanma kriterleri:** ENV-001–ENV-006 doğrulanmış; değişiklikler commit ve push edilmiş; yerel/uzak branch eşleşmiş.
+- **Mevcut durum:** Devam ediyor — ENV-006 doğrulama, commit ve push sonucu bekleniyor.
+
+## 01 — Alan araştırması
+
+- **Amaç:** OSS lisanslama ve yönetişim alan bilgisini güvenilir kaynaklarla oluşturmak.
+- **Girdiler:** `research-plan.md`, resmî belgeler, standartlar, lisans metinleri ve akademik kaynaklar.
+- **Yapılacak işler:** RES-001–RES-009 araştırmalarını ayrı ve kaynaklı biçimde yürütmek.
+- **Beklenen çıktılar:** Kavram sözlüğü, kaynakça ve bütünleşik alan araştırma raporu.
+- **Tamamlanma kriterleri:** Araştırma soruları yanıtlanmış, kaynaklar doğrulanmış ve sınırlılıklar belirtilmiş.
+- **Mevcut durum:** Planlandı.
+
+## 02 — Mevcut sistemlerin analizi
+
+- **Amaç:** Benzer SCA, SBOM ve lisans uyumluluk araçlarını karşılaştırmak.
+- **Girdiler:** Alan araştırması ve doğrulanmış karşılaştırma ölçütleri.
+- **Yapılacak işler:** Araç seçimi, özellik karşılaştırması ve boşluk analizi.
+- **Beklenen çıktılar:** Benchmark matrisi ve değerlendirme raporu.
+- **Tamamlanma kriterleri:** Seçim yöntemi, kanıtlar ve karşılaştırma sonuçları belgelenmiş.
+- **Mevcut durum:** Planlandı.
+
+## 03 — Proje kapsamı ve yapılabilirlik
+
+- **Amaç:** Uygulanabilir MVP sınırlarını ve temel riskleri kesinleştirmek.
+- **Girdiler:** Araştırma ve benchmark bulguları, akademik teslim koşulları.
+- **Yapılacak işler:** Kapsam, fizibilite, varsayım ve risk analizi.
+- **Beklenen çıktılar:** Onaylanabilir kapsam ve fizibilite raporu.
+- **Tamamlanma kriterleri:** Dahil/hariç kapsam, kısıtlar ve risk yanıtları izlenebilir.
+- **Mevcut durum:** Planlandı.
+
+## 04 — Gereksinim mühendisliği
+
+- **Amaç:** Sistem davranışını ve kalite beklentilerini test edilebilir gereksinimlere dönüştürmek.
+- **Girdiler:** Onaylı kapsam, paydaş beklentileri ve alan modeli.
+- **Yapılacak işler:** İşlevsel/işlevsel olmayan gereksinimler, kullanım senaryoları ve izlenebilirlik.
+- **Beklenen çıktılar:** Gereksinim belirtimi ve kabul kriterleri.
+- **Tamamlanma kriterleri:** Her gereksinim benzersiz kimlikli, açık, doğrulanabilir ve kaynakla ilişkili.
+- **Mevcut durum:** Planlandı.
+
+## 05 — Sistem ve yazılım tasarımı
+
+- **Amaç:** Gereksinimleri karşılayan mimari ve ayrıntılı tasarımı oluşturmak.
+- **Girdiler:** Onaylı gereksinimler ve kalite hedefleri.
+- **Yapılacak işler:** Teknoloji değerlendirmesi, mimari, veri, güvenlik, arayüz ve modül tasarımı.
+- **Beklenen çıktılar:** Tasarım belgeleri, diyagramlar ve ADR'ler.
+- **Tamamlanma kriterleri:** Tasarım gereksinimlere izlenebilir; önemli ödünleşimler gerekçeli.
+- **Mevcut durum:** Planlandı.
+
+## 06 — Analiz motorunun geliştirilmesi
+
+- **Amaç:** Manifest analizi ve lisans eşleştirme çekirdeğini gerçekleştirmek.
+- **Girdiler:** Onaylı tasarım, gereksinimler ve test yaklaşımı.
+- **Yapılacak işler:** Modülleri geliştirmek, birim testleri ve teknik belgeleri üretmek.
+- **Beklenen çıktılar:** Çalışan analiz motoru ve test kanıtları.
+- **Tamamlanma kriterleri:** İlgili gereksinim ve testler karşılanmış; hata durumları ele alınmış.
+- **Mevcut durum:** Planlandı.
+
+## 07 — Web arayüzünün geliştirilmesi
+
+- **Amaç:** Analiz girdilerini ve sonuçlarını kullanılabilir biçimde sunmak.
+- **Girdiler:** Arayüz tasarımı, API sözleşmeleri ve erişilebilirlik hedefleri.
+- **Yapılacak işler:** Kullanıcı akışları, giriş doğrulama, sonuç ve hata görünümleri.
+- **Beklenen çıktılar:** Çalışan web arayüzü ve arayüz testleri.
+- **Tamamlanma kriterleri:** Onaylı kullanım senaryoları ve kalite kriterleri karşılanmış.
+- **Mevcut durum:** Planlandı.
+
+## 08 — Sistem entegrasyonu
+
+- **Amaç:** Analiz motoru ile web arayüzünü güvenilir biçimde bütünleştirmek.
+- **Girdiler:** Doğrulanmış bileşenler ve entegrasyon sözleşmeleri.
+- **Yapılacak işler:** Bileşenleri bağlamak; veri ve hata akışlarını doğrulamak.
+- **Beklenen çıktılar:** Entegre sistem ve entegrasyon testleri.
+- **Tamamlanma kriterleri:** Uçtan uca temel senaryolar tekrarlanabilir biçimde çalışıyor.
+- **Mevcut durum:** Planlandı.
+
+## 09 — Test, doğrulama ve değerlendirme
+
+- **Amaç:** Sistemin gereksinimleri ve akademik hedefleri karşıladığını kanıtlamak.
+- **Girdiler:** Entegre sistem, gereksinimler ve test planı.
+- **Yapılacak işler:** Sistem, kabul, güvenlik ve kullanılabilirlik kontrolleri; sonuç değerlendirmesi.
+- **Beklenen çıktılar:** Test raporları, hata kayıtları ve değerlendirme bulguları.
+- **Tamamlanma kriterleri:** Gerçek test kanıtları kaydedilmiş; açık kusurlar ve sınırlılıklar açıklanmış.
+- **Mevcut durum:** Planlandı.
+
+## 10 — Final proje dokümanı ve sunum
+
+- **Amaç:** Proje sürecini, ürünü ve bulguları akademik teslim formatında sunmak.
+- **Girdiler:** Tüm doğrulanmış proje çıktıları ve kanıtlar.
+- **Yapılacak işler:** Final raporu, kullanıcı kılavuzu ve 10–15 dakikalık sunumu hazırlamak.
+- **Beklenen çıktılar:** Profesyonel proje dokümanı, sunum ve çalıştırılabilir uygulama.
+- **Tamamlanma kriterleri:** Teslim paketi tutarlı, kaynaklı, prova edilmiş ve öğretim elemanı beklentilerine uygun.
+- **Mevcut durum:** Planlandı.
+
+## Değişiklik geçmişi
+
+| Sürüm | Tarih | Açıklama |
+|---|---|---|
+| 0.1.0 | 2026-12-13 | İlk yol haritası oluşturuldu |

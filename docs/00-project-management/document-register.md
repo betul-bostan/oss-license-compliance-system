@@ -1,0 +1,39 @@
+# Doküman Envanteri
+
+| Alan | Değer |
+|---|---|
+| Doküman kimliği | PM-REG-001 |
+| Sürüm | 0.1.0 |
+| Durum | Aktif |
+| Güncellenme tarihi | 2026-12-13 |
+
+| Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
+|---|---|---|---|---|
+| ROOT-RDM-001 | `README.md` | 0.1.0 | Aktif | 00 |
+| ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.0 | Aktif | Tümü |
+| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.0 | Başlangıç taslağı | 00–03 |
+| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.1.0 | Aktif taslak | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.1.0 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.1.0 | Aktif | Tümü |
+| PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.1.0 | Aktif | Tümü |
+| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.0 | Planlandı | 01 |
+| DIR-BEN-001 | `docs/02-benchmark/README.md` | 0.1.0 | Yer tutucu | 02 |
+| DIR-REQ-001 | `docs/03-requirements/README.md` | 0.1.0 | Yer tutucu | 04 |
+| DIR-ARC-001 | `docs/04-architecture/README.md` | 0.1.0 | Yer tutucu | 05 |
+| DIR-DSN-001 | `docs/05-design/README.md` | 0.1.0 | Yer tutucu | 05 |
+| DIR-TST-001 | `docs/06-testing/README.md` | 0.1.0 | Yer tutucu | 09 |
+| DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
+| DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
+| DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
+| ADR-IDX-001 | `docs/adr/README.md` | 0.1.0 | Aktif | 05–10 |
+| TPL-DOC-001 | `docs/templates/document-template.md` | 1.0.0 | Aktif | Tümü |
+
+GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması oldukları için doküman kimliği envanterine dahil edilmemiştir.
+
+## Değişiklik geçmişi
+
+| Sürüm | Tarih | Açıklama |
+|---|---|---|
+| 0.1.0 | 2026-12-13 | İlk doküman envanteri oluşturuldu |
