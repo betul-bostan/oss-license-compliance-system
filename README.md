@@ -22,7 +22,7 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 02, paylaşılan doküman temelli benchmark sonuç raporu üzerinden kabul edildi. Aşama 03’te SCP-001–SCP-003 incelemeye hazır. [Kapsam Grup 1](docs/03-requirements/README.md), [aşama geçiş kaydı](docs/00-project-management/progress-log.md#aşama-02-kapanışı-ve-aşama-03-başlangıcı) ve [benchmark dizini](docs/02-benchmark/README.md).
+Aşama 03’te SCP-004–SCP-006 incelemeye hazır. Yazılım ve AI teknoloji önerileri ADR’lere işlendi. Nihai MVP kapsamı onay bekliyor. [Kapsam Grup 2](docs/03-requirements/README.md), [teslim kaydı](docs/00-project-management/progress-log.md#kapsam-grup-2-teslimi) ve [benchmark dizini](docs/02-benchmark/README.md).
 
 Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 

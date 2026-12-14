@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.13 |
+| Sürüm | 0.2.14 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -134,9 +134,23 @@ Tek ekosistemli modüler çekirdek koşullu olarak yapılabilir bulundu. npm, `p
 
 Dört belge şablonu, 12 teknik kaynak, sekiz ekosistem ölçütü, beş yapılabilirlik boyutu, üç temsili API hesabı, aday ve risk kimlikleri, envanter, Markdown bağlantıları ve Git değişiklik kapsamı kontrol edildi. Ayrıştırıcı ve model çalıştırılmadı. API harcaması veya performans ölçümü yapılmadı.
 
+## Kapsam Grup 2 teslimi
+
+SCP-001–SCP-003 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Kapsam Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+| Görev | Durum | Çıktı |
+|---|---|---|
+| SCP-004 | İncelemeye hazır | [Yazılım teknoloji seçimi](../03-requirements/software-technology-selection.md) ve [ADR-002](../adr/ADR-002-software-technology-stack.md) |
+| SCP-005 | İncelemeye hazır | [AI ve RAG seçimi](../03-requirements/ai-technology-selection.md) ve [ADR-003](../adr/ADR-003-ai-and-rag-approach.md) |
+| SCP-006 | İncelemeye hazır | [MVP kapsamı](../03-requirements/mvp-scope-definition.md) |
+
+Modüler monolit ve katmanlı mimari için yazılım taban çizgisi önerildi. AI tarafında birincil aday `gpt-6-luna`, alternatif `gemini-3.5-flash-lite`. İlk belge erişimi SPDX kimliği, sürüm ve madde ile yapılır. ADR-002 ve ADR-003 öneri durumundadır. Nihai MVP kapsamı SCP-009’da onaya sunulacaktır.
+
+Beş belge şablonu, 38 resmî kaynak bağlantısı, sürüm ve lisans dayanakları, altı temsili maliyet hesabı, 11 gereksinim adayı, envanter, Markdown bağlantıları ve Git kapsamı kontrol edildi. Yerel araç envanteri okuma amaçlı doğrulandı. Kurulum, ücretli API isteği, çalışma zamanı uyumluluk testi veya model performans ölçümü yapılmadı.
+
 ## Sonraki görev
 
-Kapsam Grup 1 için kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Kapsam Grup 2 için kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -157,3 +171,4 @@ Kapsam Grup 1 için kullanıcı incelemesini ve yeni görev talimatını bekleme
 | 0.2.11 | 2026-12-14 | Aşama 01 rapor kabulü, Aşama 02 başlangıcı ve BEN-001–BEN-003 teslimi kaydedildi. |
 | 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
+| 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |

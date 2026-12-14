@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-CHR-001 |
-| Sürüm | 0.1.2 |
+| Sürüm | 0.1.3 |
 | Durum | Başlangıç taslağı |
 | Oluşturulma tarihi | 2026-12-13 |
 | Güncellenme tarihi | 2026-12-14 |
@@ -28,11 +28,13 @@ Başlangıç MVP çekirdeği, bağımlılık bildirimi içeren bir manifestin al
 
 Kapsam Grup 1, yazılım geliştiricileri birincil kullanıcı olarak önerir. Tek ekosistemli statik çekirdek ve ayrı AI açıklama bileşeni koşullu olarak yapılabilir bulundu. npm yaklaşımı [ADR-001](../adr/ADR-001-manifest-ecosystem.md) kapsamında öneridir. Nihai kapsam onayı SCP-009’a aittir. [Kapsam belgeleri](../03-requirements/README.md).
 
+Kapsam Grup 2’de [yazılım yığını](../adr/ADR-002-software-technology-stack.md), [AI ve RAG yaklaşımı](../adr/ADR-003-ai-and-rag-approach.md) ve [MVP sınırları](../03-requirements/mvp-scope-definition.md) önerildi.
+
 ## Kapsam dışı veya sınırlandırılmış konular
 
 - Kesin hukuki görüş sunmak kapsam dışıdır.
 - Lisans tespiti ile kuruma özgü politika değerlendirmesi ayrı sorumluluklardır.
-- Teknoloji yığını, framework, veri tabanı ve barındırma yaklaşımı henüz seçilmemiştir.
+- Teknoloji taban çizgisi öneri durumundadır. Dağıtım ve işletim planı açıktır.
 
 ## Paydaşlar
 
@@ -60,7 +62,7 @@ Ek paydaşlar gereksinim analizi sırasında doğrulanacaktır.
 
 ## Henüz kesinleşmemiş kararlar
 
-AI entegrasyon yaklaşımı, model, belge erişim yöntemi ve değerlendirme ölçütleri açıktır. Teknoloji yığını, desteklenecek ekosistemler ve manifestler, veri kaynakları, lisans uyumluluk modeli, kurum politikası modeli, kullanıcı deneyimi ve dağıtım stratejisi değerlendirme aşamasındadır.
+MVP kapsam onayı, desteklenen ilk lisans ve kural kümesi, yama sürümleri, dağıtım, veri saklama ve AI işletim koşulları açık kararlardır. AI erişimi, atıf doğruluğu ve Türkçe açıklama kalitesi uygulamalı doğrulama bekliyor.
 
 ## Onay ve değişiklik yönetimi
 
@@ -73,3 +75,4 @@ Bu belge başlangıç taslağıdır. Kapsam ve başarı ölçütleri gereksinim 
 | 0.1.0 | 2026-12-13 | Başlangıç taslağı oluşturuldu |
 | 0.1.1 | 2026-12-14 | CR-001 akademik beklentileri kapsam ve başarı ölçütlerine eklendi. |
 | 0.1.2 | 2026-12-14 | Kapsam Grup 1 belgeleri ve ekosistem önerisi ilişkilendirildi. |
+| 0.1.3 | 2026-12-14 | Kapsam Grup 2 yığın, AI ve MVP önerileri ilişkilendirildi. |

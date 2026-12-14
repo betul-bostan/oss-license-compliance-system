@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- SCP-004–SCP-006 için yazılım ve AI teknoloji seçimleri, MVP kapsamı, ADR-002 ve ADR-003 eklendi.
 - SCP-001–SCP-003 kapsamında problem ve hedef kullanıcılar, yapılabilirlik, ekosistem karşılaştırması ve ADR-001 önerisi eklendi.
 - BEN-004–BEN-006 kapsamında GitHub Dependency Review analizi, AI lisans literatürü, karşılaştırma matrisi ve değerlendirme raporu eklendi.
 - BEN-001–BEN-003 kapsamında ORT, FOSSology ve ScanCode Toolkit profilleri ile BEN-006 için ortak ölçütler eklendi.
@@ -25,6 +26,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Changed
 
+- Kapsam Grup 1 rapor incelemesi ve Grup 2 teslimi yönetim kayıtlarına işlendi.
 - Aşama 02’nin sonuç raporu üzerinden kabulü ve Aşama 03 başlangıcı yönetim kayıtlarına işlendi.
 - Benchmark Grup 1 rapor incelemesi ve Aşama 02’nin kullanıcı incelemesini beklediği kaydedildi.
 - Aşama 01’in sonuç raporu üzerinden kabulü ve Aşama 02 başlangıcı yönetim kayıtlarına işlendi.

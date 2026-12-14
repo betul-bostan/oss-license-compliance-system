@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.13 |
+| Sürüm | 0.2.14 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -57,13 +57,15 @@ Benchmark Grup 1 sonuç raporu incelendi ve Grup 2’ye geçiş uygun bulundu. �
 
 Aşama 02 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 03’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Benchmark doküman temelliydi. Araçlar üzerinde çalışma zamanı deneyi, performans ölçümü veya çıktı şeması testi yapılmadı.
 
-Aşama 03 başladı. SCP-001–SCP-003 incelemeye hazır. npm statik analiz önerisi ADR-001’de kayıtlı ve nihai kapsam onayı SCP-009’a aittir. [Kapsam belgeleri](../03-requirements/README.md) ve [aşama geçiş kaydı](progress-log.md#aşama-02-kapanışı-ve-aşama-03-başlangıcı).
+SCP-001–SCP-003 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Kapsam Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+SCP-004–SCP-006 incelemeye hazır. npm girdileri ADR-001’de, yazılım yığını ADR-002’de, AI ve RAG seçimi ADR-003’te öneri olarak kayıtlı. Nihai kapsam onayı SCP-009’a aittir. [Kapsam belgeleri](../03-requirements/README.md) ve [Kapsam Grup 2 teslimi](progress-log.md#kapsam-grup-2-teslimi).
 
 ## Henüz kesinleşmemiş kararlar
 
-- AI kullanım senaryosu, model, teknoloji, kaynak erişimi ve değerlendirme yöntemi
-- Teknoloji yığını ve frameworkler
-- Desteklenecek manifest ve paket ekosistemleri
+- MVP’nin nihai onayı, desteklenecek lisans kural kapsamı ve kabul ölçütleri
+- Önerilen yığının yama sürümleri ve çalışma ortamı doğrulaması
+- AI hesap erişimi, bütçe, gizlilik ve Türkçe atıf kalitesi
 - Lisans/veri kaynakları ve eşleştirme stratejisi
 - Uyumluluk ve risk sınıflandırma modeli
 - Kuruma özgü politika değerlendirme yaklaşımı
@@ -82,7 +84,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Kapsam Grup 1 için kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Kapsam Grup 2 için kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -113,3 +115,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.11 | 2026-12-14 | Aşama 01 rapor kabulü, Aşama 02 başlangıcı ve BEN-001–BEN-003 teslimi kaydedildi. |
 | 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
+| 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |

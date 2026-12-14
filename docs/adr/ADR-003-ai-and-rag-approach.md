@@ -1,0 +1,69 @@
+# ADR-003 — AI sağlayıcısı ve RAG yaklaşımı
+
+| Alan | Değer |
+|---|---|
+| Doküman kimliği | ADR-003 |
+| Başlık | ADR-003 — AI sağlayıcısı ve RAG yaklaşımı |
+| Sürüm | 0.1 |
+| Durum | Önerildi |
+| Oluşturulma tarihi | 2026-12-14 |
+| Güncellenme tarihi | 2026-12-14 |
+
+## Amaç
+
+Kaynak destekli açıklama için sağlayıcı ve erişim yaklaşımını, karar bütünlüğünü koruyan sınırlarıyla kaydetmek.
+
+## Kapsam
+
+Model adayları, RAG ve açıklama kesintisi. Kesin kapsam onayı SCP-009’a aittir.
+
+## Girdiler
+
+SCP-005, RES-012–RES-014 ve CR-001.
+
+## Yöntem
+
+Yapılandırılmış çıktı, maliyet, veri aktarımı, model erişimi ve kaynak izlenebilirliği üzerinden seçenekler karşılaştırıldı.
+
+## Bulgular veya teknik açıklama
+
+### Bağlam ve seçenekler
+
+Küçük bir resmî lisans metni kümesi ve doğrulanmış kural çıktıları var sayılır. LLM’nin işi Türkçe açıklama oluşturmaktır. Bulut API seçenekleri düşük yerel donanım gerektirir. Ollama yerel hizmetini kullanmak veri aktarımını azaltabilir ve doğrulanmış donanım kapasitesi gerektirir. Vektör erişimi açık uçlu sorgularda yararlı olabilir. Kuralın belirlediği kaynak kimlikleri için tam eşleştirme daha az işletim bileşeni gerektirir.
+
+### Önerilen karar
+
+Birincil model `gpt-6-luna`, alternatif bulut modeli `gemini-3.5-flash-lite`. Yerel `qwen3:4b` Ollama seçeneği donanım ve performans doğrulamasına bağlıdır. MVP’de SQLite üzerinden **SPDX kimliği + lisans sürümü + madde kimliği** ile sürümlü kaynak pasajı getirilir. Embedding, FAISS ve ChromaDB ilk dağıtımda kullanılmaz.
+
+### Sonuçlar
+
+AI modeline yalnız onaylı, asgari teknik özet ve resmî pasajlar iletilir. Kural motoru ve kurum politikası sonuçlarına yazma yolu kapalıdır. Şema, kaynak kökeni ve destek kontrolünden geçmeyen açıklama yayımlanmaz. Kesintide deterministik gerekçe ve analiz sonucu kullanılabilir kalır. Başka sağlayıcıya otomatik aktarım yapılmaz. Doğrulanmış kalite, gizlilik veya kullanım kapsamı tam eşleşmeyi yetersiz kılarsa karar yeniden değerlendirilecektir.
+
+## Çıktılar
+
+SCP-005 ile izlenebilir model sırası ve kaynak erişimi kararı.
+
+## İlgili gereksinimler ve kararlar
+
+ADR-002, CR-001, RSK-004–RSK-006 ve Aday-04, Aday-08, Aday-09, Aday-11.
+
+## Doğrulama kriterleri
+
+Model rolleri, maliyet varsayımları ve kesinti davranışı SCP-005 ile eşleşmeli. Teknik karar, geçersiz çıktı veya API kesintisi vakasında değişmemeli.
+
+## Sınırlılıklar
+
+API erişimi, yerel model kapasitesi, atıf doğruluğu, Türkçe kalitesi ve gerçek maliyet ölçülmedi.
+
+## Kaynakça
+
+| Kimlik | Kaynak | Sürüm veya kapsam | Kontrol tarihi |
+|---|---|---|---|
+| SCP-005 | [AI ve RAG seçimi, resmî kaynaklar](../03-requirements/ai-technology-selection.md#kaynakça) | 0.1 | 2026-12-14 |
+| RES-014 | [Değerlendirme planı](../01-domain-research/ai-evaluation-plan.md) | Ölçülecek göstergeler | 2026-12-14 |
+
+## Değişiklik geçmişi
+
+| Sürüm | Tarih | Değişiklik | Yazar / görev |
+|---|---|---|---|
+| 0.1 | 2026-12-14 | İlk belge incelemeye hazırlandı. | SCP-005 |
