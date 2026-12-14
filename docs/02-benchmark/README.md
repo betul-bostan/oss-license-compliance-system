@@ -7,6 +7,11 @@ Aşama 02, 14 Aralık 2026’da Aşama 01 sonuç raporunun kullanıcı tarafınd
 | BEN-001 | [OSS Review Toolkit analizi](oss-review-toolkit-analysis.md) | İncelemeye hazır |
 | BEN-002 | [FOSSology analizi](fossology-analysis.md) | İncelemeye hazır |
 | BEN-003 | [ScanCode Toolkit analizi](scancode-toolkit-analysis.md) | İncelemeye hazır |
+| BEN-004 | [GitHub Dependency Review analizi](github-dependency-review-analysis.md) | İncelemeye hazır |
+| BEN-005 | [AI destekli lisans analizi literatürü](ai-license-analysis-literature.md) | İncelemeye hazır |
+| BEN-006 | [Karşılaştırma matrisi](benchmark-comparison-matrix.md) ve [benchmark değerlendirme raporu](benchmark-analysis-report.md) | İncelemeye hazır |
+
+Benchmark Grup 1 sonuç raporu incelendi ve Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Aşama 02 belgeleri kullanıcı incelemesini bekliyor. [Grup 2 teslim kaydı](../00-project-management/progress-log.md#benchmark-grup-2-teslimi).
 
 ## Ortak ölçütler
 

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.11 |
+| Sürüm | 0.2.12 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -106,9 +106,23 @@ Aşama 02 Benchmark Grup 1, önceki alan araştırmasını girdi alarak başlat�
 
 Üç belge için şablon ve görev durumu, 32 kaynak kaydı, mevcut gereksinim adayı ilişkileri, beş ortak ölçüt, Markdown bağlantıları, belge envanteri ve Git değişiklik kapsamı kontrol edildi. Açılamayan kaynak görünümleri ve sürümsüz kılavuzların sınırları ilgili belgelerde kaydedildi.
 
+## Benchmark Grup 2 teslimi
+
+Benchmark Grup 1 sonuç raporu incelendi ve Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+| Görev | Durum | Çıktı |
+|---|---|---|
+| BEN-004 | İncelemeye hazır | [GitHub Dependency Review](../02-benchmark/github-dependency-review-analysis.md) |
+| BEN-005 | İncelemeye hazır | [AI destekli lisans literatürü](../02-benchmark/ai-license-analysis-literature.md) |
+| BEN-006 | İncelemeye hazır | [Karşılaştırma matrisi](../02-benchmark/benchmark-comparison-matrix.md) ve [benchmark değerlendirme raporu](../02-benchmark/benchmark-analysis-report.md) |
+
+Aşama 02’nin seçim yöntemi, kanıtlar ve karşılaştırma sonucu kriterleri belge düzeyinde karşılandı. Kriter dayanakları ve doğrulama sınırlılıkları BEN-006’da kayıtlı. Aşama 02 kullanıcı incelemesini bekliyor.
+
+Dört şablon, 20 yeni kaynak kaydı ve sürüm bilgileri, görev ile aday kimlikleri, 88 matris hücresi, doküman envanteri, Markdown bağlantıları ve Git değişiklik kapsamı kontrol edildi. Yayıncı erişim sınırlılıkları BEN-005’te kaydedildi. Araç çalıştırma ve deney replikasyonu yapılmadı.
+
 ## Sonraki görev
 
-Benchmark Grup 1 için kullanıcı incelemesini ve yeni talimatı beklemek.
+Aşama 02 için kullanıcı incelemesini ve yeni talimatı beklemek.
 
 ## Değişiklik geçmişi
 
@@ -127,3 +141,4 @@ Benchmark Grup 1 için kullanıcı incelemesini ve yeni talimatı beklemek.
 | 0.2.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
 | 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |
 | 0.2.11 | 2026-12-14 | Aşama 01 rapor kabulü, Aşama 02 başlangıcı ve BEN-001–BEN-003 teslimi kaydedildi. |
+| 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |

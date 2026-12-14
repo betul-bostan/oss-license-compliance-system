@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- BEN-004–BEN-006 kapsamında GitHub Dependency Review analizi, AI lisans literatürü, karşılaştırma matrisi ve değerlendirme raporu eklendi.
 - BEN-001–BEN-003 kapsamında ORT, FOSSology ve ScanCode Toolkit profilleri ile BEN-006 için ortak ölçütler eklendi.
 - Grup 3 kapsamında RES-014 değerlendirme planı, RES-008 sözlük ve kaynak dizini, RES-009 bütünleşik rapor eklendi.
 - Grup 2 kapsamında RES-011, RES-012 ve RES-013 araştırmaları ve aday teknoloji matrisi eklendi.
@@ -23,4 +24,5 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Changed
 
+- Benchmark Grup 1 rapor incelemesi ve Aşama 02’nin kullanıcı incelemesini beklediği kaydedildi.
 - Aşama 01’in sonuç raporu üzerinden kabulü ve Aşama 02 başlangıcı yönetim kayıtlarına işlendi.

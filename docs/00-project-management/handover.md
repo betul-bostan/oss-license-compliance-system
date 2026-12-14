@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.11 |
+| Sürüm | 0.2.12 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -43,7 +43,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-Aşama 02 devam ediyor. Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
+Aşama 02 incelemeye hazır ve kullanıcı incelemesini bekliyor. Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
 
 RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır.
 
@@ -53,7 +53,9 @@ Grup 1’den Grup 2’ye geçiş, paylaşılan sonuç raporunun incelenmesine da
 
 Grup 2 sonuç raporu incelendi ve Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Grup 3’te beş belge eklendi. [Bütünleşik rapor](../01-domain-research/domain-research-report.md) 14 görevin kriter kontrolünü, açık doğrulama ve ölçüm işlerini içerir.
 
-Benchmark Grup 1’de BEN-001–BEN-003 incelemeye hazır. [Benchmark dizini](../02-benchmark/README.md), [aşama geçişi ve görev kayıtları](progress-log.md#aşama-01-kapanışı-ve-aşama-02-başlangıcı).
+Benchmark Grup 1 sonuç raporu incelendi ve Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+BEN-004–BEN-006 incelemeye hazır. Aşama 02’nin seçim yöntemi, kanıtları ve karşılaştırma sonuçları belge düzeyinde kontrol edildi. [Benchmark dizini](../02-benchmark/README.md) ve [Grup 2 teslim kaydı](progress-log.md#benchmark-grup-2-teslimi).
 
 ## Henüz kesinleşmemiş kararlar
 
@@ -78,7 +80,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Benchmark Grup 1 için kullanıcı incelemesini ve sonraki görev talimatını beklemek. Aşama 02 devam ediyor.
+Aşama 02 sonuç raporu ve matris için kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -107,3 +109,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
 | 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |
 | 0.2.11 | 2026-12-14 | Aşama 01 rapor kabulü, Aşama 02 başlangıcı ve BEN-001–BEN-003 teslimi kaydedildi. |
+| 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |
