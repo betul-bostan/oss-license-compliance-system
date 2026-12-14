@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.8 |
+| Sürüm | 0.1.9 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-13 |
 | Güncellenme tarihi | 2026-12-14 |
@@ -23,7 +23,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011–RES-014, RES-008 ve RES-009 planlıdır.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 planlıdır.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -103,7 +103,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-011 — LLM ve Transformer mimarisi
 
-**Durum:** Planlandı.
+**Durum:** [İncelemeye hazır](llm-and-transformer.md).
 
 - **Araştırma soruları:** Token, dikkat, bağlam penceresi, eğitim ve çıkarım nasıl ilişkilidir? Üretim neden doğrulama gerektirir?
 - **Yöntem:** Birincil mimari kaynaklarını incele ve örnek metin akışını kavramsal olarak anlat.
@@ -113,7 +113,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-012 — RAG, Embedding ve belge erişimi
 
-**Durum:** Planlandı.
+**Durum:** [İncelemeye hazır](rag-and-embeddings.md).
 
 - **Araştırma soruları:** Belge seçimi, parçalara ayırma, embedding, erişim, yeniden sıralama ve kaynak atfı nasıl işler?
 - **Yöntem:** Lisans metni ve standart maddesi erişim senaryolarını karşılaştır.
@@ -123,7 +123,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-013 — Yapay zekâ model ve araç karşılaştırması
 
-**Durum:** Planlandı.
+**Durum:** [İncelemeye hazır](ai-model-and-tool-comparison.md).
 
 - **Araştırma soruları:** Kural çekirdeğini tamamlayacak modeller ve araçlar hangi senaryolarda değerlendirilebilir?
 - **Yöntem:** Ortak görev ve ölçütlerle yerel ve servis tabanlı seçenekleri karşılaştırmayı planla.
@@ -180,3 +180,4 @@ Yürütme sırası **RES-001–RES-007 → RES-010–RES-014 → RES-008 → RES
 | 0.1.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
 | 0.1.7 | 2026-12-14 | CR-001 kapsamında RES-010–RES-014 ve yürütme sırası eklendi. |
 | 0.1.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
+| 0.1.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |

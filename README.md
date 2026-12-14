@@ -22,7 +22,9 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 01 devam ediyor. Grup 1 çıktıları incelemeye hazır. [RES-006 OpenChain](docs/01-domain-research/openchain-and-governance.md), [RES-007 SCA ve SBOM](docs/01-domain-research/sca-and-sbom.md) ve [RES-010 AI ve NLP](docs/01-domain-research/ai-and-nlp-fundamentals.md).
+Aşama 01 devam ediyor. Grup 2 çıktıları incelemeye hazır. [RES-011 LLM ve Transformer](docs/01-domain-research/llm-and-transformer.md), [RES-012 RAG](docs/01-domain-research/rag-and-embeddings.md) ve [RES-013 teknoloji adayları](docs/01-domain-research/ai-model-and-tool-comparison.md).
+
+Grup 1 çıktıları. [RES-006 OpenChain](docs/01-domain-research/openchain-and-governance.md), [RES-007 SCA ve SBOM](docs/01-domain-research/sca-and-sbom.md) ve [RES-010 AI ve NLP](docs/01-domain-research/ai-and-nlp-fundamentals.md).
 
 ## Dokümantasyon
 
