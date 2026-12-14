@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.9 |
+| Sürüm | 0.1.10 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-13 |
 | Güncellenme tarihi | 2026-12-14 |
@@ -23,7 +23,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 planlıdır.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır. Aşama 01 kullanıcı incelemesi bekliyor.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -133,7 +133,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-014 — AI güvenilirliği ve değerlendirme yöntemleri
 
-**Durum:** Planlandı.
+**Durum:** [İncelemeye hazır](ai-reliability-and-evaluation.md).
 
 - **Araştırma soruları:** Kaynak doğruluğu, hata, belirsizlik ve doğrulanmamış karar değişikliği nasıl ölçülür?
 - **Yöntem:** Beklenen sonucu bilinen senaryolar, başarısızlık örnekleri ve insan incelemesiyle değerlendirme planı oluştur.
@@ -143,6 +143,8 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-008 — Kavram sözlüğü ve kaynakça
 
+**Durum:** [İncelemeye hazır](glossary.md).
+
 - **Araştırma soruları:** Önceki görevlerde hangi terimler tutarlı tanım gerektirir? Kaynak kayıtları hangi ortak biçimde sunulmalıdır? Çelişkili terminoloji nasıl yönetilmelidir?
 - **Yöntem:** RES-001–RES-007 ve RES-010–RES-014 çıktılarındaki terim ve kaynakları konsolide etmek; her tanımı asıl kaynağa izlemek; yinelenen kayıtları ayıklamak.
 - **Beklenen kaynak türleri:** Önceki görevlerin doğrulanmış birincil ve akademik kaynakları; seçilecek akademik atıf standardı.
@@ -150,6 +152,8 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 - **Tamamlanma kriterleri:** Her terim kaynaklı veya proje tanımı olarak etiketli; kaynakça tek biçimli; kırık/eksik kayıtlar çözülmüş ya da açıkça işaretlenmiş.
 
 ## RES-009 — Bütünleşik alan araştırma raporu
+
+**Durum:** [İncelemeye hazır](domain-research-report.md).
 
 - **Araştırma soruları:** Araştırma bulguları proje problemi, kapsamı ve gereksinimlerine hangi doğrulanmış temeli sağlar? Hangi belirsizlikler ve açık sorular sonraki aşamalara taşınmalıdır?
 - **Yöntem:** RES-001–RES-008 ve RES-010–RES-014 sonuçlarını sentezlemek; iddia-kaynak izlenebilirliğini denetlemek; çelişki ve boşlukları açıklamak.
@@ -181,3 +185,4 @@ Yürütme sırası **RES-001–RES-007 → RES-010–RES-014 → RES-008 → RES
 | 0.1.7 | 2026-12-14 | CR-001 kapsamında RES-010–RES-014 ve yürütme sırası eklendi. |
 | 0.1.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
 | 0.1.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
+| 0.1.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |

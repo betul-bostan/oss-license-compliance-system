@@ -1,5 +1,6 @@
 # Değişiklik Günlüğü
 
+- Grup 3 kapsamında RES-014 değerlendirme planı, RES-008 sözlük ve kaynak dizini, RES-009 bütünleşik rapor eklendi.
 Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yaklaşımı teknoloji ve yayın stratejisi belirlendiğinde kesinleştirilecektir.
 
 ## [Unreleased]

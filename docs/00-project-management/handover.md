@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.9 |
+| Sürüm | 0.2.10 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -43,11 +43,13 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-Aşama 01 devam ediyor. RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 planlıdır.
+Aşama 01 devam ediyor. RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır. Aşama 01 kullanıcı incelemesi bekliyor.
 
 [PLAN-001](PLAN-001-roadmap-baseline.md) sabit görev sırasını kaydeder. Grup 1’de RES-006 önceki teslimi doğrulandı, RES-007 ve RES-010 belgeleri eklendi. Teknoloji seçimi kesinleştiğinde her kullanılan teknoloji için [ayrı öğrenme belgesi](../templates/technology-study-template.md) hazırlanacak.
 
 Grup 1’den Grup 2’ye geçiş, paylaşılan sonuç raporunun incelenmesine dayanır. Grup 2’de beş araştırma belgesi hazırlandı. Model, yerel/bulut dağıtımı, embedding, arama ve saklama seçimleri SCP-005’e bırakıldı.
+
+Grup 2 sonuç raporu incelendi ve Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Grup 3’te beş belge eklendi. [Bütünleşik rapor](../01-domain-research/domain-research-report.md) 14 görevin kriter kontrolünü, açık doğrulama ve ölçüm işlerini içerir.
 
 ## Henüz kesinleşmemiş kararlar
 
@@ -72,7 +74,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Grup 2 için kullanıcı incelemesini ve yeni talimatı beklemek. Sıradaki planlı görev RES-014.
+Grup 3 ve Aşama 01 için kullanıcı incelemesini ve yeni talimatı beklemek. Aşama 01 açık.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -99,3 +101,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |
 | 0.2.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
 | 0.2.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
+| 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |

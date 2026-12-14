@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.9 |
+| Sürüm | 0.2.10 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -66,9 +66,21 @@ Grup 1’den Grup 2’ye geçiş, paylaşılan sonuç raporunun incelenmesine da
 
 Beş şablon, 27 yeni kaynak, yedi bulgu, mevcut aday ilişkileri, iki Mermaid akışının metinsel yapısı, kosinüs ve ücret hesapları, görev sırası, envanter ve Markdown bağlantıları doğrulandı. Mermaid görsel kontrolü ve model performans ölçümü yapılmadı.
 
+## Grup 3 araştırma teslimi
+
+Grup 2 sonuç raporu incelendi ve Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+| Görev | Durum | Çıktı |
+|---|---|---|
+| RES-014 | İncelemeye hazır | [Güvenilirlik araştırması](../01-domain-research/ai-reliability-and-evaluation.md) ve [deney planı](../01-domain-research/ai-evaluation-plan.md). |
+| RES-008 | İncelemeye hazır | [Kavram sözlüğü](../01-domain-research/glossary.md) ve [kaynak dizini](../01-domain-research/references.md). |
+| RES-009 | İncelemeye hazır | [Bütünleşik rapor](../01-domain-research/domain-research-report.md) ve 14 görev için kriter kontrolü. |
+
+Beş belge şablonu, 14 görev ve kriter karşılığı, 73 bulgu ile 11 adayın ilişkileri, 111 kaynak kimliği, 56 terim, 10 ölçüt, üç deney kolu, yedi temsili vaka, envanter ve Markdown bağlantıları kontrol edildi. Deney ve ücretli API çağrısı yürütülmedi. Yol haritası değişmedi.
+
 ## Sonraki görev
 
-Grup 2 için kullanıcı incelemesi bekleniyor. RES-014 planlıdır.
+Grup 3 ve Aşama 01 kullanıcı incelemesi bekleniyor. Aşama 01 açık.
 
 RES-006 belge kontrolünde ISO/IEC 5230:2020 §§3.1–3.6 altındaki 13 eşleştirme, sekiz kaynak kaydı, FND-047–FND-056, örnek politika kararları, denetim izi alanları, Mermaid akışının metinsel yapısı, Markdown bağlantıları ve belge envanteri doğrulandı. Mermaid görsel doğrulaması yapılmadı.
 
@@ -78,7 +90,7 @@ RES-004 belge kontrolünde üç şablon ve envanter kaydı, 13 matris ve kural e
 
 RES-003 tesliminde 12 SPDX kimliği ve OSI onay alanı, üç tablonun 36 lisans satırı, 14 veri alanı, beş kavramsal kayıt, kaynak ve bulgu kimlikleri, Markdown bağlantıları ve belge envanteri kontrol edildi. Mermaid bağlantılarının metinsel yapısı doğrulandı. Görsel doğrulama yapılmadı.
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 planlıdır.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır. Aşama 01 kullanıcı incelemesi bekliyor.
 
 ## Değişiklik geçmişi
 
@@ -95,3 +107,4 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 | 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |
 | 0.2.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
 | 0.2.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
+| 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |

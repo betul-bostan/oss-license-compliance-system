@@ -3,22 +3,22 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.9 |
+| Sürüm | 0.2.10 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.9 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.10 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.9 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.10 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.1 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.9 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.9 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.10 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.10 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.9 | Aktif | Tümü |
-| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.9 | Aktif | 01 |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.10 | Aktif | Tümü |
+| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-003 | `docs/01-domain-research/license-taxonomy.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -42,6 +42,11 @@
 | RES-RAG-012 | `docs/01-domain-research/rag-architecture-concept.md` | 0.1 | İncelemeye hazır | 01 |
 | RES-013 | `docs/01-domain-research/ai-model-and-tool-comparison.md` | 0.1 | İncelemeye hazır | 01 |
 | RES-MTX-013 | `docs/01-domain-research/ai-technology-comparison-matrix.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-014 | `docs/01-domain-research/ai-reliability-and-evaluation.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-EVAL-014 | `docs/01-domain-research/ai-evaluation-plan.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-008 | `docs/01-domain-research/glossary.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-REF-008 | `docs/01-domain-research/references.md` | 0.1 | İncelemeye hazır | 01 |
+| RES-009 | `docs/01-domain-research/domain-research-report.md` | 0.1 | İncelemeye hazır | 01 |
 | DIR-BEN-001 | `docs/02-benchmark/README.md` | 0.1.0 | Yer tutucu | 02 |
 | DIR-REQ-001 | `docs/03-requirements/README.md` | 0.1.0 | Yer tutucu | 04 |
 | DIR-ARC-001 | `docs/04-architecture/README.md` | 0.1.0 | Yer tutucu | 05 |
@@ -73,3 +78,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |
 | 0.2.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
 | 0.2.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
+| 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |
