@@ -22,7 +22,9 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Grup 3 ve Aşama 01 belgeleri kullanıcı incelemesini bekliyor. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
+Aşama 01 sonuç raporu üzerinden kabul edildi. Aşama 02’de BEN-001–BEN-003 belgeleri incelemeye hazır. [Benchmark Grup 1](docs/02-benchmark/README.md) ve [aşama geçiş kaydı](docs/00-project-management/progress-log.md#aşama-01-kapanışı-ve-aşama-02-başlangıcı).
+
+Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 
 Grup 2 çıktıları. [RES-011 LLM ve Transformer](docs/01-domain-research/llm-and-transformer.md), [RES-012 RAG](docs/01-domain-research/rag-and-embeddings.md) ve [RES-013 teknoloji adayları](docs/01-domain-research/ai-model-and-tool-comparison.md).
 

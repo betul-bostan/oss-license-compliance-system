@@ -1,12 +1,13 @@
 # Değişiklik Günlüğü
 
-- Grup 3 kapsamında RES-014 değerlendirme planı, RES-008 sözlük ve kaynak dizini, RES-009 bütünleşik rapor eklendi.
 Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yaklaşımı teknoloji ve yayın stratejisi belirlendiğinde kesinleştirilecektir.
 
 ## [Unreleased]
 
 ### Added
 
+- BEN-001–BEN-003 kapsamında ORT, FOSSology ve ScanCode Toolkit profilleri ile BEN-006 için ortak ölçütler eklendi.
+- Grup 3 kapsamında RES-014 değerlendirme planı, RES-008 sözlük ve kaynak dizini, RES-009 bütünleşik rapor eklendi.
 - Grup 2 kapsamında RES-011, RES-012 ve RES-013 araştırmaları ve aday teknoloji matrisi eklendi.
 - Grup 1 kapsamında RES-007 ve RES-010 araştırma belgeleri ve PLAN-001 sabit plan referansı eklendi.
 - CR-001 kapsamında AI entegrasyonu beklentisi, RES-010–RES-014 ve teknoloji öğrenme şablonu kaydedildi.
@@ -19,3 +20,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 - RES-001 temel kavramlar araştırması incelemeye hazırlandı.
 
 - Proje dokümantasyonu ve mühendislik çalışma altyapısı.
+
+### Changed
+
+- Aşama 01’in sonuç raporu üzerinden kabulü ve Aşama 02 başlangıcı yönetim kayıtlarına işlendi.

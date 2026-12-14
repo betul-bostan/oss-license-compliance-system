@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.10 |
+| Sürüm | 0.2.11 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -78,9 +78,7 @@ Grup 2 sonuç raporu incelendi ve Grup 3’e geçiş uygun bulundu. İnceleme pa
 
 Beş belge şablonu, 14 görev ve kriter karşılığı, 73 bulgu ile 11 adayın ilişkileri, 111 kaynak kimliği, 56 terim, 10 ölçüt, üç deney kolu, yedi temsili vaka, envanter ve Markdown bağlantıları kontrol edildi. Deney ve ücretli API çağrısı yürütülmedi. Yol haritası değişmedi.
 
-## Sonraki görev
-
-Grup 3 ve Aşama 01 kullanıcı incelemesi bekleniyor. Aşama 01 açık.
+## Önceki araştırma doğrulama kayıtları
 
 RES-006 belge kontrolünde ISO/IEC 5230:2020 §§3.1–3.6 altındaki 13 eşleştirme, sekiz kaynak kaydı, FND-047–FND-056, örnek politika kararları, denetim izi alanları, Mermaid akışının metinsel yapısı, Markdown bağlantıları ve belge envanteri doğrulandı. Mermaid görsel doğrulaması yapılmadı.
 
@@ -90,7 +88,27 @@ RES-004 belge kontrolünde üç şablon ve envanter kaydı, 13 matris ve kural e
 
 RES-003 tesliminde 12 SPDX kimliği ve OSI onay alanı, üç tablonun 36 lisans satırı, 14 veri alanı, beş kavramsal kayıt, kaynak ve bulgu kimlikleri, Markdown bağlantıları ve belge envanteri kontrol edildi. Mermaid bağlantılarının metinsel yapısı doğrulandı. Görsel doğrulama yapılmadı.
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır. Aşama 01 kullanıcı incelemesi bekliyor.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır.
+
+## Aşama 01 kapanışı ve Aşama 02 başlangıcı
+
+Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
+
+Aşama 02 Benchmark Grup 1, önceki alan araştırmasını girdi alarak başlatıldı. Belgelenmiş özellikler ve çalıştırma gerektiren doğrulamalar ayrı kaydedildi.
+
+| Görev | Durum | Belge |
+|---|---|---|
+| BEN-001 | İncelemeye hazır | [OSS Review Toolkit](../02-benchmark/oss-review-toolkit-analysis.md) |
+| BEN-002 | İncelemeye hazır | [FOSSology](../02-benchmark/fossology-analysis.md) |
+| BEN-003 | İncelemeye hazır | [ScanCode Toolkit](../02-benchmark/scancode-toolkit-analysis.md) |
+
+[Ortak ölçütler](../02-benchmark/README.md#ortak-ölçütler) BEN-006 için kaydedildi. Araç çalıştırma, performans ve çıktı şema testleri yürütülmedi.
+
+Üç belge için şablon ve görev durumu, 32 kaynak kaydı, mevcut gereksinim adayı ilişkileri, beş ortak ölçüt, Markdown bağlantıları, belge envanteri ve Git değişiklik kapsamı kontrol edildi. Açılamayan kaynak görünümleri ve sürümsüz kılavuzların sınırları ilgili belgelerde kaydedildi.
+
+## Sonraki görev
+
+Benchmark Grup 1 için kullanıcı incelemesini ve yeni talimatı beklemek.
 
 ## Değişiklik geçmişi
 
@@ -108,3 +126,4 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 | 0.2.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
 | 0.2.9 | 2026-12-14 | Grup 2 araştırma çıktıları ve Grup 1 rapor incelemesi kaydedildi. |
 | 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |
+| 0.2.11 | 2026-12-14 | Aşama 01 rapor kabulü, Aşama 02 başlangıcı ve BEN-001–BEN-003 teslimi kaydedildi. |
