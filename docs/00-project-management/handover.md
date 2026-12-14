@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.6 |
+| Sürüm | 0.2.7 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-13 |
+| Güncellenme tarihi | 2026-12-14 |
 
 ## Projenin tanımı ve amacı
 
@@ -16,6 +16,7 @@
 - Çalışan uygulama
 - Profesyonel proje dokümantasyonu
 - 10–15 dakikalık sunum
+- Uygulamada yapay zekâ entegrasyonu ve kullanılan bütün teknolojilerin çalışma mantığının sunumda açıklanması ([CR-001](change-requests/CR-001-ai-integration.md))
 
 ## Repository bilgileri
 
@@ -44,8 +45,11 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 Aşama 01 devam ediyor. RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007–RES-009 planlandı.
 
+RES-007 sonrasında AI araştırmaları RES-010–RES-014, ardından RES-008 ve RES-009 planlandı. Teknoloji seçimi kesinleştiğinde her kullanılan teknoloji için [ayrı öğrenme belgesi](../templates/technology-study-template.md) hazırlanacak.
+
 ## Henüz kesinleşmemiş kararlar
 
+- AI kullanım senaryosu, model, teknoloji, kaynak erişimi ve değerlendirme yöntemi
 - Teknoloji yığını ve frameworkler
 - Desteklenecek manifest ve paket ekosistemleri
 - Lisans/veri kaynakları ve eşleştirme stratejisi
@@ -90,3 +94,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
 | 0.2.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
 | 0.2.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
+| 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |

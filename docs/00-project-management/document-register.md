@@ -3,22 +3,22 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.6 |
+| Sürüm | 0.2.7 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-13 |
+| Güncellenme tarihi | 2026-12-14 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.6 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.7 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.6 | Aktif | Tümü |
-| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.0 | Başlangıç taslağı | 00–03 |
-| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.6 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.6 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.6 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.7 | Aktif | Tümü |
+| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.1 | Başlangıç taslağı | 00–03 |
+| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.7 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.7 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.6 | Aktif | Tümü |
-| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.6 | Aktif | 01 |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.7 | Aktif | Tümü |
+| RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.7 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-003 | `docs/01-domain-research/license-taxonomy.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -43,6 +43,8 @@
 | DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
 | ADR-IDX-001 | `docs/adr/README.md` | 0.1.0 | Aktif | 05–10 |
 | TPL-DOC-001 | `docs/templates/document-template.md` | 1.0.0 | Aktif | Tümü |
+| TPL-TECH-001 | `docs/templates/technology-study-template.md` | 1.0.0 | Aktif | 05, 10 |
+| CR-001 | `docs/00-project-management/change-requests/CR-001-ai-integration.md` | 0.1.0 | Akademik beklentiler kaydedildi, teknik kararlar açık | 01, 03–05, 10 |
 
 GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması oldukları için doküman kimliği envanterine dahil edilmemiştir.
 
@@ -58,3 +60,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
 | 0.2.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
 | 0.2.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
+| 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |

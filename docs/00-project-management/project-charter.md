@@ -3,9 +3,10 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-CHR-001 |
-| Sürüm | 0.1.0 |
+| Sürüm | 0.1.1 |
 | Durum | Başlangıç taslağı |
-| Oluşturulma / güncellenme tarihi | 2026-12-13 |
+| Oluşturulma tarihi | 2026-12-13 |
+| Güncellenme tarihi | 2026-12-14 |
 
 ## Amaç
 
@@ -23,7 +24,7 @@ Projenin doğrulanmış akademik çerçevesini, başlangıç kapsamını, teslim
 
 ## Başlangıç kapsamı
 
-MVP; bağımlılık bildirimi içeren bir manifestin alınması, bağımlılık lisans bilgilerinin eşleştirilmesi ve teknik risk bulgularının raporlanmasıyla sınırlıdır. Desteklenecek manifest türleri, lisans veri kaynakları, risk sınıflandırması, kullanıcı rolleri ve dağıtım biçimi gereksinim ve araştırma aşamalarında kararlaştırılacaktır.
+Başlangıç MVP çekirdeği, bağımlılık bildirimi içeren bir manifestin alınması, lisans bilgilerinin eşleştirilmesi ve teknik risk bulgularının raporlanmasıdır. [CR-001](change-requests/CR-001-ai-integration.md) ile akademik teslim kapsamına yapay zekâ entegrasyonu eklendi. Entegrasyonun MVP’deki yeri, işlevi ve kabul ölçütleri araştırma, yapılabilirlik ve gereksinim aşamalarında belirlenecek. Desteklenecek manifest türleri, lisans veri kaynakları, risk sınıflandırması, kullanıcı rolleri ve dağıtım biçimi gereksinim ve araştırma aşamalarında kararlaştırılacaktır.
 
 ## Kapsam dışı veya sınırlandırılmış konular
 
@@ -44,7 +45,8 @@ Ek paydaşlar gereksinim analizi sırasında doğrulanacaktır.
 - Onaylanan MVP işlevlerinin izlenebilir gereksinimlere göre çalışması
 - Test sonuçlarının gerçek kanıtlarla raporlanması
 - Teknik kararların ve proje ilerlemesinin repository içinde izlenebilmesi
-- Teslim dokümanı ve sunumun akademik beklentileri karşılaması
+- Uygulamadaki yapay zekâ işlevinin onaylanan senaryoda gösterilmesi ve doğrulanmamış AI çıktılarının lisans kararlarını değiştiremediğinin kanıtlanması
+- Sunumda kullanılan bütün teknolojilerin açıklanması ve öğrencinin çalışma mantığını bir örnekle gösterebilmesi
 
 ## Başlangıç riskleri
 
@@ -56,7 +58,7 @@ Ek paydaşlar gereksinim analizi sırasında doğrulanacaktır.
 
 ## Henüz kesinleşmemiş kararlar
 
-Teknoloji yığını, desteklenecek ekosistemler ve manifestler, veri kaynakları, lisans uyumluluk modeli, kurum politikası modeli, kullanıcı deneyimi ve dağıtım stratejisi değerlendirme aşamasındadır.
+AI entegrasyon yaklaşımı, model, belge erişim yöntemi ve değerlendirme ölçütleri açıktır. Teknoloji yığını, desteklenecek ekosistemler ve manifestler, veri kaynakları, lisans uyumluluk modeli, kurum politikası modeli, kullanıcı deneyimi ve dağıtım stratejisi değerlendirme aşamasındadır.
 
 ## Onay ve değişiklik yönetimi
 
@@ -67,3 +69,4 @@ Bu belge başlangıç taslağıdır. Kapsam ve başarı ölçütleri gereksinim 
 | Sürüm | Tarih | Açıklama |
 |---|---|---|
 | 0.1.0 | 2026-12-13 | Başlangıç taslağı oluşturuldu |
+| 0.1.1 | 2026-12-14 | CR-001 akademik beklentileri kapsam ve başarı ölçütlerine eklendi. |

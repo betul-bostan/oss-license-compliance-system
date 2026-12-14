@@ -3,9 +3,10 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.6 |
+| Sürüm | 0.1.7 |
 | Durum | Aktif |
-| Oluşturulma / güncellenme tarihi | 2026-12-13 |
+| Oluşturulma tarihi | 2026-12-13 |
+| Güncellenme tarihi | 2026-12-14 |
 
 ## Amaç ve kapsam
 
@@ -88,10 +89,60 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 - **Çıktılar:** SCA/SBOM kavram ayrımı, biçim karşılaştırma ölçütleri ve sisteme yönelik aday veri gereksinimleri.
 - **Tamamlanma kriterleri:** Kavramlar kaynaklı; standart sürümleri belirtilmiş; tespit ile doğrulama sınırlılıkları açıklanmış.
 
+## RES-010 — Yapay zekâ ve NLP temelleri
+
+**Durum:** Planlandı.
+
+- **Araştırma soruları:** Yapay zekâ, makine öğrenmesi ve doğal dil işleme hangi görevleri çözer? Lisans metinlerinde sınıflandırma, bilgi çıkarımı ve açıklama nasıl ayrılır?
+- **Yöntem:** Temel kavramları karşılaştır ve proje senaryolarına bağla.
+- **Beklenen kaynak türleri:** Akademik ders kaynakları, temel makaleler ve resmî teknik belgeler.
+- **Çıktılar:** Kaynaklı kavram özeti ve aday kullanım senaryoları.
+- **Tamamlanma kriterleri:** Her senaryoda girdi, çıktı, beklenen yarar ve sınır açıklanır.
+
+## RES-011 — LLM ve Transformer mimarisi
+
+**Durum:** Planlandı.
+
+- **Araştırma soruları:** Token, dikkat, bağlam penceresi, eğitim ve çıkarım nasıl ilişkilidir? Üretim neden doğrulama gerektirir?
+- **Yöntem:** Birincil mimari kaynaklarını incele ve örnek metin akışını kavramsal olarak anlat.
+- **Beklenen kaynak türleri:** Özgün Transformer ve dil modeli yayınları, resmî mimari belgeleri.
+- **Çıktılar:** Mimari açıklama ve örnek girdi-çıktı akışı.
+- **Tamamlanma kriterleri:** Ana bileşenler, çalışma mantığı ve lisans analizine ilişkin sınırlılıklar kaynaklandırılır.
+
+## RES-012 — RAG, Embedding ve belge erişimi
+
+**Durum:** Planlandı.
+
+- **Araştırma soruları:** Belge seçimi, parçalara ayırma, embedding, erişim, yeniden sıralama ve kaynak atfı nasıl işler?
+- **Yöntem:** Lisans metni ve standart maddesi erişim senaryolarını karşılaştır.
+- **Beklenen kaynak türleri:** Özgün RAG ve bilgi erişimi yayınları, resmî belge ve veri kaynakları.
+- **Çıktılar:** Kavramsal veri akışı, kaynak sürümleme ve değerlendirme adayları.
+- **Tamamlanma kriterleri:** Zincir, yanlış veya eksik pasaj senaryosu ve kaynak izlenebilirliği açıklanır.
+
+## RES-013 — Yapay zekâ model ve araç karşılaştırması
+
+**Durum:** Planlandı.
+
+- **Araştırma soruları:** Kural çekirdeğini tamamlayacak modeller ve araçlar hangi senaryolarda değerlendirilebilir?
+- **Yöntem:** Ortak görev ve ölçütlerle yerel ve servis tabanlı seçenekleri karşılaştırmayı planla.
+- **Beklenen kaynak türleri:** Resmî model kartları, lisanslar, servis belgeleri ve bağımsız ölçüm yayınları.
+- **Çıktılar:** Kalite, gizlilik, lisans, maliyet, gecikme ve öğrenme yükü için aday matrisi.
+- **Tamamlanma kriterleri:** Varsayımlar kayıtlı, ölçütler karşılaştırılabilir ve sonuçların karar girdisi olduğu açık.
+
+## RES-014 — AI güvenilirliği ve değerlendirme yöntemleri
+
+**Durum:** Planlandı.
+
+- **Araştırma soruları:** Kaynak doğruluğu, hata, belirsizlik ve doğrulanmamış karar değişikliği nasıl ölçülür?
+- **Yöntem:** Beklenen sonucu bilinen senaryolar, başarısızlık örnekleri ve insan incelemesiyle değerlendirme planı oluştur.
+- **Beklenen kaynak türleri:** Güvenilir AI değerlendirme rehberleri, uygun akademik yayınlar ve lisans metinleri.
+- **Çıktılar:** Test vakaları ve kaynak doğruluğu, yanlış açıklama ve incelemeye yönlendirme ölçütleri.
+- **Tamamlanma kriterleri:** Başarı ölçütleri tanımlı, AI çıktısının doğrulanmadan lisans kararını değiştiremeyeceği sınanabilir.
+
 ## RES-008 — Kavram sözlüğü ve kaynakça
 
 - **Araştırma soruları:** Önceki görevlerde hangi terimler tutarlı tanım gerektirir? Kaynak kayıtları hangi ortak biçimde sunulmalıdır? Çelişkili terminoloji nasıl yönetilmelidir?
-- **Yöntem:** RES-001–RES-007 çıktılarındaki terim ve kaynakları konsolide etmek; her tanımı asıl kaynağa izlemek; yinelenen kayıtları ayıklamak.
+- **Yöntem:** RES-001–RES-007 ve RES-010–RES-014 çıktılarındaki terim ve kaynakları konsolide etmek; her tanımı asıl kaynağa izlemek; yinelenen kayıtları ayıklamak.
 - **Beklenen kaynak türleri:** Önceki görevlerin doğrulanmış birincil ve akademik kaynakları; seçilecek akademik atıf standardı.
 - **Çıktılar:** Alfabetik kavram sözlüğü, normalize edilmiş kaynakça ve terim eşleştirme notları.
 - **Tamamlanma kriterleri:** Her terim kaynaklı veya proje tanımı olarak etiketli; kaynakça tek biçimli; kırık/eksik kayıtlar çözülmüş ya da açıkça işaretlenmiş.
@@ -99,18 +150,18 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 ## RES-009 — Bütünleşik alan araştırma raporu
 
 - **Araştırma soruları:** Araştırma bulguları proje problemi, kapsamı ve gereksinimlerine hangi doğrulanmış temeli sağlar? Hangi belirsizlikler ve açık sorular sonraki aşamalara taşınmalıdır?
-- **Yöntem:** RES-001–RES-008 sonuçlarını sentezlemek; iddia-kaynak izlenebilirliğini denetlemek; çelişki ve boşlukları açıklamak.
+- **Yöntem:** RES-001–RES-008 ve RES-010–RES-014 sonuçlarını sentezlemek; iddia-kaynak izlenebilirliğini denetlemek; çelişki ve boşlukları açıklamak.
 - **Beklenen kaynak türleri:** Önceki araştırma görevlerinin doğrulanmış çıktıları ve bunların birincil/akademik kaynakları.
 - **Çıktılar:** Bütünleşik alan araştırma raporu, yönetici özeti, açık sorular ve gereksinim aşamasına girdiler.
 - **Tamamlanma kriterleri:** Alt görevler tamamlanmış; rapor içi tutarlılık ve kaynak bağlantıları doğrulanmış; yorumlarla kanıtlar ayrılmış; incelemeye hazır.
 
 ## Bağımlılıklar ve sıralama
 
-RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yürütülür. RES-008 bu görevlerin doğrulanmış çıktılarından, RES-009 ise RES-001–RES-008 tamamlandıktan sonra üretilir.
+Yürütme sırası **RES-001–RES-007 → RES-010–RES-014 → RES-008 → RES-009**. [CR-001](../00-project-management/change-requests/CR-001-ai-integration.md) kapsamındaki beş görev planlandı. RES-008, OSS ve AI araştırmalarının doğrulanmış terim ve kaynaklarını birleştirir. RES-009 bu görevlerin bulgularını ve RES-008 çıktısını sentezler.
 
 ## Plan doğrulama kriterleri
 
-- Dokuz görev benzersiz kimlikle tanımlıdır.
+- On dört görev benzersiz kimlikle tanımlıdır.
 - Her görevde araştırma soruları, yöntem, kaynak türleri, çıktılar ve tamamlanma kriterleri vardır.
 - Araştırma sonuçları veya doğrulanmamış kaynak künyeleri içermez.
 
@@ -125,3 +176,4 @@ RES-001–RES-007 birbirleriyle ilişkili olmakla birlikte ayrı kayıtlarla yü
 | 0.1.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
 | 0.1.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
 | 0.1.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
+| 0.1.7 | 2026-12-14 | CR-001 kapsamında RES-010–RES-014 ve yürütme sırası eklendi. |

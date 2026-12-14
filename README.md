@@ -12,13 +12,13 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 - lisans eşleştirme,
 - raporlama.
 
-Teknoloji yığını ve ayrıntılı kapsam henüz kesinleştirilmemiştir.
+Öğretim elemanının 14 Aralık 2026 tarihli beklentisiyle yapay zekâ entegrasyonu akademik teslim kapsamına eklendi. Entegrasyonun görevi, MVP’deki yeri ve teknoloji seçimi araştırma ve yapılabilirlik aşamalarında belirlenecek.
 
 ## Akademik teslim çıktıları
 
 - Çalışan uygulama
 - Profesyonel proje dokümantasyonu
-- 10–15 dakikalık sunum
+- Kullanılan bütün teknolojilerin çalışma mantığını ve projedeki görevini açıklayan 10–15 dakikalık sunum
 
 ## Mevcut aşama
 
@@ -35,6 +35,8 @@ Aşama 01 devam ediyor. [RES-006 OpenChain ve OSS Governance araştırması](doc
 - [Alan araştırması planı](docs/01-domain-research/research-plan.md)
 - [Mimari karar kayıtları](docs/adr/README.md)
 - [Doküman şablonu](docs/templates/document-template.md)
+- [CR-001 kapsam değişikliği](docs/00-project-management/change-requests/CR-001-ai-integration.md)
+- [Teknoloji öğrenme şablonu](docs/templates/technology-study-template.md)
 
 ## Çalışma ilkeleri
 

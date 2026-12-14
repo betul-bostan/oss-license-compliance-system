@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.6 |
+| Sürüm | 0.2.7 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-13 |
+| Güncellenme tarihi | 2026-12-14 |
 
 Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle desteklenen sonuçları kaydeder.
 
@@ -36,6 +36,12 @@ Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle 
 | Normal push | Başarılı — `origin/main` |
 | Push sonrası doğrulama | Başarılı — `HEAD` = `origin/main` = `fab0017b672e1aba65f6cd659417a2b2129bdcf1`; fark `0/0`; çalışma ağacı temiz |
 
+## CR-001 kapsam değişikliği
+
+14 Aralık 2026 tarihli öğretim elemanı görüşmesinde bildirilen AI entegrasyonu ve teknoloji açıklama beklentileri [CR-001](change-requests/CR-001-ai-integration.md) kaydına işlendi. RES-010–RES-014 planlandı ve teknoloji öğrenme şablonu eklendi. Teknik karar durumu açık.
+
+Belge kontrolünde 14 araştırma kimliği ve sırası, mevcut araştırma durumları, öğrenme şablonunun 14 alanı, envanter ve Markdown iç bağlantıları doğrulandı.
+
 ## Sonraki görev
 
 RES-006 için kullanıcı incelemesi bekleniyor. Sıradaki planlı görev RES-007.
@@ -62,3 +68,4 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 | 0.2.4 | 2026-12-13 | RES-004 çıktıları incelemeye sunuldu. |
 | 0.2.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
 | 0.2.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
+| 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |
