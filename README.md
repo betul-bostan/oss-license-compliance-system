@@ -22,7 +22,7 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 02 benchmark belgeleri ve BEN-006 değerlendirmesi kullanıcı incelemesine hazır. [Benchmark dizini](docs/02-benchmark/README.md), [karşılaştırma matrisi](docs/02-benchmark/benchmark-comparison-matrix.md) ve [Grup 2 teslim kaydı](docs/00-project-management/progress-log.md#benchmark-grup-2-teslimi).
+Aşama 02, paylaşılan doküman temelli benchmark sonuç raporu üzerinden kabul edildi. Aşama 03’te SCP-001–SCP-003 incelemeye hazır. [Kapsam Grup 1](docs/03-requirements/README.md), [aşama geçiş kaydı](docs/00-project-management/progress-log.md#aşama-02-kapanışı-ve-aşama-03-başlangıcı) ve [benchmark dizini](docs/02-benchmark/README.md).
 
 Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-CHR-001 |
-| Sürüm | 0.1.1 |
+| Sürüm | 0.1.2 |
 | Durum | Başlangıç taslağı |
 | Oluşturulma tarihi | 2026-12-13 |
 | Güncellenme tarihi | 2026-12-14 |
@@ -25,6 +25,8 @@ Projenin doğrulanmış akademik çerçevesini, başlangıç kapsamını, teslim
 ## Başlangıç kapsamı
 
 Başlangıç MVP çekirdeği, bağımlılık bildirimi içeren bir manifestin alınması, lisans bilgilerinin eşleştirilmesi ve teknik risk bulgularının raporlanmasıdır. [CR-001](change-requests/CR-001-ai-integration.md) ile akademik teslim kapsamına yapay zekâ entegrasyonu eklendi. Entegrasyonun MVP’deki yeri, işlevi ve kabul ölçütleri araştırma, yapılabilirlik ve gereksinim aşamalarında belirlenecek. Desteklenecek manifest türleri, lisans veri kaynakları, risk sınıflandırması, kullanıcı rolleri ve dağıtım biçimi gereksinim ve araştırma aşamalarında kararlaştırılacaktır.
+
+Kapsam Grup 1, yazılım geliştiricileri birincil kullanıcı olarak önerir. Tek ekosistemli statik çekirdek ve ayrı AI açıklama bileşeni koşullu olarak yapılabilir bulundu. npm yaklaşımı [ADR-001](../adr/ADR-001-manifest-ecosystem.md) kapsamında öneridir. Nihai kapsam onayı SCP-009’a aittir. [Kapsam belgeleri](../03-requirements/README.md).
 
 ## Kapsam dışı veya sınırlandırılmış konular
 
@@ -70,3 +72,4 @@ Bu belge başlangıç taslağıdır. Kapsam ve başarı ölçütleri gereksinim 
 |---|---|---|
 | 0.1.0 | 2026-12-13 | Başlangıç taslağı oluşturuldu |
 | 0.1.1 | 2026-12-14 | CR-001 akademik beklentileri kapsam ve başarı ölçütlerine eklendi. |
+| 0.1.2 | 2026-12-14 | Kapsam Grup 1 belgeleri ve ekosistem önerisi ilişkilendirildi. |

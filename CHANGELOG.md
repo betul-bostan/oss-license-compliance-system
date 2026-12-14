@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- SCP-001–SCP-003 kapsamında problem ve hedef kullanıcılar, yapılabilirlik, ekosistem karşılaştırması ve ADR-001 önerisi eklendi.
 - BEN-004–BEN-006 kapsamında GitHub Dependency Review analizi, AI lisans literatürü, karşılaştırma matrisi ve değerlendirme raporu eklendi.
 - BEN-001–BEN-003 kapsamında ORT, FOSSology ve ScanCode Toolkit profilleri ile BEN-006 için ortak ölçütler eklendi.
 - Grup 3 kapsamında RES-014 değerlendirme planı, RES-008 sözlük ve kaynak dizini, RES-009 bütünleşik rapor eklendi.
@@ -24,5 +25,6 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Changed
 
+- Aşama 02’nin sonuç raporu üzerinden kabulü ve Aşama 03 başlangıcı yönetim kayıtlarına işlendi.
 - Benchmark Grup 1 rapor incelemesi ve Aşama 02’nin kullanıcı incelemesini beklediği kaydedildi.
 - Aşama 01’in sonuç raporu üzerinden kabulü ve Aşama 02 başlangıcı yönetim kayıtlarına işlendi.

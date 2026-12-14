@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.12 |
+| Sürüm | 0.2.13 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.12 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.13 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.12 | Aktif | Tümü |
-| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.1 | Başlangıç taslağı | 00–03 |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.13 | Aktif | Tümü |
+| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.2 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.12 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.12 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.13 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.13 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.12 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.13 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -47,7 +47,7 @@
 | RES-008 | `docs/01-domain-research/glossary.md` | 0.1 | İncelemeye hazır | 01 |
 | RES-REF-008 | `docs/01-domain-research/references.md` | 0.1 | İncelemeye hazır | 01 |
 | RES-009 | `docs/01-domain-research/domain-research-report.md` | 0.1 | İncelemeye hazır | 01 |
-| DIR-BEN-001 | `docs/02-benchmark/README.md` | 0.3.0 | Aktif | 02 |
+| DIR-BEN-001 | `docs/02-benchmark/README.md` | 0.3.1 | Aktif | 02 |
 | BEN-001 | `docs/02-benchmark/oss-review-toolkit-analysis.md` | 0.1 | İncelemeye hazır | 02 |
 | BEN-002 | `docs/02-benchmark/fossology-analysis.md` | 0.1 | İncelemeye hazır | 02 |
 | BEN-003 | `docs/02-benchmark/scancode-toolkit-analysis.md` | 0.1 | İncelemeye hazır | 02 |
@@ -55,14 +55,18 @@
 | BEN-005 | `docs/02-benchmark/ai-license-analysis-literature.md` | 0.1 | İncelemeye hazır | 02 |
 | BEN-MTX-006 | `docs/02-benchmark/benchmark-comparison-matrix.md` | 0.1 | İncelemeye hazır | 02 |
 | BEN-006 | `docs/02-benchmark/benchmark-analysis-report.md` | 0.1 | İncelemeye hazır | 02 |
-| DIR-REQ-001 | `docs/03-requirements/README.md` | 0.1.0 | Yer tutucu | 04 |
+| DIR-REQ-001 | `docs/03-requirements/README.md` | 0.2.0 | Aktif | 03–04 |
+| SCP-001 | `docs/03-requirements/problem-definition-and-target-users.md` | 0.1 | İncelemeye hazır | 03 |
+| SCP-002 | `docs/03-requirements/feasibility-study.md` | 0.1 | İncelemeye hazır | 03 |
+| SCP-003 | `docs/03-requirements/manifest-ecosystem-selection.md` | 0.1 | İncelemeye hazır | 03 |
 | DIR-ARC-001 | `docs/04-architecture/README.md` | 0.1.0 | Yer tutucu | 05 |
 | DIR-DSN-001 | `docs/05-design/README.md` | 0.1.0 | Yer tutucu | 05 |
 | DIR-TST-001 | `docs/06-testing/README.md` | 0.1.0 | Yer tutucu | 09 |
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
 | DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
-| ADR-IDX-001 | `docs/adr/README.md` | 0.1.0 | Aktif | 05–10 |
+| ADR-IDX-001 | `docs/adr/README.md` | 0.2.0 | Aktif | 03–10 |
+| ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.1 | Önerildi | 03 |
 | TPL-DOC-001 | `docs/templates/document-template.md` | 1.0.0 | Aktif | Tümü |
 | TPL-TECH-001 | `docs/templates/technology-study-template.md` | 1.0.0 | Aktif | 05, 10 |
 | CR-001 | `docs/00-project-management/change-requests/CR-001-ai-integration.md` | 0.1.0 | Akademik beklentiler kaydedildi, teknik kararlar açık | 01, 03–05, 10 |
@@ -88,3 +92,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.10 | 2026-12-14 | Grup 3 teslimi, Grup 2 rapor incelemesi ve Aşama 01 inceleme durumu kaydedildi. |
 | 0.2.11 | 2026-12-14 | Aşama 01 rapor kabulü, Aşama 02 başlangıcı ve BEN-001–BEN-003 teslimi kaydedildi. |
 | 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |
+| 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |

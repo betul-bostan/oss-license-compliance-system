@@ -1,3 +1,7 @@
 # Mimari Karar Kayıtları
 
-Bu klasör önemli teknik kararları ADR biçiminde barındıracaktır. Her kayıt bağlamı, değerlendirilen seçenekleri, kararı, gerekçeyi ve sonuçları içerecek; `ADR-NNN` kimliğiyle izlenecektir. Henüz mimari karar alınmamıştır.
+Her ADR, bağlamı, değerlendirilen seçenekleri, kararı, gerekçeyi ve sonuçları benzersiz kimlikle izler.
+
+| Kimlik | Karar | Durum | Dayanak |
+|---|---|---|---|
+| ADR-001 | [Başlangıç manifest ekosistemi](ADR-001-manifest-ecosystem.md) | Önerildi | [SCP-003](../03-requirements/manifest-ecosystem-selection.md). Nihai kapsam onayı SCP-009’a ait. |
