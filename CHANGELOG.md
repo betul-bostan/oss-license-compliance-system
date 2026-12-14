@@ -1,5 +1,6 @@
 # Değişiklik Günlüğü
 
+- Grup 1 kapsamında RES-007 ve RES-010 araştırma belgeleri ve PLAN-001 sabit plan referansı eklendi.
 - CR-001 kapsamında AI entegrasyonu beklentisi, RES-010–RES-014 ve teknoloji öğrenme şablonu kaydedildi.
 Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yaklaşımı teknoloji ve yayın stratejisi belirlendiğinde kesinleştirilecektir.
 

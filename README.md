@@ -22,12 +22,13 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 01 devam ediyor. [RES-006 OpenChain ve OSS Governance araştırması](docs/01-domain-research/openchain-and-governance.md) kullanıcı incelemesini bekliyor.
+Aşama 01 devam ediyor. Grup 1 çıktıları incelemeye hazır. [RES-006 OpenChain](docs/01-domain-research/openchain-and-governance.md), [RES-007 SCA ve SBOM](docs/01-domain-research/sca-and-sbom.md) ve [RES-010 AI ve NLP](docs/01-domain-research/ai-and-nlp-fundamentals.md).
 
 ## Dokümantasyon
 
 - [Proje tanımlama belgesi](docs/00-project-management/project-charter.md)
 - [Yol haritası](docs/00-project-management/roadmap.md)
+- [PLAN-001 sabit yol haritası referansı](docs/00-project-management/PLAN-001-roadmap-baseline.md)
 - [İlerleme günlüğü](docs/00-project-management/progress-log.md)
 - [Devir belgesi](docs/00-project-management/handover.md)
 - [Ortam raporu](docs/00-project-management/environment-report.md)

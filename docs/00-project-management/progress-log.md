@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.7 |
+| Sürüm | 0.2.8 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-14 |
 
@@ -42,9 +42,21 @@ Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle 
 
 Belge kontrolünde 14 araştırma kimliği ve sırası, mevcut araştırma durumları, öğrenme şablonunun 14 alanı, envanter ve Markdown iç bağlantıları doğrulandı.
 
+## Grup 1 araştırma teslimi
+
+14 Aralık 2026. CR-001 kaydı doğrulandı ve eksik [PLAN-001](PLAN-001-roadmap-baseline.md) referansı mevcut sıra ve Grup 1 talimatına göre kaydedildi.
+
+| Görev | Durum | Kanıt |
+|---|---|---|
+| RES-006 | Önceki teslim doğrulandı, incelemeye hazır | Üç belge `ea4e820` teslimiyle eşleşiyor. ISO/IEC 5230 için 13 alt madde, örnek politika, denetim izi ve sertifikasyon sınırı kayıtlı. |
+| RES-007 | İncelemeye hazır | [SCA ve SBOM araştırması](../01-domain-research/sca-and-sbom.md) ve iki destek belgesi. |
+| RES-010 | İncelemeye hazır | [AI ve NLP temelleri](../01-domain-research/ai-and-nlp-fundamentals.md). |
+
+Belge kontrolünde sabit yol haritası ve CR-001, önceki RES-006 teslimi, dört yeni araştırma belgesi, görev sırası, 30 kaynak kimliği, yedi bulgu, mevcut aday ilişkileri, envanter ve Markdown bağlantıları doğrulandı. Bağımlılık grafı metinsel olarak kontrol edildi. Görsel doğrulama, paket taraması, SBOM üretimi veya AI ölçümü yapılmadı.
+
 ## Sonraki görev
 
-RES-006 için kullanıcı incelemesi bekleniyor. Sıradaki planlı görev RES-007.
+Grup 1 için kullanıcı incelemesi bekleniyor. RES-011 planlıdır.
 
 RES-006 belge kontrolünde ISO/IEC 5230:2020 §§3.1–3.6 altındaki 13 eşleştirme, sekiz kaynak kaydı, FND-047–FND-056, örnek politika kararları, denetim izi alanları, Mermaid akışının metinsel yapısı, Markdown bağlantıları ve belge envanteri doğrulandı. Mermaid görsel doğrulaması yapılmadı.
 
@@ -54,7 +66,7 @@ RES-004 belge kontrolünde üç şablon ve envanter kaydı, 13 matris ve kural e
 
 RES-003 tesliminde 12 SPDX kimliği ve OSI onay alanı, üç tablonun 36 lisans satırı, 14 veri alanı, beş kavramsal kayıt, kaynak ve bulgu kimlikleri, Markdown bağlantıları ve belge envanteri kontrol edildi. Mermaid bağlantılarının metinsel yapısı doğrulandı. Görsel doğrulama yapılmadı.
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011–RES-014, RES-008 ve RES-009 planlıdır.
 
 ## Değişiklik geçmişi
 
@@ -69,3 +81,4 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 | 0.2.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
 | 0.2.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
 | 0.2.7 | 2026-12-14 | CR-001 kapsam değişikliği ve öğrenme planı işlendi. |
+| 0.2.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | RES-PLN-001 |
-| Sürüm | 0.1.7 |
+| Sürüm | 0.1.8 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-13 |
 | Güncellenme tarihi | 2026-12-14 |
@@ -23,7 +23,7 @@ OSS lisans uyumluluk analiz sisteminin gereksinim ve tasarımına temel olacak a
 
 ## RES-001 — OSS ve özgür yazılım
 
-RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007–RES-009 planlandı.
+RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002 sonuç raporu üzerinden incelendi. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011–RES-014, RES-008 ve RES-009 planlıdır.
 
 - **Araştırma soruları:** Özgür yazılım ve açık kaynak nasıl tanımlanır? Temel ilkeleri, ortak yönleri ve terminolojik farkları nelerdir? Bu kavramlar lisans uyumluluk sisteminin kapsamını nasıl etkiler?
 - **Yöntem:** Tanımları özgün/resmî metinlerden karşılaştırmak; tarihsel ve akademik kaynaklarla bağlamlandırmak.
@@ -83,6 +83,8 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-007 — SCA ve SBOM
 
+[RES-007 çıktıları](sca-and-sbom.md) incelemeye hazır.
+
 - **Araştırma soruları:** SCA'nın kapsamı ve sınırlılıkları nelerdir? SBOM biçimleri ve temel veri öğeleri nelerdir? Lisans tespiti, bağımlılık çözümleme ve SBOM üretimi nasıl ilişkilidir?
 - **Yöntem:** Resmî SBOM standartlarını ve SCA tanımlarını karşılaştırmak; araç davranışlarını bu aşamada benchmark sonucu gibi sunmamak.
 - **Beklenen kaynak türleri:** SPDX ve CycloneDX belirtimleri, resmî kamu kurumu rehberleri, standartlar ve akademik çalışmalar.
@@ -91,7 +93,7 @@ RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mer
 
 ## RES-010 — Yapay zekâ ve NLP temelleri
 
-**Durum:** Planlandı.
+**Durum:** [İncelemeye hazır](ai-and-nlp-fundamentals.md).
 
 - **Araştırma soruları:** Yapay zekâ, makine öğrenmesi ve doğal dil işleme hangi görevleri çözer? Lisans metinlerinde sınıflandırma, bilgi çıkarımı ve açıklama nasıl ayrılır?
 - **Yöntem:** Temel kavramları karşılaştır ve proje senaryolarına bağla.
@@ -177,3 +179,4 @@ Yürütme sırası **RES-001–RES-007 → RES-010–RES-014 → RES-008 → RES
 | 0.1.5 | 2026-12-13 | RES-005 çıktıları incelemeye sunuldu. |
 | 0.1.6 | 2026-12-13 | RES-006 çıktıları incelemeye sunuldu. |
 | 0.1.7 | 2026-12-14 | CR-001 kapsamında RES-010–RES-014 ve yürütme sırası eklendi. |
+| 0.1.8 | 2026-12-14 | Grup 1 araştırma çıktıları ve PLAN-001 referansı kaydedildi. |
