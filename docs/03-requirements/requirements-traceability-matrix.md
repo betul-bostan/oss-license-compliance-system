@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.4 |
+| Sürüm | 0.5 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -309,13 +309,24 @@ Grup 3 ilişkileri önceki mimari ve DES-004–DES-006 ayrıntılı tasarım ba�
 
 Bu izler mevcut kabul kriterlerine bağlıdır. Test yürütümü ve doğrulama sonucu alanları beklemededir.
 
+### Ayrıntılı tasarım — DES-010–DES-013
+
+| Kabul kriterleri | Ayrıntılı tasarım | İzlenen davranış |
+|---|---|---|
+| AC-020–AC-024 | LLM-01–LLM-03, SEC-01, SEC-02, TP-05 | Madde sürümü, çapraz referans, sağlayıcı sözleşmesi, etkinleştirme ve bağlam sınırı. AC-021 yetkili canlı koşu bekliyor. |
+| AC-025–AC-031 | LLM-03, SEC-01–SEC-04, TP-06 | Şema, atıf kimliği ve iddia desteği, karar tutarlılığı, veri minimizasyonu, bütçe ve kurtarma ile açıklama kalite ölçümü. |
+| AC-001, AC-003, AC-006, AC-019, AC-030, AC-032–AC-035 | UI-01–UI-03, TP-07 | Yükleme, kısmi kapsam, ayrı kurum/teknik sonuç, AI durumları ve tarihî rapor. |
+| AC-001–AC-039 | TEST-01–TEST-04, TP-01–TP-08, BASE-01–BASE-03 | 68 gereksinimin mevcut AC bağlantıları üzerinden test seviyeleri, kanıt ve onay önkoşulları. Yürütüm ve kabul sonuçları beklemede. |
+
+[LLM/RAG tasarımı](../05-design/llm-and-rag-architecture-design.md), [AI güvenlik tasarımı](../05-design/ai-output-validation-and-security-design.md), [web prototipi](../05-design/web-ui-prototype-design.md), [test stratejisi](../06-testing/test-strategy.md), [sistem taban çizgisi](../05-design/system-design-baseline.md).
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
-| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-003 mimari ilişkileri, DES-004–DES-006 veri/API/npm sözleşmeleri ve DES-007–DES-009 SPDX, bilgi tabanı ve karar tasarımı işlendi. |
+| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-013 mimari, veri/API, algoritma, AI güvenliği, arayüz ve test planı ilişkileri işlendi. Taban çizgisi kullanıcı incelemesine hazır. |
 | Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | Beklemede |
-| AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Beklemede |
+| AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Test aileleri ve kritik vaka taslakları DES-013’te. Ayrıntılı vakalar, veri/ortam sürümü ve koşu kimliği beklemede. |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
 
 Gelecekteki kayıtlar gereksinim sürümünü ve AC kimliğini korur. Uygulanabilir ilişki kanıtlandığında doldurulur.
@@ -357,3 +368,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.2 | 2026-12-15 | 68 gereksinim ve 39 AC mimari modül ve diyagramlara bağlandı. | DES-001–DES-003 |
 | 0.3 | 2026-12-15 | 37 kabul kriterine veri, API veya npm algoritması tasarım izi eklendi. | DES-004–DES-006 |
 | 0.4 | 2026-12-15 | SPDX, bilgi tabanı ve karar tasarımı için 13 kabul kriteri izi eklendi. Grup 2 doğrulama izleri korundu. | DES-007–DES-009 |
+| 0.5 | 2026-12-15 | DES-010–DES-013 ayrıntılı tasarımı, 39 AC test stratejisi ve taban çizgisi bağlantıları eklendi. | DES-010–DES-013 |

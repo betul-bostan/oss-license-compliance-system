@@ -1,6 +1,6 @@
 # Yazılım tasarımı
 
-Tasarım Grup 2 sonuç raporu ve paylaşılan tasarım belgeleri incelendi. Grup 3’ün SPDX, bilgi tabanı ve karar motoru tasarımları incelemeye hazır.
+Tasarım Grup 3 sonuç raporu ve paylaşılan belgeler incelendi. Aşama 05 tasarım taban çizgisi kullanıcı incelemesine hazır.
 
 | Görev | Belge |
 |---|---|
@@ -11,5 +11,9 @@ Tasarım Grup 2 sonuç raporu ve paylaşılan tasarım belgeleri incelendi. Grup
 | DES-007 | [SPDX normalizasyonu ve ayrıştırma](spdx-normalization-and-parser-design.md) |
 | DES-008 | [Sürümlü lisans bilgi tabanı](license-knowledge-base-design.md) |
 | DES-009 | [Teknik uyumluluk ve politika motoru](rule-based-policy-engine-design.md) |
+| DES-010 | [LLM ve RAG mimarisi](llm-and-rag-architecture-design.md) |
+| DES-011 | [AI çıktı doğrulama ve güvenlik](ai-output-validation-and-security-design.md) |
+| DES-012 | [Türkçe web prototipi](web-ui-prototype-design.md) |
+| DES-013 | [Test stratejisi](../06-testing/test-strategy.md) ve [sistem taban çizgisi](system-design-baseline.md) |
 
-[Sistem mimarisi ve modül sözleşmeleri](../04-architecture/README.md), [ayrıntılı tasarım izleri](../03-requirements/requirements-traceability-matrix.md#ayrıntılı-tasarım--des-007des-009).
+[Sistem mimarisi ve modül sözleşmeleri](../04-architecture/README.md), [ayrıntılı tasarım izleri](../03-requirements/requirements-traceability-matrix.md#ayrıntılı-tasarım--des-010des-013).

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.21 |
+| Sürüm | 0.2.22 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -254,9 +254,24 @@ SPDX 3.0.1 için sınırlandırılmış özyinelemeli iniş referans algoritmas�
 
 Şablonlar, 12 lisansın kaynak kimlikleri, SPDX örnek AST’si, karar durumları ve tasarımlar arası sözleşmeler belge düzeyinde kontrol edildi. SQLite bileşik anahtar, AI rezervasyon kurtarma ve npm semver doğrulama izleri mevcut AC kayıtlarına bağlı kaldı. Veri yükleme, API çağrısı ve test yürütümü yapılmadı.
 
+## Tasarım son grup teslimi
+
+Kullanıcı 15 Aralık 2026’da DES-007–DES-009 sonuç raporunu ve paylaşılan belgeleri inceledi. Tasarımın son çalışma grubuna geçişi uygun buldu.
+
+| Görev | Durum | Belge |
+|---|---|---|
+| DES-010 | İncelemeye hazır | [LLM ve RAG mimarisi](../05-design/llm-and-rag-architecture-design.md) |
+| DES-011 | İncelemeye hazır | [AI çıktı doğrulama ve güvenlik](../05-design/ai-output-validation-and-security-design.md) |
+| DES-012 | İncelemeye hazır | [Türkçe web prototipi](../05-design/web-ui-prototype-design.md) |
+| DES-013 | İncelemeye hazır | [Test stratejisi](../06-testing/test-strategy.md) ve [sistem taban çizgisi](../05-design/system-design-baseline.md) |
+
+DES-010–DES-013 incelemeye hazır. Sürümlü madde erişimi, AI yayın doğrulaması ve rezervasyon kurtarma, sekiz endpoint’e bağlı Türkçe wireframe ve test stratejisi belgelendi. Aşama 05’in 13 tasarım görevi, 68 gereksinim ve 39 kabul kriteri taban çizgisine bağlandı. Aşama 05 kullanıcı incelemesine hazır. Hedef ortam, sürüm yamaları, ilk etkin veri ve kural paketi, sayısal sınırlar, sağlayıcı erişimi ve maliyet doğrulaması açık.
+
+Beş şablon, 13 görev, sekiz endpoint, 39 AC test planı, SCP-007 ölçütleri, güvenlik ve rezervasyon sözleşmeleri, bağlantılar ve envanter belge düzeyinde denetlendi. Uygulama testi, canlı API çağrısı ve görsel doğrulama yapılmadı.
+
 ## Sonraki görev
 
-Tasarım Grup 3 kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Aşama 05 taban çizgisi için kullanıcı onayını ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -285,3 +300,4 @@ Tasarım Grup 3 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 | 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |
 | 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |
 | 0.2.21 | 2026-12-15 | Tasarım Grup 2 rapor ve belge incelemesi ile DES-007–DES-009 teslimi kaydedildi. |
+| 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |

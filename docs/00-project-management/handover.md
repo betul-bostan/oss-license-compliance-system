@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.21 |
+| Sürüm | 0.2.22 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -93,6 +93,12 @@ Kullanıcı 15 Aralık 2026’da DES-004–DES-006 sonuç raporunu ve paylaşıl
 
 DES-007–DES-009 incelemeye hazır. SPDX 3.0.1 için sınırlandırılmış özyinelemeli iniş referans algoritması, 12 lisans için sürümlü madde erişimi ve ayrı teknik/kurum kuralları tanımlandı. 13 kabul kriterine ayrıntılı tasarım izi eklendi. Ayrıştırıcı kütüphanesi ve sürümü, yürütüm sınırları, ilk etkin bilgi ve kural/politika paketleri ile önceki ortam ve sağlayıcı doğrulamaları açık. [Tasarım Grup 3 teslimi](progress-log.md#tasarım-grup-3-teslimi).
 
+## Tasarım son grup
+
+Kullanıcı 15 Aralık 2026’da DES-007–DES-009 sonuç raporunu ve paylaşılan belgeleri inceledi. Tasarımın son çalışma grubuna geçişi uygun buldu.
+
+DES-010–DES-013 incelemeye hazır. Sürümlü madde erişimi, AI yayın doğrulaması ve rezervasyon kurtarma, sekiz endpoint’e bağlı Türkçe wireframe ve test stratejisi belgelendi. Aşama 05’in 13 tasarım görevi, 68 gereksinim ve 39 kabul kriteri taban çizgisine bağlandı. Aşama 05 kullanıcı incelemesine hazır. Hedef ortam, sürüm yamaları, ilk etkin veri ve kural paketi, sayısal sınırlar, sağlayıcı erişimi ve maliyet doğrulaması açık. [Tasarım son grup teslimi](progress-log.md#tasarım-son-grup-teslimi).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -116,7 +122,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Tasarım Grup 3 kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Aşama 05 taban çizgisi için kullanıcı onayını ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -155,3 +161,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |
 | 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |
 | 0.2.21 | 2026-12-15 | Tasarım Grup 2 rapor ve belge incelemesi ile DES-007–DES-009 teslimi kaydedildi. |
+| 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |
