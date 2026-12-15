@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.22 |
+| Sürüm | 0.2.23 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -99,6 +99,14 @@ Kullanıcı 15 Aralık 2026’da DES-007–DES-009 sonuç raporunu ve paylaşıl
 
 DES-010–DES-013 incelemeye hazır. Sürümlü madde erişimi, AI yayın doğrulaması ve rezervasyon kurtarma, sekiz endpoint’e bağlı Türkçe wireframe ve test stratejisi belgelendi. Aşama 05’in 13 tasarım görevi, 68 gereksinim ve 39 kabul kriteri taban çizgisine bağlandı. Aşama 05 kullanıcı incelemesine hazır. Hedef ortam, sürüm yamaları, ilk etkin veri ve kural paketi, sayısal sınırlar, sağlayıcı erişimi ve maliyet doğrulaması açık. [Tasarım son grup teslimi](progress-log.md#tasarım-son-grup-teslimi).
 
+## Aşama 05 onayı ve Aşama 06 başlangıcı
+
+Kullanıcı, DES-013 sistem tasarımı taban çizgisi v0.1’i 15 Aralık 2026’da belge düzeyinde onayladı. Aşama 05 kapatıldı ve açık geliştirme önkoşulları korunarak Aşama 06 başlatıldı. ADR-003’ün koşullu onayı geçerlidir. Canlı sağlayıcı erişimi, model ve maliyet doğrulaması beklemededir. [Onaylanan tasarım taban çizgisi](../05-design/system-design-baseline.md).
+
+## Geliştirme Grup 1
+
+DEV-001–DEV-003 tamamlandı. Python 3.13.18 ARM64 ve sabit wheel sürümleriyle 67 backend testi geçti. Uvicorn sağlık kontrolü ve npm semver eşleşmesi doğrulandı. Statik analiz dört kapsam modunu korur. Registry entegrasyonu, nihai sınırlar ve canlı AI koşulları açık. [Geliştirme Grup 1 teslimi](progress-log.md#geliştirme-grup-1-teslimi) ve [çalıştırma rehberi](../../backend/README.md).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -122,7 +130,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Aşama 05 taban çizgisi için kullanıcı onayını ve sonraki görev talimatını beklemek.
+Geliştirme Grup 1 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -162,3 +170,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |
 | 0.2.21 | 2026-12-15 | Tasarım Grup 2 rapor ve belge incelemesi ile DES-007–DES-009 teslimi kaydedildi. |
 | 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |
+| 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |

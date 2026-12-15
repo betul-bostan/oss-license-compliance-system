@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.22 |
+| Sürüm | 0.2.23 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -269,9 +269,26 @@ DES-010–DES-013 incelemeye hazır. Sürümlü madde erişimi, AI yayın doğru
 
 Beş şablon, 13 görev, sekiz endpoint, 39 AC test planı, SCP-007 ölçütleri, güvenlik ve rezervasyon sözleşmeleri, bağlantılar ve envanter belge düzeyinde denetlendi. Uygulama testi, canlı API çağrısı ve görsel doğrulama yapılmadı.
 
+## Aşama 05 onayı ve Aşama 06 başlangıcı
+
+Kullanıcı, DES-013 sistem tasarımı taban çizgisi v0.1’i 15 Aralık 2026’da belge düzeyinde onayladı. Aşama 05 kapatıldı ve açık geliştirme önkoşulları korunarak Aşama 06 başlatıldı. ADR-003’ün koşullu onayı geçerlidir. Canlı sağlayıcı erişimi, model ve maliyet doğrulaması beklemededir. [Onaylanan tasarım taban çizgisi](../05-design/system-design-baseline.md).
+
+## Geliştirme Grup 1 teslimi
+
+DEV-001–DEV-003 tamamlandı. macOS 27.2.1 ARM64 üzerinde CPython 3.13.18 proje içine kuruldu ve SHA-256 ile doğrulandı. Sanal ortamda pip 26.3.1, Python SQLite 3.55.0, FastAPI 0.168.1, Pydantic 2.14.4, Uvicorn 0.57.0, Pytest 9.2.0 ve node-semver 0.9.1 kullanıldı. Sistem Python’u 3.9.6 ve SQLite CLI 3.54.0; Git 2.54.0.
+
+| Görev | Gerçek koşu ve sonuç |
+|---|---|
+| DEV-001 | 1 smoke testi geçti. Uvicorn localhost /health yanıtı ve SQLite bellek içi okuma/yazma doğrulandı. pip check temiz. |
+| DEV-002 | 17 manifest ve sınır testi geçti. |
+| DEV-003 | İlk koşu 48 geçti, 1 kaldı. Link hedefinin Git kısaltması gibi değerlendirilmesi düzeltildi. Tekrar koşusunda 49 test geçti. Python semver sonucu yerel npm 11.17.0 / node-semver 7.8.4 ile 594 karşılaştırmada eşleşti. |
+| Grup | Backend testlerinin tamamı 67 geçti. npm girdilerinden dış ağ/komut çalıştırılmadı. |
+
+8 MiB dosya ve 64 JSON derinliği yerel varsayımlardır. Nihai eşikler, diğer platformlar, etkin veri/kural paketi, kalıcı veri ve canlı AI doğrulamaları açıktır. [Çalıştırma rehberi](../../backend/README.md) ve [izlenebilirlik](../03-requirements/requirements-traceability-matrix.md#uygulama-ve-birim-test-izleri--dev-001dev-003).
+
 ## Sonraki görev
 
-Aşama 05 taban çizgisi için kullanıcı onayını ve sonraki görev talimatını beklemek.
+Geliştirme Grup 1 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -301,3 +318,4 @@ Aşama 05 taban çizgisi için kullanıcı onayını ve sonraki görev talimatı
 | 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |
 | 0.2.21 | 2026-12-15 | Tasarım Grup 2 rapor ve belge incelemesi ile DES-007–DES-009 teslimi kaydedildi. |
 | 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |
+| 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |

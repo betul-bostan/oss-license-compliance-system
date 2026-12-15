@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.5 |
+| Sürüm | 0.6 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -320,12 +320,22 @@ Bu izler mevcut kabul kriterlerine bağlıdır. Test yürütümü ve doğrulama 
 
 [LLM/RAG tasarımı](../05-design/llm-and-rag-architecture-design.md), [AI güvenlik tasarımı](../05-design/ai-output-validation-and-security-design.md), [web prototipi](../05-design/web-ui-prototype-design.md), [test stratejisi](../06-testing/test-strategy.md), [sistem taban çizgisi](../05-design/system-design-baseline.md).
 
+### Uygulama ve birim test izleri — DEV-001–DEV-003
+
+| Görev | Tasarım ve gereksinim izi | Yerel test kanıtı |
+|---|---|---|
+| DEV-001 | MOD-002, ADR-002, NFR-010 ve AC-039’un backend başlatma/SQLite alt kapsamı | [Sağlık testi](../../backend/tests/test_health.py). ASGI ve Uvicorn loopback sağlık kontrolü ile SQLite bellek içi okuma/yazma. Ön yüz ve hedef ortam kabul koşusu açık. |
+| DEV-002 | MOD-004, ALG-01/02, DD-02, FR-001/006/007/009/011 ve AC-001/006/007/008/009’un statik girdi alt kapsamı | [Manifest testleri](../../backend/tests/test_manifest.py). UTF-8, nesne/anahtar/alan doğrulaması, yerel boyut/derinlik, optional önceliği ve kaynak türü. AC-008'in nihai eşikleri açık. |
+| DEV-003 | MOD-003/004, ALG-01/02/04/05, DD-02, FR-002–FR-011 ve AC-002–AC-007, AC-009’un statik graf alt kapsamı | [Lockfile graf testleri](../../backend/tests/test_npm_analysis.py) ve [semver testleri](../../backend/tests/test_npm_semver.py). Karma konum ve döngü, dört kapsam modu, çözülemeyen ilişki ve sürüm beyanı ayrımı. Registry için AC-010/011’in ağ/metadata kısmı açık. |
+
+Bu satırlar tasarım ve birim test uygulamasına bağlanır. Tam uçtan uca kabul, canlı sağlayıcı ve performans ölçümü beklemededir. [Geliştirme Grup 1 koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-1-teslimi).
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
 | Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-013 mimari, veri/API, algoritma, AI güvenliği, arayüz ve test planı ilişkileri işlendi. Taban çizgisi kullanıcı incelemesine hazır. |
-| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | Beklemede |
+| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-003 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Test aileleri ve kritik vaka taslakları DES-013’te. Ayrıntılı vakalar, veri/ortam sürümü ve koşu kimliği beklemede. |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
 
@@ -345,7 +355,7 @@ Her matris kimliği tanımlı olmalı. Aday izi korunmalı, tüm gereksinimler k
 
 ## Sınırlılıklar
 
-Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. Uygulama ve test alanları beklemededir.
+Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. DEV-001–DEV-003 çalıştırılan birim/smoke testleri kayıtlıdır. Tam kapsamlı uygulama ve kabul alanları beklemededir.
 
 ## Kaynakça
 
@@ -369,3 +379,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.3 | 2026-12-15 | 37 kabul kriterine veri, API veya npm algoritması tasarım izi eklendi. | DES-004–DES-006 |
 | 0.4 | 2026-12-15 | SPDX, bilgi tabanı ve karar tasarımı için 13 kabul kriteri izi eklendi. Grup 2 doğrulama izleri korundu. | DES-007–DES-009 |
 | 0.5 | 2026-12-15 | DES-010–DES-013 ayrıntılı tasarımı, 39 AC test stratejisi ve taban çizgisi bağlantıları eklendi. | DES-010–DES-013 |
+| 0.6 | 2026-12-15 | DEV-001–DEV-003 için uygulama ve yerel test izleri eklendi. | DEV-001–DEV-003 |

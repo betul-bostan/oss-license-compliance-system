@@ -1,0 +1,11 @@
+{
+  "name": "example-app",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {"install": "invalid-fixture-command-must-not-run"},
+  "dependencies": {"a": "^1.0.0", "shared": "^1.0.0", "tool": "1.0.0"},
+  "optionalDependencies": {"tool": "2.0.0"},
+  "devDependencies": {"tagged": "latest"},
+  "peerDependencies": {"@example/peer": "~1.2.0"},
+  "peerDependenciesMeta": {"@example/peer": {"optional": true}}
+}

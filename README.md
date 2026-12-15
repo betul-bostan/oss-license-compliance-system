@@ -22,7 +22,7 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 04, paylaşılan sonuç raporu üzerinden belge düzeyinde kabul edildi ve kapatıldı. Aşama 05 tasarım taban çizgisi ve test stratejisi kullanıcı incelemesine hazır. Geliştirme öncesi açık doğrulamalar taban çizgisinde kayıtlı. [Gereksinimler](docs/03-requirements/README.md), [mimari](docs/04-architecture/README.md), [tasarım](docs/05-design/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#tasarım-son-grup-teslimi).
+Aşama 05 tasarım taban çizgisi v0.1 belge düzeyinde onaylandı. Aşama 06’da backend, statik npm manifest ve v2/v3 lockfile analizi doğrulandı. [Tasarım](docs/05-design/system-design-baseline.md), [çalıştırma rehberi](backend/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#geliştirme-grup-1-teslimi).
 
 Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 
