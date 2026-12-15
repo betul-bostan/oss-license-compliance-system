@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.2 |
+| Sürüm | 0.3 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -266,11 +266,30 @@ NFR-006–NFR-010 gibi süreç veya teslim kalitesi hedeflerinin kanıtı AC tab
 | AC-038 | MOD-004, MOD-005, MOD-006, MOD-007 | DGM-005 | Çekirdek birim testi sınırı, kesin ölçüm kapsamı ve yürütüm bekliyor. |
 | AC-039 | MOD-001, MOD-002, MOD-013 | DGM-006 | Derleme, başlatma ve SQLite, hedef ortam doğrulaması bekliyor. |
 
+### Ayrıntılı tasarım — DES-004–DES-006
+
+Aşağıdaki ayrıntılı tasarım köprüsü mevcut gereksinim → AC ilişkisini kullanır. Üstteki 68 gereksinim ve 39 AC için modül/diyagram kayıtları geçerlidir. Bu bölümde 37 AC’nin ayrıntılı tasarım sınırı belirtilir. AC-037 ve AC-038 yürütüm ve kapsam ölçümüdür. Önceki mimari izleri bu ölçütler için korunur. Yeni üç görev ve dört belge 0.1 sürümündedir.
+
+| Kabul kriterleri | Ayrıntılı tasarım | Gereksinim davranışına karşılık |
+|---|---|---|
+| AC-001, AC-003, AC-004, AC-005, AC-006, AC-008 | ALG-01, API-201, API-04, DD-02 | Dosya kabulü, sınır kontrolü, devam/reddetme, uyuşmazlık, lock-only ve manifest-only kapsam. |
+| AC-002, AC-009 | ALG-02, ALG-04, DD-02, API-204 | v2/v3 konum envanteri, bağlantı doğrulaması, BFS ile rol ve eksik kenar. |
+| AC-007, AC-010, AC-011, AC-012 | ALG-01, ALG-03, DD-03, API-204 | Statik sınır, tam sürüm sorgusu, metadata kesintisi, sürüm ve çelişkili kanıt. |
+| AC-013, AC-014, AC-015 | DD-03, DB-02, API-03 | SPDX ifade ve sürüm alanı, belirsizliğin saklanması ve resmî madde temsili. Ayrıştırma algoritmasının ayrıntıları bu tasarım grubunun kapsamı dışındadır. |
+| AC-016, AC-017, AC-018, AC-019 | DD-03, DB-03, API-204, API-205 | Ayrı teknik ve kurum kayıtları, gerekçe, yön, sürüm, yükümlülük ve ifa alanları. Kural içeriği ve yürütüm doğrulaması bekliyor. |
+| AC-020, AC-024, AC-026 | DD-03, DD-04, API-206, API-04 | Sürümlü madde ve atıf, doğrulanmış bağlam yetersizse açıklama engeli ve dayanak reddi. |
+| AC-021, AC-022, AC-023, AC-025 | DB-03, DD-04, API-206, API-207 | Koşullu çağrı, sağlayıcıdan bağımsız yanıt alanları, şema doğrulanmadan yayın yok. Canlı erişim ve doğrulama beklemede. |
+| AC-027, AC-028, AC-029, AC-030, AC-031 | DB-02, DB-03, DD-04, API-01, API-04 | Karar yazma izolasyonu, veri minimizasyonu, bütçe rezervasyonu, kesintide rapor ve kalite ölçümünde iddia/atıf kayıtları. |
+| AC-032, AC-033, AC-034, AC-035 | API-201–API-208, DB-03, DD-02, DD-04 | Türkçe hata ve durum gösterimi, ayrı sonuçlar, rapor ve anlık görüntüden geçmiş. |
+| AC-036, AC-039 | DB-03, DD-02, DD-04, ALG-04 | Çekirdek ve AI süre alanları, SQLite okuma/yazma sınırları. Ölçüm ve hedef ortam doğrulaması bekliyor. |
+
+[Tasarım veritabanı](../05-design/database-design.md), [veri sözlüğü](../05-design/data-dictionary.md), [REST API](../05-design/api-design.md) ve [npm algoritması](../05-design/manifest-dependency-analysis-design.md).
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
-| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-003 düzeyinde eşlendi. Ayrıntılı sözleşmeler daha sonra izlenecek. |
+| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-003 mimari ilişkileri ile DES-004–DES-006 veri, API ve npm sözleşmeleri işlendi. |
 | Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | Beklemede |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Beklemede |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
@@ -312,3 +331,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-008 |
 | 0.2 | 2026-12-15 | 68 gereksinim ve 39 AC mimari modül ve diyagramlara bağlandı. | DES-001–DES-003 |
+| 0.3 | 2026-12-15 | 37 kabul kriterine veri, API veya npm algoritması tasarım izi eklendi. | DES-004–DES-006 |

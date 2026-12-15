@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.19 |
+| Sürüm | 0.2.20 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -81,6 +81,12 @@ DES-001–DES-003 incelemeye hazır. 13 modül ve altı diyagram, 68 gereksinim 
 
 Canlı entegrasyon için sağlayıcı erişimi, bütçe ve model doğrulaması açık. Hedef ortam, yama sürümleri ve dosya boyutu, süre ve token sınırları açık. Uç nokta sözleşmeleri, veri şeması ve dağıtım ayrıntıları sonraki tasarım görevlerinde ele alınacak.
 
+## Tasarım Grup 2
+
+Kullanıcı 15 Aralık 2026’da DES-001–DES-003 sonuç raporunu inceledi ve Tasarım Grup 2’ye geçişi uygun buldu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+DES-004–DES-006 incelemeye hazır. SQLite modeli 12 tablo, REST sözleşmesi sekiz endpoint içerir. npm algoritması konum indeksinden kanıtlanabilen ilişkileri çıkarır ve BFS ile rolleri belirler. Veri, API ve algoritma tasarımı 37 kabul kriterine bağlandı. Saklama süresi ve erişim, hedef ortam, dosya boyutu ve ayrıştırma sınırları, süre, sayfalama, token, bütçe ve sağlayıcı doğrulamaları açıktır. [Tasarım Grup 2 teslimi](progress-log.md#tasarım-grup-2-teslimi).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -104,7 +110,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Tasarım Grup 1 kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Tasarım Grup 2 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -141,3 +147,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |
 | 0.2.18 | 2026-12-15 | Gereksinim Grup 2 rapor incelemesi, REQ-007–REQ-009 ve Aşama 04 inceleme durumu kaydedildi. |
 | 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |
+| 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |

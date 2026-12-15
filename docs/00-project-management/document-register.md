@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.19 |
+| Sürüm | 0.2.20 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.19 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.20 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.19 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.20 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.19 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.19 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.20 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.20 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.19 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.20 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -74,7 +74,7 @@
 | REQ-006 | `docs/03-requirements/use-cases.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-US-006 | `docs/03-requirements/user-stories.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.1 | İncelemeye hazır | 04 |
-| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.2 | Aktif | 04–05 |
+| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.3 | Aktif | 04–05 |
 | REQ-009 | `docs/03-requirements/software-requirements-specification.md` | 0.2 | Belge düzeyinde kabul edildi | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
@@ -105,10 +105,14 @@
 | TECH-027 | `docs/03-requirements/technology-study/ai-output-and-source-validation.md` | 0.1 | Öneri | 03 |
 | TECH-028 | `docs/03-requirements/technology-study/analysis-report-and-history.md` | 0.1 | Öneri | 03 |
 | DIR-ARC-001 | `docs/04-architecture/README.md` | 0.2.0 | Aktif | 05 |
-| DIR-DSN-001 | `docs/05-design/README.md` | 0.2.0 | Aktif | 05 |
+| DIR-DSN-001 | `docs/05-design/README.md` | 0.3.0 | Aktif | 05 |
 | DES-001 | `docs/04-architecture/system-architecture-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-002 | `docs/04-architecture/modular-layered-architecture.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-003 | `docs/05-design/uml-and-process-diagrams.md` | 0.1 | İncelemeye hazır | 05 |
+| DES-004 | `docs/05-design/database-design.md` | 0.1 | İncelemeye hazır | 05 |
+| DES-004-DICT | `docs/05-design/data-dictionary.md` | 0.1 | İncelemeye hazır | 05 |
+| DES-005 | `docs/05-design/api-design.md` | 0.1 | İncelemeye hazır | 05 |
+| DES-006 | `docs/05-design/manifest-dependency-analysis-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DIR-TST-001 | `docs/06-testing/README.md` | 0.1.0 | Yer tutucu | 09 |
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
@@ -149,3 +153,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |
 | 0.2.18 | 2026-12-15 | Gereksinim Grup 2 rapor incelemesi, REQ-007–REQ-009 ve Aşama 04 inceleme durumu kaydedildi. |
 | 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |
+| 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.19 |
+| Sürüm | 0.2.20 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -226,9 +226,23 @@ Canlı entegrasyon için sağlayıcı erişimi, bütçe ve model doğrulaması a
 
 Üç dokümanın şablonu, modül ve diyagram kimlikleri, RTM kapsamı, Markdown bağlantıları, envanter ve Git değişiklik kapsamı denetlendi. Mermaid kaynakları metinsel olarak kontrol edildi. Görsel doğrulama ve uygulama testleri yapılmadı.
 
+## Tasarım Grup 2 teslimi
+
+Kullanıcı 15 Aralık 2026’da DES-001–DES-003 sonuç raporunu inceledi ve Tasarım Grup 2’ye geçişi uygun buldu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+| Görev | Durum | Belge |
+|---|---|---|
+| DES-004 | İncelemeye hazır | [SQLite veri tabanı](../05-design/database-design.md) ve [veri sözlüğü](../05-design/data-dictionary.md) |
+| DES-005 | İncelemeye hazır | [REST API tasarımı](../05-design/api-design.md) |
+| DES-006 | İncelemeye hazır | [Manifest ve bağımlılık analizi algoritması](../05-design/manifest-dependency-analysis-design.md) |
+
+SQLite modeli 12 tablo, REST sözleşmesi sekiz endpoint içerir. npm algoritması konum indeksinden kanıtlanabilen ilişkileri çıkarır ve BFS ile rolleri belirler. Veri, API ve algoritma tasarımı 37 kabul kriterine bağlandı. Saklama süresi ve erişim, hedef ortam, dosya boyutu ve ayrıştırma sınırları, süre, sayfalama, token, bütçe ve sağlayıcı doğrulamaları açıktır.
+
+Dört şablon, tablo ve endpoint kimlikleri, ER kardinaliteleri, örnek JSON, tasarımlar arası veri ve hata sözleşmeleri, RTM, envanter ve yerel bağlantılar belge düzeyinde kontrol edildi. Mermaid görsel doğrulaması, uygulama ve API çağrısı yapılmadı.
+
 ## Sonraki görev
 
-Tasarım Grup 1 kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Tasarım Grup 2 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -255,3 +269,4 @@ Tasarım Grup 1 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 | 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |
 | 0.2.18 | 2026-12-15 | Gereksinim Grup 2 rapor incelemesi, REQ-007–REQ-009 ve Aşama 04 inceleme durumu kaydedildi. |
 | 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |
+| 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |
