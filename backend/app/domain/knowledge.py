@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 KNOWLEDGE_VERSION = "kb-1.0.0"
+RAG_KNOWLEDGE_VERSION = "kb-1.1.0"
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,6 +27,7 @@ class Section:
     conditions: tuple[str, ...]
     obligations: tuple[str, ...]
     cross_refs: tuple[tuple[str, str], ...]
+    rag_reviewed: bool = False
 
 
 class KnowledgeError(ValueError):

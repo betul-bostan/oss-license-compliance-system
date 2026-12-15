@@ -41,3 +41,6 @@ __pycache__/
 *.sqlite3
 *.sqlite3-*
 .coverage
+
+# Local SQLite analysis storage
+.data/

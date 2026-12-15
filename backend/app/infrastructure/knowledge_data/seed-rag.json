@@ -1,0 +1,1117 @@
+{
+  "knowledge_version": "kb-1.1.0",
+  "verified_at": "2026-12-15T20:18:00.000Z",
+  "snapshot_commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+  "entries": [
+    {
+      "spdx_id": "MIT",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-026",
+      "official_url": "https://opensource.org/license/mit",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MIT.txt",
+      "snapshot_sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+      "sections": [
+        {
+          "section_key": "permission-notice",
+          "passage": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and\nassociated documentation files (the \"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the\nfollowing conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial\nportions of the Software.",
+          "integrity_sha256": "c316931d162ee5c01190b3c0a73407fbc7b9772f6b5e634c226c04008eaebce3",
+          "permissions": [
+            "Kullanım, değişiklik ve dağıtım"
+          ],
+          "conditions": [
+            "İzin ve telif bildirimi korunur"
+          ],
+          "obligations": [
+            "KEEP_MIT_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            5,
+            13
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "notice",
+          "passage": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and\nassociated documentation files (the \"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the\nfollowing conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial\nportions of the Software.",
+          "integrity_sha256": "c316931d162ee5c01190b3c0a73407fbc7b9772f6b5e634c226c04008eaebce3",
+          "permissions": [],
+          "conditions": [
+            "Kopya veya önemli kısım"
+          ],
+          "obligations": [
+            "KEEP_MIT_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            5,
+            13
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "Apache-2.0",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-027",
+      "official_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/Apache-2.0.txt",
+      "snapshot_sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.",
+          "integrity_sha256": "3b6f262d039f6e6dcf7f661a9709190ff547f35e422cbbdb013d707c8ad862b2",
+          "permissions": [
+            "Telif hakları kapsamında kullanım ve dağıtım"
+          ],
+          "conditions": [
+            "Lisans şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            29,
+            30
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3",
+          "passage": "3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.",
+          "integrity_sha256": "e4926ccf4ca79576d2bd3fc95fbda4806ea409e7056d26f685002f2a23c2f7b4",
+          "permissions": [
+            "Belirli katkıcı patent hakları"
+          ],
+          "conditions": [
+            "Patent davasında sona erme şartı"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            31,
+            32
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4",
+          "passage": "4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:\n\n     (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and\n\n     (b) You must cause any modified files to carry prominent notices stating that You changed the files; and\n\n     (c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and\n\n     (d) If the Work includes a \"NOTICE\" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.\n\n     You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.",
+          "integrity_sha256": "ca5ca622e57094a1707e49246e821940d03b456e81b9a4d8e50f0cde080962a3",
+          "permissions": [
+            "Kaynak veya nesne biçiminde dağıtım"
+          ],
+          "conditions": [
+            "§4(a–d) şartlarıyla"
+          ],
+          "obligations": [
+            "KEEP_APACHE_TERMS"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            33,
+            44
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4d",
+          "passage": "(d) If the Work includes a \"NOTICE\" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.",
+          "integrity_sha256": "9fcbd6f1cf70641c0683039de9420cac50adb89d59047186bc4824ba147d892f",
+          "permissions": [],
+          "conditions": [
+            "NOTICE içeren çalışma ve dağıtılan türev"
+          ],
+          "obligations": [
+            "KEEP_APACHE_NOTICE"
+          ],
+          "cross_refs": [
+            [
+              "REQUIRES_SECTION",
+              "Apache-2.0",
+              "4"
+            ]
+          ],
+          "source_lines": [
+            41,
+            41
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "9",
+          "passage": "9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.\n\nEND OF TERMS AND CONDITIONS\n\nAPPENDIX: How to apply the Apache License to your work.\n\nTo apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets \"[]\" replaced with your own identifying information. (Don't include the brackets!)  The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same \"printed page\" as the copyright notice for easier identification within third-party archives.\n\nCopyright [yyyy] [name of copyright owner]\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\nhttp://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+          "integrity_sha256": "4d1d5555aec40808f1c9279436f67c7abd41e7247d2e0dc7d9e604644dca001b",
+          "permissions": [
+            "Kendi adına destek veya garanti üstlenme"
+          ],
+          "conditions": [
+            "Katkıcı adına üstlenilmez"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            53,
+            73
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "BSD-2-Clause",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-029",
+      "official_url": "https://opensource.org/license/bsd-2-clause",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/BSD-2-Clause.txt",
+      "snapshot_sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "sections": [
+        {
+          "section_key": "grant",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+          "integrity_sha256": "50a4f665363f02360265d00dbdeb4c2036ba1f7e2655e2576597b0003a764e60",
+          "permissions": [
+            "Kaynak ve ikili dağıtım"
+          ],
+          "conditions": [
+            "Koşul 1–2"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            8
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "1",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+          "integrity_sha256": "50a4f665363f02360265d00dbdeb4c2036ba1f7e2655e2576597b0003a764e60",
+          "permissions": [],
+          "conditions": [
+            "Kaynak dağıtımı"
+          ],
+          "obligations": [
+            "KEEP_BSD_SOURCE_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            8
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "2",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+          "integrity_sha256": "50a4f665363f02360265d00dbdeb4c2036ba1f7e2655e2576597b0003a764e60",
+          "permissions": [],
+          "conditions": [
+            "İkili dağıtım"
+          ],
+          "obligations": [
+            "KEEP_BSD_BINARY_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            8
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "BSD-3-Clause",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-030",
+      "official_url": "https://opensource.org/license/bsd-3-clause",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/BSD-3-Clause.txt",
+      "snapshot_sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+      "sections": [
+        {
+          "section_key": "grant",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.",
+          "integrity_sha256": "48fcd6fcfa781631affa984a63c546a242385fc4da402a570bc6b87dade9a119",
+          "permissions": [
+            "Kaynak ve ikili dağıtım"
+          ],
+          "conditions": [
+            "Koşul 1–3"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            10
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "1",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.",
+          "integrity_sha256": "48fcd6fcfa781631affa984a63c546a242385fc4da402a570bc6b87dade9a119",
+          "permissions": [],
+          "conditions": [
+            "Kaynak dağıtımı"
+          ],
+          "obligations": [
+            "KEEP_BSD_SOURCE_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            10
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "2",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.",
+          "integrity_sha256": "48fcd6fcfa781631affa984a63c546a242385fc4da402a570bc6b87dade9a119",
+          "permissions": [],
+          "conditions": [
+            "İkili dağıtım"
+          ],
+          "obligations": [
+            "KEEP_BSD_BINARY_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            10
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3",
+          "passage": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.",
+          "integrity_sha256": "48fcd6fcfa781631affa984a63c546a242385fc4da402a570bc6b87dade9a119",
+          "permissions": [],
+          "conditions": [
+            "Önceden yazılı izin olmadan tanıtımda ad kullanılmaz"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            3,
+            10
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "ISC",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-031",
+      "official_url": "https://opensource.org/license/isc",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/ISC.txt",
+      "snapshot_sha256": "521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53",
+      "sections": [
+        {
+          "section_key": "permission-notice",
+          "passage": "Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.",
+          "integrity_sha256": "3d3776f107fcfe9be9d32b85bbb5db2d88320043b3bc52ba288bf55b20ea9233",
+          "permissions": [
+            "Kullanım, kopyalama ve dağıtım"
+          ],
+          "conditions": [
+            "Bildirimlerin korunması"
+          ],
+          "obligations": [
+            "KEEP_ISC_NOTICE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            5,
+            6
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "LGPL-2.1-only",
+      "document_version": "2.1",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-032",
+      "official_url": "https://opensource.org/license/lgpl-2-1",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/LGPL-2.1-only.txt",
+      "snapshot_sha256": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",
+      "sections": [
+        {
+          "section_key": "4",
+          "passage": "4. You may copy and distribute the Library (or a portion or derivative of it, under Section 2) in object code or executable form under the terms of Sections 1 and 2 above provided that you accompany it with the complete corresponding machine-readable source code, which must be distributed under the terms of Sections 1 and 2 above on a medium customarily used for software interchange.\n\nIf distribution of object code is made by offering access to copy from a designated place, then offering equivalent access to copy the source code from the same place satisfies the requirement to distribute the source code, even though third parties are not compelled to copy the source along with the object code.",
+          "integrity_sha256": "51b1de962482ee62e79095533136b3c057b03a39a566fe7eed5244263ec3c1e0",
+          "permissions": [
+            "İkili kütüphane dağıtımı"
+          ],
+          "conditions": [
+            "Karşılık gelen kütüphane kaynağı"
+          ],
+          "obligations": [
+            "PROVIDE_LIBRARY_SOURCE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            85,
+            88
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "6",
+          "passage": "6. As an exception to the Sections above, you may also combine or link a \"work that uses the Library\" with the Library to produce a work containing portions of the Library, and distribute that work under terms of your choice, provided that the terms permit modification of the work for the customer's own use and reverse engineering for debugging such modifications.\n\nYou must give prominent notice with each copy of the work that the Library is used in it and that the Library and its use are covered by this License. You must supply a copy of this License. If the work during execution displays copyright notices, you must include the copyright notice for the Library among them, as well as a reference directing the user to the copy of this License. Also, you must do one of these things:\n\n     a) Accompany the work with the complete corresponding machine-readable source code for the Library including whatever changes were used in the work (which must be distributed under Sections 1 and 2 above); and, if the work is an executable linked with the Library, with the complete machine-readable \"work that uses the Library\", as object code and/or source code, so that the user can modify the Library and then relink to produce a modified executable containing the modified Library. (It is understood that the user who changes the contents of definitions files in the Library will not necessarily be able to recompile the application to use the modified definitions.)\n\n     b) Use a suitable shared library mechanism for linking with the Library. A suitable mechanism is one that (1) uses at run time a copy of the library already present on the user's computer system, rather than copying library functions into the executable, and (2) will operate properly with a modified version of the library, if the user installs one, as long as the modified version is interface-compatible with the version that the work was made with.\n\n     c) Accompany the work with a written offer, valid for at least three years, to give the same user the materials specified in Subsection 6a, above, for a charge no more than the cost of performing this distribution.\n\n     d) If distribution of the work is made by offering access to copy from a designated place, offer equivalent access to copy the above specified materials from the same place.\n\n     e) Verify that the user has already received a copy of these materials or that you have already sent this user a copy.\n\nFor an executable, the required form of the \"work that uses the Library\" must include any data and utility programs needed for reproducing the executable from it. However, as a special exception, the materials to be distributed need not include anything that is normally distributed (in either source or binary form) with the major components (compiler, kernel, and so on) of the operating system on which the executable runs, unless that component itself accompanies the executable.\n\nIt may happen that this requirement contradicts the license restrictions of other proprietary libraries that do not normally accompany the operating system. Such a contradiction means you cannot use both them and the Library together in an executable that you distribute.",
+          "integrity_sha256": "a3743ddc9af824582cb623b5eabdd19b60291cd1ce6c180eb8a264d09a77d9ed",
+          "permissions": [
+            "Birleşik uygulama dağıtımı"
+          ],
+          "conditions": [
+            "Değiştirme ve hata ayıklama korunur"
+          ],
+          "obligations": [
+            "KEEP_LGPL_NOTICES"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            99,
+            116
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "6a",
+          "passage": "a) Accompany the work with the complete corresponding machine-readable source code for the Library including whatever changes were used in the work (which must be distributed under Sections 1 and 2 above); and, if the work is an executable linked with the Library, with the complete machine-readable \"work that uses the Library\", as object code and/or source code, so that the user can modify the Library and then relink to produce a modified executable containing the modified Library. (It is understood that the user who changes the contents of definitions files in the Library will not necessarily be able to recompile the application to use the modified definitions.)",
+          "integrity_sha256": "98bd164fd3cf3d679f7654cc8d9cf9245ead216957ef9f39b31e4d7f142f5a86",
+          "permissions": [],
+          "conditions": [
+            "İlgili yeniden bağlama yolu"
+          ],
+          "obligations": [
+            "PROVIDE_RELINK_MATERIAL"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            103,
+            103
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "6b",
+          "passage": "b) Use a suitable shared library mechanism for linking with the Library. A suitable mechanism is one that (1) uses at run time a copy of the library already present on the user's computer system, rather than copying library functions into the executable, and (2) will operate properly with a modified version of the library, if the user installs one, as long as the modified version is interface-compatible with the version that the work was made with.",
+          "integrity_sha256": "ba59e3480ba3c90c36a9919e34eecd42797dbbb96c12d8556fa06fe4f4d5fc5e",
+          "permissions": [],
+          "conditions": [
+            "Uyumlu değiştirilmiş kütüphane ile çalışma"
+          ],
+          "obligations": [
+            "PRESERVE_REPLACEABLE_LIBRARY"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            105,
+            105
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "LGPL-3.0-only",
+      "document_version": "3.0",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-021",
+      "official_url": "https://opensource.org/license/lgpl-3-0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/LGPL-3.0-only.txt",
+      "snapshot_sha256": "996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1",
+      "sections": [
+        {
+          "section_key": "3",
+          "passage": "3. Object Code Incorporating Material from Library Header Files.\nThe object code form of an Application may incorporate material from a header file that is part of the Library.  You may convey such object code under terms of your choice, provided that, if the incorporated material is not limited to numerical parameters, data structure layouts and accessors, or small macros, inline functions and templates (ten or fewer lines in length), you do both of the following:\n\n     a) Give prominent notice with each copy of the object code that the Library is used in it and that the Library and its use are covered by this License.\n\n     b) Accompany the object code with a copy of the GNU GPL and this license document.",
+          "integrity_sha256": "711d593f7325cb612150a8b62834d912093ca79cdc4b619990c0e0689cc52623",
+          "permissions": [
+            "Başlık dosyası malzemesini içeren nesne kodu"
+          ],
+          "conditions": [
+            "§3 şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            34,
+            40
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4",
+          "passage": "4. Combined Works.\nYou may convey a Combined Work under terms of your choice that, taken together, effectively do not restrict modification of the portions of the Library contained in the Combined Work and reverse engineering for debugging such modifications, if you also do each of the following:\n\n     a) Give prominent notice with each copy of the Combined Work that the Library is used in it and that the Library and its use are covered by this License.\n\n     b) Accompany the Combined Work with a copy of the GNU GPL and this license document.\n\n     c) For a Combined Work that displays copyright notices during execution, include the copyright notice for the Library among these notices, as well as a reference directing the user to the copies of the GNU GPL and this license document.\n\n     d) Do one of the following:\n\n           0) Convey the Minimal Corresponding Source under the terms of this License, and the Corresponding Application Code in a form suitable for, and under terms that permit, the user to recombine or relink the Application with a modified version of the Linked Version to produce a modified Combined Work, in the manner specified by section 6 of the GNU GPL for conveying Corresponding Source.\n\n          1) Use a suitable shared library mechanism for linking with the Library.  A suitable mechanism is one that (a) uses at run time a copy of the Library already present on the user's computer system, and (b) will operate properly with a modified version of the Library that is interface-compatible with the Linked Version.\n\n     e) Provide Installation Information, but only if you would otherwise be required to provide such information under section 6 of the GNU GPL, and only to the extent that such information is necessary to install and execute a modified version of the Combined Work produced by recombining or relinking the Application with a modified version of the Linked Version. (If you use option 4d0, the Installation Information must accompany the Minimal Corresponding Source and Corresponding Application Code. If you use option 4d1, you must provide the Installation Information in the manner specified by section 6 of the GNU GPL for conveying Corresponding Source.)",
+          "integrity_sha256": "ffca6c1c18e786c02c96bebb66707512531a5b261d6ebde1052ae325ea9ddcdb",
+          "permissions": [
+            "Birleşik uygulama dağıtımı"
+          ],
+          "conditions": [
+            "§4(a–e), değiştirme ve hata ayıklama şartları"
+          ],
+          "obligations": [
+            "KEEP_LGPL_NOTICES"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            41,
+            57
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4d0",
+          "passage": "0) Convey the Minimal Corresponding Source under the terms of this License, and the Corresponding Application Code in a form suitable for, and under terms that permit, the user to recombine or relink the Application with a modified version of the Linked Version to produce a modified Combined Work, in the manner specified by section 6 of the GNU GPL for conveying Corresponding Source.",
+          "integrity_sha256": "ec0f77cdb2afe84c87eddb534f8ef9df7e9f4302361cf919a1e3d3bfa7ded03f",
+          "permissions": [],
+          "conditions": [
+            "İlgili yeniden bağlama yolu"
+          ],
+          "obligations": [
+            "PROVIDE_RELINK_MATERIAL"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            52,
+            52
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4d1",
+          "passage": "1) Use a suitable shared library mechanism for linking with the Library.  A suitable mechanism is one that (a) uses at run time a copy of the Library already present on the user's computer system, and (b) will operate properly with a modified version of the Library that is interface-compatible with the Linked Version.",
+          "integrity_sha256": "442e8c27e6ee8d4f74ef317df10ceadad35dad5e89fa32430251eb3a1da2dc8a",
+          "permissions": [],
+          "conditions": [
+            "Uyumlu değiştirilmiş kütüphane ile çalışma"
+          ],
+          "obligations": [
+            "PRESERVE_REPLACEABLE_LIBRARY"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            54,
+            54
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4e",
+          "passage": "e) Provide Installation Information, but only if you would otherwise be required to provide such information under section 6 of the GNU GPL, and only to the extent that such information is necessary to install and execute a modified version of the Combined Work produced by recombining or relinking the Application with a modified version of the Linked Version. (If you use option 4d0, the Installation Information must accompany the Minimal Corresponding Source and Corresponding Application Code. If you use option 4d1, you must provide the Installation Information in the manner specified by section 6 of the GNU GPL for conveying Corresponding Source.)",
+          "integrity_sha256": "d7d77579c7e207fc08b7b4cad95145fc1d0f7913e633e883027d72fc87867bd6",
+          "permissions": [],
+          "conditions": [
+            "GPLv3 §6 gerektiriyorsa"
+          ],
+          "obligations": [
+            "PROVIDE_INSTALLATION_INFORMATION"
+          ],
+          "cross_refs": [
+            [
+              "INCORPORATES_SECTION",
+              "GPL-3.0-only",
+              "6"
+            ]
+          ],
+          "source_lines": [
+            56,
+            56
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "MPL-2.0",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-033",
+      "official_url": "https://www.mozilla.org/en-US/MPL/2.0/",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MPL-2.0.txt",
+      "snapshot_sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "sections": [
+        {
+          "section_key": "1.5",
+          "passage": "1.5. \"Incompatible With Secondary Licenses\"\n    means\n\n    (a) that the initial Contributor has attached the notice described\n        in Exhibit B to the Covered Software; or\n\n    (b) that the Covered Software was made available under the terms of\n        version 1.1 or earlier of the License, but not also under the\n        terms of a Secondary License.",
+          "integrity_sha256": "8e8a64fd998ee60081333934dc2d524a2e4f7028990b14fdb0e2a814c06c1a88",
+          "permissions": [],
+          "conditions": [
+            "Exhibit B veya eski MPL dağıtım geçmişi"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            24,
+            33
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "1.7",
+          "passage": "1.7. \"Larger Work\"\n    means a work that combines Covered Software with other material, in \n    a separate file or files, that is not Covered Software.",
+          "integrity_sha256": "71c92cbf641407d1cb9af4d347ac510a31478bd6b316b1f5f16e478af883b02b",
+          "permissions": [],
+          "conditions": [
+            "Ayrı dosyalar içeren birleşik eser"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            37,
+            40
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "2.1",
+          "passage": "2.1. Grants\n\nEach Contributor hereby grants You a world-wide, royalty-free,\nnon-exclusive license:\n\n(a) under intellectual property rights (other than patent or trademark)\n    Licensable by such Contributor to use, reproduce, make available,\n    modify, display, perform, distribute, and otherwise exploit its\n    Contributions, either on an unmodified basis, with Modifications, or\n    as part of a Larger Work; and\n\n(b) under Patent Claims of such Contributor to make, use, sell, offer\n    for sale, have made, import, and otherwise transfer either its\n    Contributions or its Contributor Version.",
+          "integrity_sha256": "c72d72c127ccdfb6beac15f6c5e6c190a9c97e8ab138d2c490518b9ba97b08cd",
+          "permissions": [
+            "Katkının kullanımı, değiştirilmesi ve dağıtımı"
+          ],
+          "conditions": [
+            "Belirtilen grant kapsamı"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            89,
+            103
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3.1",
+          "passage": "3.1. Distribution of Source Form\n\nAll distribution of Covered Software in Source Code Form, including any\nModifications that You create or to which You contribute, must be under\nthe terms of this License. You must inform recipients that the Source\nCode Form of the Covered Software is governed by the terms of this\nLicense, and how they can obtain a copy of this License. You may not\nattempt to alter or restrict the recipients' rights in the Source Code\nForm.",
+          "integrity_sha256": "65a0a5c25b3cbee89e476686270326e92f6fb719f4c41a51e2727d152cd2cf05",
+          "permissions": [],
+          "conditions": [
+            "Kapsanan kaynak MPL altında kalır"
+          ],
+          "obligations": [
+            "KEEP_MPL_SOURCE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            160,
+            169
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3.2",
+          "passage": "3.2. Distribution of Executable Form\n\nIf You distribute Covered Software in Executable Form then:\n\n(a) such Covered Software must also be made available in Source Code\n    Form, as described in Section 3.1, and You must inform recipients of\n    the Executable Form how they can obtain a copy of such Source Code\n    Form by reasonable means in a timely manner, at a charge no more\n    than the cost of distribution to the recipient; and\n\n(b) You may distribute such Executable Form under the terms of this\n    License, or sublicense it under different terms, provided that the\n    license for the Executable Form does not attempt to limit or alter\n    the recipients' rights in the Source Code Form under this License.",
+          "integrity_sha256": "d7800b90142d4c9374842d19084d5f09262e633b439852cd99deb9b157252b31",
+          "permissions": [
+            "İkili biçim dağıtımı"
+          ],
+          "conditions": [
+            "Kapsanan kaynak ve edinim bilgisi"
+          ],
+          "obligations": [
+            "PROVIDE_MPL_SOURCE_ACCESS"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            170,
+            184
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3.3",
+          "passage": "3.3. Distribution of a Larger Work\n\nYou may create and distribute a Larger Work under terms of Your choice,\nprovided that You also comply with the requirements of this License for\nthe Covered Software. If the Larger Work is a combination of Covered\nSoftware with a work governed by one or more Secondary Licenses, and the\nCovered Software is not Incompatible With Secondary Licenses, this\nLicense permits You to additionally distribute such Covered Software\nunder the terms of such Secondary License(s), so that the recipient of\nthe Larger Work may, at their option, further distribute the Covered\nSoftware under the terms of either this License or such Secondary\nLicense(s).",
+          "integrity_sha256": "dd12b8890a722c904700bbf40207fc667425c27c00ae18f67e62477bfd53c08f",
+          "permissions": [
+            "Daha büyük eserin ve koşullu ikincil lisansın dağıtımı"
+          ],
+          "conditions": [
+            "§1.5 ve §3.1 şartları korunur"
+          ],
+          "obligations": [
+            "PRESERVE_MPL_RECIPIENT_CHOICE"
+          ],
+          "cross_refs": [
+            [
+              "REQUIRES_SECTION",
+              "MPL-2.0",
+              "1.5"
+            ],
+            [
+              "REQUIRES_SECTION",
+              "MPL-2.0",
+              "exhibit-b"
+            ]
+          ],
+          "source_lines": [
+            185,
+            197
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "exhibit-b",
+          "passage": "Exhibit B - \"Incompatible With Secondary Licenses\" Notice\n---------------------------------------------------------\n\n  This Source Code Form is \"Incompatible With Secondary Licenses\", as\n  defined by the Mozilla Public License, v. 2.0.",
+          "integrity_sha256": "30faeb9f861b4fce9c6acf5e450ca8afaca78f6949b4af68186429ff5364ffc7",
+          "permissions": [],
+          "conditions": [
+            "İkincil lisans uyumsuzluğu bildirimi"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            369,
+            373
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "EPL-2.0",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-035",
+      "official_url": "https://www.eclipse.org/legal/epl-2.0/",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/EPL-2.0.txt",
+      "snapshot_sha256": "61616a4066701bc7888ad910de1633dbc55eb4d4d30d930feef55afb9492e33c",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. GRANT OF RIGHTS\na) Subject to the terms of this Agreement, each Contributor hereby grants Recipient a non-exclusive, worldwide, royalty-free copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, Distribute and sublicense the Contribution of such Contributor, if any, and such Derivative Works.\nb) Subject to the terms of this Agreement, each Contributor hereby grants Recipient a non-exclusive, worldwide, royalty-free patent license under Licensed Patents to make, use, sell, offer to sell, import and otherwise transfer the Contribution of such Contributor, if any, in Source Code or other form. This patent license shall apply to the combination of the Contribution and the Program if, at the time the Contribution is added by the Contributor, such addition of the Contribution causes such combination to be covered by the Licensed Patents. The patent license shall not apply to any other combinations which include the Contribution. No hardware per se is licensed hereunder.\nc) Recipient understands that although each Contributor grants the licenses to its Contributions set forth herein, no assurances are provided by any Contributor that the Program does not infringe the patent or other intellectual property rights of any other entity. Each Contributor disclaims any liability to Recipient for claims brought by any other entity based on infringement of intellectual property rights or otherwise. As a condition to exercising the rights and licenses granted hereunder, each Recipient hereby assumes sole responsibility to secure any other intellectual property rights needed, if any. For example, if a third party patent license is required to allow Recipient to Distribute the Program, it is Recipient's responsibility to acquire that license before distributing the Program.\nd) Each Contributor represents that to its knowledge it has sufficient copyright rights in its Contribution, if any, to grant the copyright license set forth in this Agreement.\ne) Notwithstanding the terms of any Secondary License, no Contributor makes additional grants to any Recipient (other than those set forth in this Agreement) as a result of such Recipient's receipt of the Program under the terms of a Secondary License (if permitted under the terms of Section 3).",
+          "integrity_sha256": "ad27c0bbdb496296a2359d0f4f31cb0ec68c01b7f254145d9075c04cf566d50d",
+          "permissions": [
+            "Katkının kullanımı ve dağıtımı"
+          ],
+          "conditions": [
+            "§3 şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            30,
+            35
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3.1",
+          "passage": "3.1 If a Contributor Distributes the Program in any form, then:\n\na) the Program must also be made available as Source Code, in accordance with section 3.2, and the Contributor must accompany the Program with a statement that the Source Code for the Program is available under this Agreement, and informs Recipients how to obtain it in a reasonable manner on or through a medium customarily used for software exchange; and\nb) the Contributor may Distribute the Program under a license different than this Agreement, provided that such license:\ni) effectively disclaims on behalf of all other Contributors all warranties and conditions, express and implied, including warranties or conditions of title and non-infringement, and implied warranties or conditions of merchantability and fitness for a particular purpose;\nii) effectively excludes on behalf of all other Contributors all liability for damages, including direct, indirect, special, incidental and consequential damages, such as lost profits;\niii) does not attempt to limit or alter the recipients' rights in the Source Code under section 3.2; and\niv) requires any subsequent distribution of the Program by any party to be under a license that satisfies the requirements of this section 3.",
+          "integrity_sha256": "c46d30f3bea7f37de5239cd190653c7dadf3708c86e02cad0d421f21e75bb6d7",
+          "permissions": [],
+          "conditions": [
+            "Program dağıtımı"
+          ],
+          "obligations": [
+            "PROVIDE_EPL_SOURCE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            37,
+            44
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3.2",
+          "passage": "3.2 When the Program is Distributed as Source Code:\n\na) it must be made available under this Agreement, or if the Program (i) is combined with other material in a separate file or files made available under a Secondary License, and (ii) the initial Contributor attached to the Source Code the notice described in Exhibit A of this Agreement, then the Program may be made available under the terms of such Secondary Licenses, and\nb) a copy of this Agreement must be included with each copy of the Program.",
+          "integrity_sha256": "9fab7bf5bad689b35ccbbe29d12ab142e72f79675697c9e6e8ca70c5ba2e3fcf",
+          "permissions": [],
+          "conditions": [
+            "İkincil lisans yolu ilk katkıcı bildirimi ve ilgili koşullara bağlı"
+          ],
+          "obligations": [
+            "KEEP_EPL_NOTICES"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            45,
+            48
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "GPL-2.0-only",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "STRONG_COPYLEFT",
+      "source_id": "SRC-036",
+      "official_url": "https://opensource.org/license/gpl-2.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/GPL-2.0-only.txt",
+      "snapshot_sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+      "sections": [
+        {
+          "section_key": "1",
+          "passage": "1. You may copy and distribute verbatim copies of the Program's source code as you receive it, in any medium, provided that you conspicuously and appropriately publish on each copy an appropriate copyright notice and disclaimer of warranty; keep intact all the notices that refer to this License and to the absence of any warranty; and give any other recipients of the Program a copy of this License along with the Program.\n\nYou may charge a fee for the physical act of transferring a copy, and you may at your option offer warranty protection in exchange for a fee.",
+          "integrity_sha256": "67f87fd1d1705b53714bb3a09ee30a9c727b2f086fb312ff9b998e53ec6b9448",
+          "permissions": [
+            "Değiştirilmemiş kaynak dağıtımı"
+          ],
+          "conditions": [
+            "Bildirim ve lisans metni"
+          ],
+          "obligations": [
+            "KEEP_GPL_NOTICES"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            33,
+            36
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "2",
+          "passage": "2. You may modify your copy or copies of the Program or any portion of it, thus forming a work based on the Program, and copy and distribute such modifications or work under the terms of Section 1 above, provided that you also meet all of these conditions:\n\n     a) You must cause the modified files to carry prominent notices stating that you changed the files and the date of any change.\n\n     b) You must cause any work that you distribute or publish, that in whole or in part contains or is derived from the Program or any part thereof, to be licensed as a whole at no charge to all third parties under the terms of this License.\n\n     c) If the modified program normally reads commands interactively when run, you must cause it, when started running for such interactive use in the most ordinary way, to print or display an announcement including an appropriate copyright notice and a notice that there is no warranty (or else, saying that you provide a warranty) and that users may redistribute the program under these conditions, and telling the user how to view a copy of this License. (Exception: if the Program itself is interactive but does not normally print such an announcement, your work based on the Program is not required to print an announcement.)\n\nThese requirements apply to the modified work as a whole. If identifiable sections of that work are not derived from the Program, and can be reasonably considered independent and separate works in themselves, then this License, and its terms, do not apply to those sections when you distribute them as separate works. But when you distribute the same sections as part of a whole which is a work based on the Program, the distribution of the whole must be on the terms of this License, whose permissions for other licensees extend to the entire whole, and thus to each and every part regardless of who wrote it.\n\nThus, it is not the intent of this section to claim rights or contest your rights to work written entirely by you; rather, the intent is to exercise the right to control the distribution of derivative or collective works based on the Program.\n\nIn addition, mere aggregation of another work not based on the Program with the Program (or with a work based on the Program) on a volume of a storage or distribution medium does not bring the other work under the scope of this License.",
+          "integrity_sha256": "652a742799fa43e31f74f1410f8d0e3c137f10a8d3cedac90e383335eb27e5b7",
+          "permissions": [
+            "Değişiklik ve koşullu dağıtım"
+          ],
+          "conditions": [
+            "Kapsanan eser için §2(b)"
+          ],
+          "obligations": [
+            "KEEP_GPL_TERMS"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            37,
+            50
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "3",
+          "passage": "3. You may copy and distribute the Program (or a work based on it, under Section 2) in object code or executable form under the terms of Sections 1 and 2 above provided that you also do one of the following:\n\n     a) Accompany it with the complete corresponding machine-readable source code, which must be distributed under the terms of Sections 1 and 2 above on a medium customarily used for software interchange; or,\n\n     b) Accompany it with a written offer, valid for at least three years, to give any third party, for a charge no more than your cost of physically performing source distribution, a complete machine-readable copy of the corresponding source code, to be distributed under the terms of Sections 1 and 2 above on a medium customarily used for software interchange; or,\n\n     c) Accompany it with the information you received as to the offer to distribute corresponding source code. (This alternative is allowed only for noncommercial distribution and only if you received the program in object code or executable form with such an offer, in accord with Subsection b above.)\n\nThe source code for a work means the preferred form of the work for making modifications to it. For an executable work, complete source code means all the source code for all modules it contains, plus any associated interface definition files, plus the scripts used to control compilation and installation of the executable. However, as a special exception, the source code distributed need not include anything that is normally distributed (in either source or binary form) with the major components (compiler, kernel, and so on) of the operating system on which the executable runs, unless that component itself accompanies the executable.\n\nIf distribution of executable or object code is made by offering access to copy from a designated place, then offering equivalent access to copy the source code from the same place counts as distribution of the source code, even though third parties are not compelled to copy the source along with the object code.",
+          "integrity_sha256": "ad079d50dd933c059df5d04415137e7b3ca0b41071f35ebea7f2c52b7940c0b7",
+          "permissions": [
+            "İkili dağıtım"
+          ],
+          "conditions": [
+            "Kaynak veya belirtilen dağıtım yolu"
+          ],
+          "obligations": [
+            "PROVIDE_GPL_SOURCE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            51,
+            62
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "6",
+          "passage": "6. Each time you redistribute the Program (or any work based on the Program), the recipient automatically receives a license from the original licensor to copy, distribute or modify the Program subject to these terms and conditions. You may not impose any further restrictions on the recipients' exercise of the rights granted herein. You are not responsible for enforcing compliance by third parties to this License.",
+          "integrity_sha256": "65a9a8c3bdbfbd805b51556845cbec98bd57b5c6a38fdd9847f22375db154f9d",
+          "permissions": [],
+          "conditions": [
+            "Alıcının haklarına ek kısıt getirme"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            67,
+            68
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "7",
+          "passage": "7. If, as a consequence of a court judgment or allegation of patent infringement or for any other reason (not limited to patent issues), conditions are imposed on you (whether by court order, agreement or otherwise) that contradict the conditions of this License, they do not excuse you from the conditions of this License. If you cannot distribute so as to satisfy simultaneously your obligations under this License and any other pertinent obligations, then as a consequence you may not distribute the Program at all. For example, if a patent license would not permit royalty-free redistribution of the Program by all those who receive copies directly or indirectly through you, then the only way you could satisfy both it and this License would be to refrain entirely from distribution of the Program.\n\nIf any portion of this section is held invalid or unenforceable under any particular circumstance, the balance of the section is intended to apply and the section as a whole is intended to apply in other circumstances.\n\nIt is not the purpose of this section to induce you to infringe any patents or other property right claims or to contest validity of any such claims; this section has the sole purpose of protecting the integrity of the free software distribution system, which is implemented by public license practices. Many people have made generous contributions to the wide range of software distributed through that system in reliance on consistent application of that system; it is up to the author/donor to decide if he or she is willing to distribute software through any other system and a licensee cannot impose that choice.\n\nThis section is intended to make thoroughly clear what is believed to be a consequence of the rest of this License.",
+          "integrity_sha256": "39191bfd06eaaa2757a64839b9197b10c4dbea0f2baa59b74877b47d8ddb5614",
+          "permissions": [],
+          "conditions": [
+            "Çelişen koşullarda dağıtım mümkün olmayabilir"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            69,
+            76
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "9",
+          "passage": "9. The Free Software Foundation may publish revised and/or new versions of the General Public License from time to time. Such new versions will be similar in spirit to the present version, but may differ in detail to address new problems or concerns.\n\nEach version is given a distinguishing version number. If the Program specifies a version number of this License which applies to it and \"any later version\", you have the option of following the terms and conditions either of that version or of any later version published by the Free Software Foundation. If the Program does not specify a version number of this License, you may choose any version ever published by the Free Software Foundation.",
+          "integrity_sha256": "0b4246191656b96cf189594e9fcd98ae54b4ed79f95c20d50bb2315588056fd7",
+          "permissions": [
+            "Bildirim izin verdiğinde sürüm seçimi"
+          ],
+          "conditions": [
+            "Hak sahibinin sürüm bildirimi"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            79,
+            82
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "GPL-3.0-only",
+      "document_version": "3.0",
+      "entry_kind": "LICENSE",
+      "classification": "STRONG_COPYLEFT",
+      "source_id": "SRC-037",
+      "official_url": "https://opensource.org/license/gpl-3.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/GPL-3.0-only.txt",
+      "snapshot_sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. Basic Permissions.\nAll rights granted under this License are granted for the term of copyright on the Program, and are irrevocable provided the stated conditions are met. This License explicitly affirms your unlimited permission to run the unmodified Program. The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work. This License acknowledges your rights of fair use or other equivalent, as provided by copyright law.\n\nYou may make, run and propagate covered works that you do not convey, without conditions so long as your license otherwise remains in force. You may convey covered works to others for the sole purpose of having them make modifications exclusively for you, or provide you with facilities for running those works, provided that you comply with the terms of this License in conveying all material for which you do not control copyright. Those thus making or running the covered works for you must do so exclusively on your behalf, under your direction and control, on terms that prohibit them from making any copies of your copyrighted material outside their relationship with you.\n\nConveying under any other circumstances is permitted solely under the conditions stated below. Sublicensing is not allowed; section 10 makes it unnecessary.",
+          "integrity_sha256": "b15dc9ff15d52c8b4f83d887894fc7e3146a832a1e0dd32f62d541f90a1588fd",
+          "permissions": [
+            "Çalıştırma ve şartlı değiştirme"
+          ],
+          "conditions": [
+            "Uygulanabilir kapsam"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            63,
+            69
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "4",
+          "passage": "4. Conveying Verbatim Copies.\nYou may convey verbatim copies of the Program's source code as you receive it, in any medium, provided that you conspicuously and appropriately publish on each copy an appropriate copyright notice; keep intact all notices stating that this License and any non-permissive terms added in accord with section 7 apply to the code; keep intact all notices of the absence of any warranty; and give all recipients a copy of this License along with the Program.\n\nYou may charge any price or no price for each copy that you convey, and you may offer support or warranty protection for a fee.",
+          "integrity_sha256": "b55822d38c6d5d66fb3b1caae2dfffdb229b22c633736cb1c9eacfe56ae556f8",
+          "permissions": [
+            "Değiştirilmemiş kaynak dağıtımı"
+          ],
+          "conditions": [
+            "Lisans ve bildirimler"
+          ],
+          "obligations": [
+            "KEEP_GPL_NOTICES"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            75,
+            79
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "5",
+          "passage": "5. Conveying Modified Source Versions.\nYou may convey a work based on the Program, or the modifications to produce it from the Program, in the form of source code under the terms of section 4, provided that you also meet all of these conditions:\n\n     a) The work must carry prominent notices stating that you modified it, and giving a relevant date.\n\n     b) The work must carry prominent notices stating that it is released under this License and any conditions added under section 7. This requirement modifies the requirement in section 4 to “keep intact all notices”.\n\n     c) You must license the entire work, as a whole, under this License to anyone who comes into possession of a copy. This License will therefore apply, along with any applicable section 7 additional terms, to the whole of the work, and all its parts, regardless of how they are packaged. This License gives no permission to license the work in any other way, but it does not invalidate such permission if you have separately received it.\n\n     d) If the work has interactive user interfaces, each must display Appropriate Legal Notices; however, if the Program has interactive interfaces that do not display Appropriate Legal Notices, your work need not make them do so.\n\nA compilation of a covered work with other separate and independent works, which are not by their nature extensions of the covered work, and which are not combined with it such as to form a larger program, in or on a volume of a storage or distribution medium, is called an “aggregate” if the compilation and its resulting copyright are not used to limit the access or legal rights of the compilation's users beyond what the individual works permit. Inclusion of a covered work in an aggregate does not cause this License to apply to the other parts of the aggregate.",
+          "integrity_sha256": "57f77c7255b0e99553936b7626908fcc1c8347c721a4ff79c1c9b868337d6788",
+          "permissions": [
+            "Değiştirilmiş kaynak dağıtımı ve agregat ayrımı"
+          ],
+          "conditions": [
+            "Kapsanan bütün çalışma için §5(c)"
+          ],
+          "obligations": [
+            "KEEP_GPL_TERMS"
+          ],
+          "cross_refs": [
+            [
+              "REQUIRES_SECTION",
+              "GPL-3.0-only",
+              "4"
+            ]
+          ],
+          "source_lines": [
+            80,
+            92
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "6",
+          "passage": "6. Conveying Non-Source Forms.\nYou may convey a covered work in object code form under the terms of sections 4 and 5, provided that you also convey the machine-readable Corresponding Source under the terms of this License, in one of these ways:\n\n     a) Convey the object code in, or embodied in, a physical product (including a physical distribution medium), accompanied by the Corresponding Source fixed on a durable physical medium customarily used for software interchange.\n\n     b) Convey the object code in, or embodied in, a physical product (including a physical distribution medium), accompanied by a written offer, valid for at least three years and valid for as long as you offer spare parts or customer support for that product model, to give anyone who possesses the object code either (1) a copy of the Corresponding Source for all the software in the product that is covered by this License, on a durable physical medium customarily used for software interchange, for a price no more than your reasonable cost of physically performing this conveying of source, or (2) access to copy the Corresponding Source from a network server at no charge.\n\n     c) Convey individual copies of the object code with a copy of the written offer to provide the Corresponding Source. This alternative is allowed only occasionally and noncommercially, and only if you received the object code with such an offer, in accord with subsection 6b.\n\n     d) Convey the object code by offering access from a designated place (gratis or for a charge), and offer equivalent access to the Corresponding Source in the same way through the same place at no further charge. You need not require recipients to copy the Corresponding Source along with the object code. If the place to copy the object code is a network server, the Corresponding Source may be on a different server (operated by you or a third party) that supports equivalent copying facilities, provided you maintain clear directions next to the object code saying where to find the Corresponding Source. Regardless of what server hosts the Corresponding Source, you remain obligated to ensure that it is available for as long as needed to satisfy these requirements.\n\n     e) Convey the object code using peer-to-peer transmission, provided you inform other peers where the object code and Corresponding Source of the work are being offered to the general public at no charge under subsection 6d.\n\nA separable portion of the object code, whose source code is excluded from the Corresponding Source as a System Library, need not be included in conveying the object code work.\n\nA “User Product” is either (1) a “consumer product”, which means any tangible personal property which is normally used for personal, family, or household purposes, or (2) anything designed or sold for incorporation into a dwelling. In determining whether a product is a consumer product, doubtful cases shall be resolved in favor of coverage. For a particular product received by a particular user, “normally used” refers to a typical or common use of that class of product, regardless of the status of the particular user or of the way in which the particular user actually uses, or expects or is expected to use, the product. A product is a consumer product regardless of whether the product has substantial commercial, industrial or non-consumer uses, unless such uses represent the only significant mode of use of the product.\n\n“Installation Information” for a User Product means any methods, procedures, authorization keys, or other information required to install and execute modified versions of a covered work in that User Product from a modified version of its Corresponding Source. The information must suffice to ensure that the continued functioning of the modified object code is in no case prevented or interfered with solely because modification has been made.\n\nIf you convey an object code work under this section in, or with, or specifically for use in, a User Product, and the conveying occurs as part of a transaction in which the right of possession and use of the User Product is transferred to the recipient in perpetuity or for a fixed term (regardless of how the transaction is characterized), the Corresponding Source conveyed under this section must be accompanied by the Installation Information. But this requirement does not apply if neither you nor any third party retains the ability to install modified object code on the User Product (for example, the work has been installed in ROM).\n\nThe requirement to provide Installation Information does not include a requirement to continue to provide support service, warranty, or updates for a work that has been modified or installed by the recipient, or for the User Product in which it has been modified or installed. Access to a network may be denied when the modification itself materially and adversely affects the operation of the network or violates the rules and protocols for communication across the network.\n\nCorresponding Source conveyed, and Installation Information provided, in accord with this section must be in a format that is publicly documented (and with an implementation available to the public in source code form), and must require no special password or key for unpacking, reading or copying.",
+          "integrity_sha256": "b0e6dac5d48e4cf6a70a45aa994869e0d5b4e0d382f75d2fdfa2388ab95c560b",
+          "permissions": [
+            "İkili dağıtım"
+          ],
+          "conditions": [
+            "Karşılık gelen kaynak ve ilgili durumda kurulum bilgisi"
+          ],
+          "obligations": [
+            "PROVIDE_GPL_SOURCE"
+          ],
+          "cross_refs": [
+            [
+              "REQUIRES_SECTION",
+              "GPL-3.0-only",
+              "4"
+            ],
+            [
+              "REQUIRES_SECTION",
+              "GPL-3.0-only",
+              "5"
+            ]
+          ],
+          "source_lines": [
+            93,
+            117
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "7",
+          "passage": "7. Additional Terms.\n“Additional permissions” are terms that supplement the terms of this License by making exceptions from one or more of its conditions. Additional permissions that are applicable to the entire Program shall be treated as though they were included in this License, to the extent that they are valid under applicable law. If additional permissions apply only to part of the Program, that part may be used separately under those permissions, but the entire Program remains governed by this License without regard to the additional permissions.\n\nWhen you convey a copy of a covered work, you may at your option remove any additional permissions from that copy, or from any part of it. (Additional permissions may be written to require their own removal in certain cases when you modify the work.) You may place additional permissions on material, added by you to a covered work, for which you have or can give appropriate copyright permission.\n\nNotwithstanding any other provision of this License, for material you add to a covered work, you may (if authorized by the copyright holders of that material) supplement the terms of this License with terms:\n\n     a) Disclaiming warranty or limiting liability differently from the terms of sections 15 and 16 of this License; or\n\n     b) Requiring preservation of specified reasonable legal notices or author attributions in that material or in the Appropriate Legal Notices displayed by works containing it; or\n\n     c) Prohibiting misrepresentation of the origin of that material, or requiring that modified versions of such material be marked in reasonable ways as different from the original version; or\n\n     d) Limiting the use for publicity purposes of names of licensors or authors of the material; or\n\n     e) Declining to grant rights under trademark law for use of some trade names, trademarks, or service marks; or\n\n     f) Requiring indemnification of licensors and authors of that material by anyone who conveys the material (or modified versions of it) with contractual assumptions of liability to the recipient, for any liability that these contractual assumptions directly impose on those licensors and authors.\n\nAll other non-permissive additional terms are considered “further restrictions” within the meaning of section 10. If the Program as you received it, or any part of it, contains a notice stating that it is governed by this License along with a term that is a further restriction, you may remove that term. If a license document contains a further restriction but permits relicensing or conveying under this License, you may add to a covered work material governed by the terms of that license document, provided that the further restriction does not survive such relicensing or conveying.\n\nIf you add terms to a covered work in accord with this section, you must place, in the relevant source files, a statement of the additional terms that apply to those files, or a notice indicating where to find the applicable terms.\n\nAdditional terms, permissive or non-permissive, may be stated in the form of a separately written license, or stated as exceptions; the above requirements apply either way.",
+          "integrity_sha256": "36629e2facedba0d94be906de05e6a8d9a152971301ee90df8d58f0e4945ddbb",
+          "permissions": [],
+          "conditions": [
+            "Ek şart ve izin ayrımı"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            118,
+            142
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "11",
+          "passage": "11. Patents.\nA “contributor” is a copyright holder who authorizes use under this License of the Program or a work on which the Program is based. The work thus licensed is called the contributor's “contributor version”.\n\nA contributor's “essential patent claims” are all patent claims owned or controlled by the contributor, whether already acquired or hereafter acquired, that would be infringed by some manner, permitted by this License, of making, using, or selling its contributor version, but do not include claims that would be infringed only as a consequence of further modification of the contributor version. For purposes of this definition, “control” includes the right to grant patent sublicenses in a manner consistent with the requirements of this License.\n\nEach contributor grants you a non-exclusive, worldwide, royalty-free patent license under the contributor's essential patent claims, to make, use, sell, offer for sale, import and otherwise run, modify and propagate the contents of its contributor version.\n\nIn the following three paragraphs, a “patent license” is any express agreement or commitment, however denominated, not to enforce a patent (such as an express permission to practice a patent or covenant not to sue for patent infringement). To “grant” such a patent license to a party means to make such an agreement or commitment not to enforce a patent against the party.\n\nIf you convey a covered work, knowingly relying on a patent license, and the Corresponding Source of the work is not available for anyone to copy, free of charge and under the terms of this License, through a publicly available network server or other readily accessible means, then you must either (1) cause the Corresponding Source to be so available, or (2) arrange to deprive yourself of the benefit of the patent license for this particular work, or (3) arrange, in a manner consistent with the requirements of this License, to extend the patent license to downstream recipients. “Knowingly relying” means you have actual knowledge that, but for the patent license, your conveying the covered work in a country, or your recipient's use of the covered work in a country, would infringe one or more identifiable patents in that country that you have reason to believe are valid.\n\nIf, pursuant to or in connection with a single transaction or arrangement, you convey, or propagate by procuring conveyance of, a covered work, and grant a patent license to some of the parties receiving the covered work authorizing them to use, propagate, modify or convey a specific copy of the covered work, then the patent license you grant is automatically extended to all recipients of the covered work and works based on it.\n\nA patent license is “discriminatory” if it does not include within the scope of its coverage, prohibits the exercise of, or is conditioned on the non-exercise of one or more of the rights that are specifically granted under this License. You may not convey a covered work if you are a party to an arrangement with a third party that is in the business of distributing software, under which you make payment to the third party based on the extent of your activity of conveying the work, and under which the third party grants, to any of the parties who would receive the covered work from you, a discriminatory patent license (a) in connection with copies of the covered work conveyed by you (or copies made from those copies), or (b) primarily for and in connection with specific products or compilations that contain the covered work, unless you entered into that arrangement, or that patent license was granted, prior to 28 March 2007.\n\nNothing in this License shall be construed as excluding or limiting any implied license or other defenses to infringement that may otherwise be available to you under applicable patent law.",
+          "integrity_sha256": "509bd08d6252bbfe51aac006ed4c5ccea6dc4978fd3ca733ab3a1198c6996b07",
+          "permissions": [
+            "Belirli katkıcı patent hakları"
+          ],
+          "conditions": [
+            "§11 şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            162,
+            178
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "14",
+          "passage": "14. Revised Versions of this License.\nThe Free Software Foundation may publish revised and/or new versions of the GNU General Public License from time to time. Such new versions will be similar in spirit to the present version, but may differ in detail to address new problems or concerns.\n\nEach version is given a distinguishing version number. If the Program specifies that a certain numbered version of the GNU General Public License “or any later version” applies to it, you have the option of following the terms and conditions either of that numbered version or of any later version published by the Free Software Foundation. If the Program does not specify a version number of the GNU General Public License, you may choose any version ever published by the Free Software Foundation.\n\nIf the Program specifies that a proxy can decide which future versions of the GNU General Public License can be used, that proxy's public statement of acceptance of a version permanently authorizes you to choose that version for the Program.\n\nLater license versions may give you additional or different permissions. However, no additional obligations are imposed on any author or copyright holder as a result of your choosing to follow a later version.",
+          "integrity_sha256": "b0f61895756da74a5f920988a244feefdd1a3874c2bf97d7b7f28febb7508ab5",
+          "permissions": [
+            "Bildirim izin verdiğinde sürüm seçimi"
+          ],
+          "conditions": [
+            "Hak sahibinin sürüm bildirimi"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            185,
+            193
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "AGPL-3.0-only",
+      "document_version": "3.0",
+      "entry_kind": "LICENSE",
+      "classification": "NETWORK_COPYLEFT",
+      "source_id": "SRC-020",
+      "official_url": "https://opensource.org/license/agpl-3.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/AGPL-3.0-only.txt",
+      "snapshot_sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. Basic Permissions.\nAll rights granted under this License are granted for the term of copyright on the Program, and are irrevocable provided the stated conditions are met.  This License explicitly affirms your unlimited permission to run the unmodified Program.  The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work.  This License acknowledges your rights of fair use or other equivalent, as provided by copyright law.\n\nYou may make, run and propagate covered works that you do not convey, without conditions so long as your license otherwise remains in force.  You may convey covered works to others for the sole purpose of having them make modifications exclusively for you, or provide you with facilities for running those works, provided that you comply with the terms of this License in conveying all material for which you do not control copyright.  Those thus making or running the covered works for you must do so exclusively on your behalf, under your direction and control, on terms that prohibit them from making any copies of your copyrighted material outside their relationship with you.\n\nConveying under any other circumstances is permitted solely under the conditions stated below.  Sublicensing is not allowed; section 10 makes it unnecessary.",
+          "integrity_sha256": "c8277302be20fbaca3bec1acb4ce1e2f2e3148af783ce5556c2afbde96146085",
+          "permissions": [
+            "Çalıştırma ve koşullu değiştirme"
+          ],
+          "conditions": [
+            "Uygulanabilir kapsam"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            60,
+            66
+          ],
+          "rag_reviewed": true
+        },
+        {
+          "section_key": "13",
+          "passage": "13. Remote Network Interaction; Use with the GNU General Public License.\n\nNotwithstanding any other provision of this License, if you modify the Program, your modified version must prominently offer all users interacting with it remotely through a computer network (if your version supports such interaction) an opportunity to receive the Corresponding Source of your version by providing access to the Corresponding Source from a network server at no charge, through some standard or customary means of facilitating copying of software.  This Corresponding Source shall include the Corresponding Source for any work covered by version 3 of the GNU General Public License that is incorporated pursuant to the following paragraph.\n\nNotwithstanding any other provision of this License, you have permission to link or combine any covered work with a work licensed under version 3 of the GNU General Public License into a single combined work, and to convey the resulting work.  The terms of this License will continue to apply to the part which is the covered work, but the work with which it is combined will remain governed by version 3 of the GNU General Public License.",
+          "integrity_sha256": "e33b46de9d1ba925958e52292e9f617564128d7ed45275ae5a3ee0e5245cd34b",
+          "permissions": [],
+          "conditions": [
+            "Değiştirilmiş sürümle fiilî ağ etkileşimi"
+          ],
+          "obligations": [
+            "OFFER_AGPL_NETWORK_SOURCE"
+          ],
+          "cross_refs": [],
+          "source_lines": [
+            186,
+            191
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    },
+    {
+      "spdx_id": "Linux-syscall-note",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "EXCEPTION",
+      "classification": null,
+      "source_id": "SRC-022",
+      "official_url": "https://spdx.org/licenses/Linux-syscall-note.html",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/Linux-syscall-note.txt",
+      "snapshot_sha256": "5bcef4fedbfc08776630e65d5d0d074dd31208037eddb167ca46a9ec4f737764",
+      "sections": [
+        {
+          "section_key": "note",
+          "passage": "NOTE! This copyright does *not* cover user programs that use kernel\n services by normal system calls - this is merely considered normal use\n of the kernel, and does *not* fall under the heading of \"derived work\".\n Also note that the GPL below is copyrighted by the Free Software\n Foundation, but the instance of code that it refers to (the Linux\n kernel) is copyrighted by me and others who actually wrote it.\n\n Also note that the only valid version of the GPL as far as the kernel\n is concerned is _this_ particular version of the license (ie v2, not\n v2.2 or v3.x or whatever), unless explicitly otherwise stated.\n\n\t\t\tLinus Torvalds",
+          "integrity_sha256": "e6a84779e79e0fb0c68cebef9f8d5fc8aeae6e8205b7cd33091ff58a41cd4a13",
+          "permissions": [
+            "Normal sistem çağrısıyla sınırlandırılmış kullanım notu"
+          ],
+          "conditions": [
+            "Bileşen bildirimi ve kullanım kapsamı doğrulanır"
+          ],
+          "obligations": [],
+          "cross_refs": [],
+          "source_lines": [
+            1,
+            12
+          ],
+          "rag_reviewed": true
+        }
+      ]
+    }
+  ]
+}

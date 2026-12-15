@@ -3,3 +3,4 @@ pydantic>=2,<3
 uvicorn
 node-semver==0.9.1
 httpx
+python-multipart>=0.0.22,<1

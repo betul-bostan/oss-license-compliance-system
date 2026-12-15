@@ -11,11 +11,12 @@ import sqlite3
 from urllib.parse import urlsplit
 from uuid import NAMESPACE_URL, uuid5
 
-from app.domain.knowledge import KNOWLEDGE_VERSION, KnowledgeError, Section, SectionKey
+from app.domain.knowledge import KNOWLEDGE_VERSION, RAG_KNOWLEDGE_VERSION, KnowledgeError, Section, SectionKey
 from app.domain.spdx_catalog import PLANNED_KNOWLEDGE_IDS, load_catalog
 
 SEED = Path(__file__).with_name("knowledge_data") / "seed.json"
 SEED_SHA256 = "72a3b4e9cceb46b9aada0907ed58045d495767fa14abb73c54c91482838bedfb"
+RAG_SEED_SHA256 = "a7601d5b05daba65d6bc8fb3574f1c709b7f6951ef5e2e2d5fabcdfec1bce001"
 RELATION_KINDS = {"REQUIRES_SECTION", "EXCEPTION_TEXT", "INCORPORATES_SECTION", "SECONDARY_LICENSE_CONDITION"}
 
 ENTRY_DDL = """
@@ -46,7 +47,7 @@ CREATE TABLE IF NOT EXISTS license_sections (
 )
 """
 QUERY = """
-SELECT license_sections.*, entry_kind, classification, knowledge_version FROM license_sections
+SELECT license_sections.*, entry_kind, classification, knowledge_version, spdx_id, document_version FROM license_sections
 JOIN license_entries ON license_entries.id = license_sections.license_entry_id
 WHERE knowledge_version = ?
 """
@@ -61,33 +62,42 @@ def _digest(value: str) -> str:
 
 
 @cache
-def _verified_seed() -> dict:
-    raw = SEED.read_bytes()
-    if sha256(raw).hexdigest() != SEED_SHA256:
+def _verified_seed(version: str = KNOWLEDGE_VERSION) -> dict:
+    if version not in knowledge_versions():
+        raise KnowledgeError("KNOWLEDGE_VERSION_MISMATCH")
+    path, digest = (SEED, SEED_SHA256) if version == KNOWLEDGE_VERSION else (SEED.with_name("seed-rag.json"), RAG_SEED_SHA256)
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != digest:
         raise KnowledgeError("INTEGRITY_MISMATCH")
     document = json.loads(raw)
-    if document["knowledge_version"] != KNOWLEDGE_VERSION:
+    if document["knowledge_version"] != version:
         raise KnowledgeError("KNOWLEDGE_VERSION_MISMATCH")
     return document
 
 
 @cache
-def _section_pins() -> dict:
-    seed = _verified_seed()
+def _section_pins(version: str) -> dict:
+    seed = _verified_seed(version)
     versions = {entry["spdx_id"]: entry["document_version"] for entry in seed["entries"]}
     return {
-        _stable_id(KNOWLEDGE_VERSION, entry["spdx_id"], entry["document_version"], clause["section_key"]):
+        _stable_id(version, entry["spdx_id"], entry["document_version"], clause["section_key"]):
             (entry["official_url"], seed["verified_at"], clause["integrity_sha256"],
              entry["entry_kind"], entry["classification"], clause,
-             [[kind, _stable_id(KNOWLEDGE_VERSION, spdx_id, versions[spdx_id], key)]
+             [[kind, _stable_id(version, spdx_id, versions[spdx_id], key)]
               for kind, spdx_id, key in clause["cross_refs"]])
         for entry in seed["entries"] for clause in entry["sections"]
     }
 
 
-def install_knowledge(connection: sqlite3.Connection) -> None:
+def knowledge_versions() -> tuple[str, ...]:
+    return (KNOWLEDGE_VERSION, RAG_KNOWLEDGE_VERSION)
+
+
+def install_knowledge(connection: sqlite3.Connection, *, version: str = KNOWLEDGE_VERSION) -> None:
     """Install one immutable version. Existing entries are never overwritten."""
-    document = _verified_seed()
+    if version not in knowledge_versions():
+        raise KnowledgeError("KNOWLEDGE_VERSION_MISMATCH")
+    document = _verified_seed(version)
 
     records = document["entries"]
     included = {item["spdx_id"] for item in records if item["entry_kind"] == "LICENSE"}
@@ -97,7 +107,7 @@ def install_knowledge(connection: sqlite3.Connection) -> None:
     catalog = load_catalog()
     sections = {
         (entry["spdx_id"], clause["section_key"]): _stable_id(
-            KNOWLEDGE_VERSION, entry["spdx_id"], entry["document_version"], clause["section_key"]
+            version, entry["spdx_id"], entry["document_version"], clause["section_key"]
         )
         for entry in records for clause in entry["sections"]
     }
@@ -115,11 +125,11 @@ def install_knowledge(connection: sqlite3.Connection) -> None:
             identifiers = catalog.licenses if kind == "LICENSE" else catalog.exceptions
             if spdx_id.lower() not in identifiers or not entry["sections"]:
                 raise KnowledgeError("UNVERIFIED_IDENTIFIER")
-            version = entry["document_version"]
-            entry_id = _stable_id(KNOWLEDGE_VERSION, spdx_id, version)
+            document_version = entry["document_version"]
+            entry_id = _stable_id(version, spdx_id, document_version)
             connection.execute(
                 "INSERT INTO license_entries VALUES (?, ?, ?, ?, ?, ?)",
-                (entry_id, KNOWLEDGE_VERSION, spdx_id, version, kind, entry["classification"]),
+                (entry_id, version, spdx_id, document_version, kind, entry["classification"]),
             )
             for clause in entry["sections"]:
                 key = clause["section_key"]
@@ -139,7 +149,7 @@ def install_knowledge(connection: sqlite3.Connection) -> None:
         reader = SqliteKnowledgeReader(connection)
         for entry in records:
             for clause in entry["sections"]:
-                reader.read_section(KNOWLEDGE_VERSION, SectionKey(
+                reader.read_section(version, SectionKey(
                     entry["spdx_id"], entry["document_version"], clause["section_key"],
                 ))
 
@@ -158,8 +168,10 @@ class SqliteKnowledgeReader:
 
     @staticmethod
     def _section(row: sqlite3.Row) -> Section:
-        pin = _section_pins().get(row["id"])
-        if pin is None or row["knowledge_version"] != KNOWLEDGE_VERSION:
+        if _stable_id(row["knowledge_version"], row["spdx_id"], row["document_version"], row["section_key"]) != row["id"]:
+            raise KnowledgeError("UNVERIFIED_SECTION")
+        pin = _section_pins(row["knowledge_version"]).get(row["id"])
+        if pin is None:
             raise KnowledgeError("UNVERIFIED_SECTION")
         if (row["official_url"], row["verified_at"], row["integrity_sha256"],
                 row["entry_kind"], row["classification"]) != pin[:5]:
@@ -192,7 +204,7 @@ class SqliteKnowledgeReader:
             raise KnowledgeError("UNVERIFIED_SECTION")
         return Section(row["id"], row["entry_kind"], row["classification"], row["official_url"],
                        row["verified_at"], row["integrity_sha256"], passage,
-                       *(tuple(items) for items in attributes), tuple(tuple(ref) for ref in refs))
+                       *(tuple(items) for items in attributes), tuple(tuple(ref) for ref in refs), clause.get("rag_reviewed", False))
 
     def read_section(self, knowledge_version: str, key: SectionKey) -> Section:
         root = self._section(self._row(
@@ -201,6 +213,11 @@ class SqliteKnowledgeReader:
         ))
         self._validate_links(knowledge_version, root, set(), set())
         return root
+
+    def read_section_id(self, knowledge_version: str, section_id: str) -> tuple[SectionKey, Section]:
+        row = self._row(" AND license_sections.id = ?", (knowledge_version, section_id))
+        key = SectionKey(row["spdx_id"], row["document_version"], row["section_key"])
+        return key, self.read_section(knowledge_version, key)
 
     def _validate_links(self, version: str, section: Section, active: set[str], checked: set[str]) -> None:
         if section.section_id in active:

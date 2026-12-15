@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.25 |
+| Sürüm | 0.2.26 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -314,9 +314,23 @@ DEV-004–DEV-006 tesliminin paylaşılan sonuç raporu ve kod örnekleri üzeri
 
 Ek hukuki senaryolar ve istisnalar, gerçek kurum politikası, analiz/karar sonuçlarının kalıcı saklanması ve tam kabul koşusu açık. ADR-003 koşullu.
 
+## Geliştirme Grup 4 teslimi
+
+DEV-007–DEV-009 teslimi 15 Aralık 2026’da paylaşılan sonuç raporu ve kod örnekleri üzerinden incelendi. Geliştirme Grup 4’e geçildi.
+
+| Görev | Durum | Uygulama ve doğrulama |
+|---|---|---|
+| DEV-010 | İncelemeye hazır | Sekiz onaylı REST ucundan altısı, ilişkisel SQLite analizi ve raporu. Dört entegrasyon testi atomik kayıt, rollback, bileşik anahtar, geçmiş, veri ve kural sürümleri ile girdi hatalarını kapsadı. |
+| DEV-011 | İncelemeye hazır | Değiştirilebilir sağlayıcı portu, iki AI ucu, OpenAI Responses adaptörü, sunucu onay kapıları, hata izolasyonu ve bütçe rezervasyonu. Adaptör ve akış yalnız ağsız sahte sağlayıcıyla doğrulandı. |
+| DEV-012 | İncelemeye hazır | 12 lisans ve bir istisna için 13 sabit SPDX dosyası ile 50 pasajın satır aralığı ve SHA-256 özeti doğrulandı. Yanlış sürüm, eksik madde ve istisna, çapraz bağ, bağlam sınırı, atıf tekilleştirme ve kaynak desteği test edildi. |
+
+Başlangıçta 175 regresyon testi geçti. Grup sonunda uyarılar hata sayılarak 175 önceki ve 27 yeni test geçti, toplam 202. Bağımlılık denetiminde bozuk gereksinim bulunmadı. Yeni sürüm testinin yakaladığı belge sürümü doğrulama açığı giderildi ve tüm seri yeniden çalıştırıldı.
+
+GPT-6 Luna model kimliği, Responses API desteği ve yayımlanan Standard tarife 15 Aralık 2026’da doğrulandı. Hesap erişimi, onaylı bütçe ve gerçek yanıt açık. ADR-003 koşullu ve canlı sağlayıcı kapalı. Tam kabul koşusu ve AI kalite ölçümleri bekliyor. [Çalıştırma ve tarife](../../backend/README.md#sağlayıcı-ve-kaynaklı-açıklama), [RTM](../03-requirements/requirements-traceability-matrix.md#uygulama-ve-birim-test-izleri--dev-010dev-012).
+
 ## Sonraki görev
 
-Geliştirme Grup 3 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Geliştirme Grup 4 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -349,3 +363,4 @@ Geliştirme Grup 3 kullanıcı incelemesini ve sonraki görev talimatını bekle
 | 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
 | 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
+| 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |

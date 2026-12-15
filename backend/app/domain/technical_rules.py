@@ -1,7 +1,9 @@
 """The curated, versioned rule set covering the documented CMP scenarios."""
 
+from dataclasses import replace
+
 from app.domain.decision_models import Check, Condition, Duty, Rule, RulePack
-from app.domain.knowledge import KNOWLEDGE_VERSION, SectionKey
+from app.domain.knowledge import KNOWLEDGE_VERSION, RAG_KNOWLEDGE_VERSION, SectionKey
 from app.domain.spdx_catalog import SPDX_LIST_VERSION
 
 MIT = "MIT"
@@ -149,5 +151,16 @@ RULES = RulePack(
                     Check("proprietary_target", True), Check("syscall_scope_verified", True)),
              "COMPATIBLE", "Doğrulanan Linux istisnası ve normal sistem çağrısı kapsamı ayrı kullanım yolunu destekliyor.",
              (ref(LINUX_NOTE, "note"), ref(GPL2, "6")), source_exception=LINUX_NOTE),
+    ),
+)
+
+# Both source and binary paths are documented for these two combinations.
+# An omitted form leaves the binary source duty pending for review.
+RAG_RULES = replace(
+    RULES, rule_set_version="compatibility-1.0.1", knowledge_version=RAG_KNOWLEDGE_VERSION,
+    rules=tuple(
+        replace(rule, revision=2, condition=all_of(COMBINED, DISTRIBUTED))
+        if rule.rule_id in {"CMP-001", "CMP-003"} else rule
+        for rule in RULES.rules
     ),
 )

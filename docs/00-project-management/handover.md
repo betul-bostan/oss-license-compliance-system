@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.25 |
+| Sürüm | 0.2.26 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -115,6 +115,12 @@ Kullanıcı 15 Aralık 2026’da DEV-001–DEV-003 sonuç raporunu inceledi ve G
 
 DEV-004–DEV-006 tesliminin paylaşılan sonuç raporu ve kod örnekleri üzerinden incelendiği 15 Aralık 2026’da kaydedildi. DEV-007–DEV-009 tamamlandı. 12 lisans ve bir ayrı istisnadan 50 sürümlü pasaj, salt okunur madde erişimi, yönlü teknik kurallar ve ayrı temsili kurum politikası eklendi. 51 yeni ve 124 önceki test geçti. Ek hukuki senaryolar ve istisnalar, gerçek kurum politikası, analiz/karar sonuçlarının kalıcı saklanması ve tam kabul koşusu açık. ADR-003 koşullu. [Grup 3 teslimi](progress-log.md#geliştirme-grup-3-teslimi).
 
+## Geliştirme Grup 4
+
+DEV-007–DEV-009 teslimi 15 Aralık 2026’da paylaşılan sonuç raporu ve kod örnekleri üzerinden incelendi. Geliştirme Grup 4’e geçildi.
+
+DEV-010–DEV-012 incelemeye hazır. Sekiz REST ucu, atomik SQLite kayıtları ve sürümlü geçmiş, bütçe rezervasyonlu sağlayıcı portu ve metadata tabanlı erişim eklendi. 27 yeni ve 175 önceki test geçti. Yeni analizler `kb-1.1.0` ve `compatibility-1.0.1` ile kaydedilir. Tarihî analizler kendi sürümlerine bağlıdır. Yapılandırılmış açıklama yalnız eksiksiz ve doğrulanmış kaynak pasajlarını yayımlar. Hesap erişimi, onaylı bütçe, canlı model yanıtı, nihai sınırlar ve geniş AI kalite ölçümü açık. ADR-003 koşullu. [Teslim ve doğrulama](progress-log.md#geliştirme-grup-4-teslimi).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -132,13 +138,13 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Açık sorunlar
 
-- Açık teknik engel bulunmamaktadır.
+- Canlı AI kullanımına geçiş için sağlayıcı hesabı, onaylı bütçe ve gerçek yanıt doğrulaması gerekiyor.
 - Teknoloji ve kapsam kararları, ilgili araştırma ve gereksinim aşamalarından önce alınmamalıdır.
 - Yer tutucu klasörler çıktıların tamamlandığı anlamına gelmez.
 
 ## Sonraki görev
 
-Geliştirme Grup 3 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Geliştirme Grup 4 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -181,3 +187,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
 | 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
+| 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |

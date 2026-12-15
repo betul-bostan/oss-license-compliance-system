@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.25 |
+| Sürüm | 0.2.26 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.25 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.26 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.25 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.26 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.25 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.25 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.26 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.26 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.25 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.26 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -74,7 +74,7 @@
 | REQ-006 | `docs/03-requirements/use-cases.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-US-006 | `docs/03-requirements/user-stories.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.1 | İncelemeye hazır | 04 |
-| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.8 | Aktif | 04–06 |
+| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.9 | Aktif | 04–06 |
 | REQ-009 | `docs/03-requirements/software-requirements-specification.md` | 0.2 | Belge düzeyinde kabul edildi | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
@@ -122,7 +122,7 @@
 | DES-012 | `docs/05-design/web-ui-prototype-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-013-TEST | `docs/06-testing/test-strategy.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-013 | `docs/05-design/system-design-baseline.md` | 0.1 | Belge düzeyinde onaylandı | 05 |
-| DEV-GDE-001 | `backend/README.md` | 0.3 | Aktif | 06 |
+| DEV-GDE-001 | `backend/README.md` | 0.4 | Aktif | 06 |
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
 | DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
@@ -168,3 +168,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
 | 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
+| 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |

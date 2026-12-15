@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- DEV-010–DEV-012 kapsamında atomik SQLite analiz ve rapor kaydı, sekiz REST ucu, bütçe kontrollü LLM portu ve sürümlü metadata erişimi eklendi.
 - DEV-007–DEV-009 için kaynaklı lisans bilgi tabanı, sürümlü teknik uyumluluk ve ayrı kurum politikası değerlendiricisi eklendi.
 - DEV-004–DEV-006 kapsamında tam sürüm npm Registry erişimi, SPDX v3.29.0 kataloğu ve SPDX 3.0.1 ayrıştırıcısı eklendi.
 - DEV-001–DEV-003 için yalıtılmış FastAPI backend, statik npm manifest/v2–v3 lockfile analizi, BFS, testler ve sabit wheel sürümleri eklendi.
@@ -37,6 +38,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Changed
 
+- 50 lisans ve istisna pasajının kapsamı sabit resmî metinlerden doğrulandı. Yeni analizler `kb-1.1.0` ve `compatibility-1.0.1` kullanır. Grup 3 incelemesi ve Grup 4 test izleri kaydedildi.
 - Geliştirme Grup 2 incelemesi ve Grup 3 CMP, güvenli karar ve regresyon kanıtları kaydedildi.
 - Registry istemcisinin mevcut httpx sürümü çalışma zamanı kilidine alındı. Geliştirme Grup 2 sonuçları RTM’ye işlendi.
 - DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve Geliştirme Grup 1’in yerel test kanıtları kaydedildi.

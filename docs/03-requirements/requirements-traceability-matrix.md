@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.8 |
+| Sürüm | 0.9 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -350,12 +350,22 @@ Bu satırlar tasarım ve birim test uygulamasına bağlanır. Tam uçtan uca kab
 
 Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve toplam 175 test geçti. Tam kabul koşusu, canlı sağlayıcı ve gerçek kurum verileriyle doğrulama beklemededir. [Koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-3-teslimi).
 
+### Uygulama ve birim test izleri — DEV-010–DEV-012
+
+| Görev | Tasarım ve gereksinim izi | Yerel test kanıtı |
+|---|---|---|
+| DEV-010 | DD-02–DD-04, DB-03, API-201–205/208, AC-001/003–008/018/030/032–035 | [REST ve SQLite testleri](../../backend/tests/test_analysis_api.py). Geçmişi yeniden açma, dört sürüm alanını koruma, analizler arası bileşik FK, atomik rollback, kısmi ve çelişkili girdi, ayrı karar ve rapor. |
+| DEV-011 | DB-03, API-206/207, AI-R-001/002/008/010–014, AC-021–023/027–030/039 | [Sahte sağlayıcı testleri](../../backend/tests/test_explanations.py). Sunucu kapıları, sabit HTTPS, anahtar izolasyonu, kesinti, rezervasyon ve kurtarma. Canlı erişim, gerçek maliyet ve model kalitesi ölçülmedi. |
+| DEV-012 | KB-01–03, AI-R-003–007/009, AC-015/020/024–026/031 | [Kaynak ve yayın kapıları](../../backend/tests/test_explanations.py). Sürüm ve kimlik, SHA-256, eksik istisna, çapraz bağ, bağlam sınırı, kaynak tekilleştirme, iddia desteği ve çekirdek kararın korunması. |
+
+175 regresyon ve 27 yeni test geçti. Kabul, canlı kullanım ve AI kalite ölçümleri bekliyor. [Koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-4-teslimi).
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
 | Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-013 mimari, veri/API, algoritma, AI güvenliği, arayüz ve test planı ilişkileri işlendi. Taban çizgisi kullanıcı incelemesine hazır. |
-| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-009 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
+| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-012 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Test aileleri ve kritik vaka taslakları DES-013’te. Ayrıntılı vakalar, veri/ortam sürümü ve koşu kimliği beklemede. |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
 
@@ -402,3 +412,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.6 | 2026-12-15 | DEV-001–DEV-003 için uygulama ve yerel test izleri eklendi. | DEV-001–DEV-003 |
 | 0.7 | 2026-12-15 | Registry erişimi, SPDX normalizasyonu, ayrıştırıcı ve regresyon izleri eklendi. | DEV-004–DEV-006 |
 | 0.8 | 2026-12-15 | Bilgi tabanı, CMP vakaları ve kurum politikası test izleri eklendi. | DEV-007–DEV-009 |
+| 0.9 | 2026-12-15 | Analiz saklama, sağlayıcı portu ve RAG test izleri eklendi. | DEV-010–DEV-012 |

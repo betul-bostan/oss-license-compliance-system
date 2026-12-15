@@ -1,6 +1,6 @@
 # Backend
 
-Backend, statik npm analizi, isteğe bağlı sürüme özgü Registry erişimi, SPDX normalizasyonu ve kaynaklı uyumluluk değerlendirmesi sunar. [Modül sözleşmeleri](../docs/04-architecture/modular-layered-architecture.md) ve [npm algoritması](../docs/05-design/manifest-dependency-analysis-design.md).
+Backend, statik npm analizi, isteğe bağlı sürüme özgü Registry erişimi, SPDX normalizasyonu, kaynaklı uyumluluk değerlendirmesi, SQLite geçmişi, raporlama ve doğrulanmış AI alıntıları sunar. [Modül sözleşmeleri](../docs/04-architecture/modular-layered-architecture.md) ve [npm algoritması](../docs/05-design/manifest-dependency-analysis-design.md).
 
 ## Yerel çalıştırma
 
@@ -23,9 +23,9 @@ Uvicorn açıkken başka bir terminalde `curl -fsS http://127.0.0.1:8000/health`
 `app.application.analyze_npm.analyze_npm` dosya içeriğini bayt olarak alır. Varsayılan olarak `input_limits_from_env()` ile `OSS_MAX_JSON_BYTES` ve `OSS_MAX_JSON_DEPTH` kullanılır. [Örnek yapılandırma](.env.example).
 
 - Dosya başına 8 MiB, JSON derinliği 64 yerel varsayılandır. Bayt sınırı UTF-8 çözümlemesinden önce, derinlik sınırı JSON ayrıştırmasından önce denetlenir. Bu varsayılanlar büyük girdinin bellek ve yığın etkisini sınırlamak içindir. Nihai kabul eşikleri açıktır.
-- `package.json` ve kök `package-lock.json` v2/v3 desteklenir. Manifest-only analizde çözülmüş sürüm ve konum boştur. Kilitli paketler analiz içi konum anahtarlarıyla ayrılır. Kalıcı DD-02 UUID eşlemesi saklama aşamasında yapılacaktır.
+- `package.json` ve kök `package-lock.json` v2/v3 desteklenir. Manifest-only analizde çözülmüş sürüm ve konum boştur. Kilitli paketler analiz içi konum anahtarlarıyla ayrılır. Kalıcı kayıt sırasında DD-02 kurallarına göre analiz içi UUID atanır.
 - npm aralığı için sabitlenmiş `node-semver` Python portu kullanılır. Doğrulama, en yakın paket konumundaki mevcut kilit sürümüyle sınırlıdır. Etiket, alias, link ve çözülemeyen aralık kesin sürüm ilişkisi üretmez. Genel npm kökeni ayrı bir kanıttır. Hassas URL ve yol içerebilecek belirteçler çıktıdan çıkarılır.
-- Örnekleri çalıştırmak için `.venv/bin/python -m pytest tests/test_manifest.py tests/test_npm_analysis.py tests/test_npm_semver.py` kullanılabilir. Fikstürler yereldir. Analiz HTTP uçları ve analiz sonuçlarının kalıcı saklanması sonraki kapsamdadır.
+- Örnekleri çalıştırmak için `.venv/bin/python -m pytest tests/test_manifest.py tests/test_npm_analysis.py tests/test_npm_semver.py` kullanılabilir. Fikstürler yereldir.
 
 ## Registry ve SPDX
 
@@ -44,11 +44,38 @@ Uvicorn açıkken başka bir terminalde `curl -fsS http://127.0.0.1:8000/health`
 - `kb-1.0.0`, 12 lisans, bir ayrı Linux istisnası ve seçilen 50 madde pasajını içerir. Her kaynak için resmî adres, SPDX yayım commit’ine sabitlenen metin adresi ve kaynak SHA-256 değeri bulunur. Pasaj özetleri ve küratörlü izin/koşul/yükümlülük kayıtları ayrı alanlardır. [Bilgi tabanı verisi](app/infrastructure/knowledge_data/seed.json).
 - `install_knowledge(connection)`, DES-004’teki iki tabloya tek işlemde veri yükler. Aynı sürüm üzerine yazılmaz. `SqliteKnowledgeReader`, bilgi sürümü, SPDX kimliği, belge sürümü ve madde anahtarıyla tam eşleşme arar. Kaynak özeti, pasaj özeti ve çapraz bağlar uyuşmazsa madde geçerli dayanak sayılmaz.
 - `CompatibilityEngine`, `compatibility-1.0.0` kural paketiyle SPDX dallarını ve yönlü kuralları değerlendirir. AND yollarında ortak şartlar, WITH yolunda doğrulanmış istisna ve OR yolunda seçilen dal ile alternatif gerekçeleri izlenir. Yerel sınır 64 alternatif yoldur. Kural seti kayıtlı CMP senaryolarına bağlıdır ve bilinmeyen kapsamda teknik sonuç UNKNOWN kalır.
-- `assess_analysis`, teknik bulgu ve kurum kararını ayrı döndürür. `POL-EX-001@0.1` temsili politikadır. İç kullanım olguları, özel hedef lisans ve ifa kayıtları yalnız doğrulanmış kanıtla girilir. Gerçek kurum politikası, ek madde ve istisnalar ile analiz sonuçlarının kalıcı saklanması sonraki kapsamda doğrulanacaktır.
+- `assess_analysis`, teknik bulgu ve kurum kararını ayrı döndürür. `POL-EX-001@0.1` temsili politikadır. İç kullanım olguları, özel hedef lisans ve ifa kayıtları yalnız doğrulanmış kanıtla girilir. Gerçek kurum politikası ile ek madde ve istisnalar sonraki doğrulama kapsamındadır.
 
 Çevrimdışı kontrol için çalıştırın.
 
 ```sh
 .venv/bin/python -m pytest -q -W error tests/test_knowledge.py tests/test_compatibility.py
+.venv/bin/python -m pytest -q -W error
+```
+
+## Analiz, geçmiş ve rapor
+
+Varsayılan kayıt yolu `backend/.data/analyses.sqlite3` dizinindedir. `OSS_DATABASE_PATH` ile farklı yerel bir dosya seçilebilir. `POST /api/v1/analyses` isteği `manifest` ve/veya `lockfile` dosyasını, isteğe bağlı `options` JSON alanını kabul eder. Ağsız analiz varsayılandır. Registry erişimi `registryEnrichment: true` ayarıyla istenir. Multipart ayrıştırması için Starlette ile uyumlu `python-multipart 0.0.34` wheel’i iki bağımlılık kilidinde SHA-256 ile sabitlenmiştir.
+
+```sh
+fixture_dir=$(mktemp -d)
+printf '%s\n' '{"name":"demo","dependencies":{"example":"1.0.0"}}' > "$fixture_dir/package.json"
+curl -fsS -i -F "manifest=@$fixture_dir/package.json" http://127.0.0.1:8000/api/v1/analyses
+curl -fsS http://127.0.0.1:8000/api/v1/analyses
+```
+
+Oluşturma yanıtı HTTP 201 ve `Location` başlığı döndürür. Başlıktaki yola `/report` ekleyerek raporu, `/dependencies` ve `/policy` ekleyerek sayfalı ayrıntıları alın. `GET /api/v1/analyses` analiz geçmişini döndürür. Analiz, bağımlılıklar, ilişkiler, lisans kanıtı, teknik ve kurum kararları ile rapor tek SQLite işlemiyle saklanır. Kaydetme başarısız olursa işlem geri alınır. Her analiz SPDX, bilgi tabanı, kural ve politika sürümünü korur. Teknik sonuç ile kurum kararı ayrı alanlardadır. AI durumu raporun erişilebilirliğini etkilemez. [REST sözleşmesi](../docs/05-design/api-design.md), [SQLite şeması](app/infrastructure/analysis_schema.sql).
+
+## Sağlayıcı ve kaynaklı açıklama
+
+15 Aralık 2026’da `gpt-6-luna` kimliği, Responses API ve JSON Schema desteği doğrulandı. Standart kısa bağlam tarifesi 272 bin tokena kadar bir milyon metin tokenı başına 0,10 USD girdi ve 0,50 USD çıktı. Önbellek okuma 0,01 USD, 30 dakika yazma 0,125 USD, 12 saat yazma 0,25 USD. Yerel rezervasyon üst sınırları girdide en az 250.000 ve çıktıda 500.000 mikro USD/1 milyon tokendır. Bu değerler harcama kaydı değildir. Hesap yetkisi, bütçe ve gerçek yanıt doğrulaması açık olduğundan ADR-003 koşullu ve canlı sağlayıcı varsayılan olarak kapalıdır. [Model](https://developers.openai.com/api/docs/models/gpt-6-luna), [tarife](https://developers.openai.com/api/docs/pricing), [yapılandırılmış çıktı](https://developers.openai.com/api/docs/guides/structured-outputs), [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
+
+- `POST /api/v1/analyses/{analysisId}/explanations` gövdesiz açıklama denemesi açar. `GET /api/v1/analyses/{analysisId}/explanations/latest` son durumu döndürür. Sağlayıcı, anahtar ve bütçe yalnız sunucudan yapılandırılır. İsteğe yalnız doğrulanmış açık lisans pasajları ve teknik durum sayıları eklenir. [Yapılandırma alanları](.env.example).
+- Yeni analizlerde `kb-1.1.0` ve `compatibility-1.0.1` kullanılır. Yeni kural sürümünde birleşik ve dağıtılan MIT/Apache → GPLv3 örneklerinde dağıtım biçimi eksikse kaynak ve nesne kodu yolları koşullu kalır. Kurum değerlendirmesi bağımsızdır. Önceki bilgi tabanı sürümü tarihî kayıtlar için korunur.
+- 50 pasajın SPDX yayım kopyasındaki satır aralıkları ve SHA-256 değerleri doğrulandı. SPDX kimliği, belge sürümü ve madde anahtarı kullanılır. Gerekli çapraz referanslar eklenir. Kararlı madde kimliği ve metnin SHA-256 özeti denetlenir. Atıf kimliği geçerli olsa bile pasaj iddiayı desteklemiyorsa açıklama reddedilir. İlk uygulama tam kaynak alıntılarını doğrular. Genel serbest yorum ve Türkçe açıklama kalitesi için ölçüm bekliyor. [Güncel lisans verisi](app/infrastructure/knowledge_data/seed-rag.json), [önceki sürüm](app/infrastructure/knowledge_data/seed.json).
+- Geçerli bağlam ve bütçe olduğunda istekten önce rezervasyon alınır. Kesinti veya doğrulama hatasında temel rapor korunur. Yarım kalan deneme, ilgili çalışan sürecin durduğu doğrulandıktan sonra `retire_abandoned` ile sonlandırılabilir. Kesinleşmemiş masraf bütçe hesabında tutulur. Bağlam ve çıktı varsayılanları sırasıyla 24.000 ve 4.096 tokendır. Nihai kabul eşikleri açıktır. [Rezervasyon işlemleri](app/infrastructure/explanation_attempts.py).
+
+```sh
+.venv/bin/python -m pytest -q -W error tests/test_analysis_api.py tests/test_explanations.py
 .venv/bin/python -m pytest -q -W error
 ```
