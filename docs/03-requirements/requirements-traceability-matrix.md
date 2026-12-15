@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.3 |
+| Sürüm | 0.4 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -285,11 +285,35 @@ Aşağıdaki ayrıntılı tasarım köprüsü mevcut gereksinim → AC ilişkisi
 
 [Tasarım veritabanı](../05-design/database-design.md), [veri sözlüğü](../05-design/data-dictionary.md), [REST API](../05-design/api-design.md) ve [npm algoritması](../05-design/manifest-dependency-analysis-design.md).
 
+### Ayrıntılı tasarım — DES-007–DES-009
+
+Grup 3 ilişkileri önceki mimari ve DES-004–DES-006 ayrıntılı tasarım bağlarını tamamlar. Aşağıdaki 13 kabul kriteri mevcut gereksinim kimlikleriyle kullanılır. Üç tasarım belgesi 0.1 sürümündedir.
+
+| Kabul kriterleri | Tasarım | İzlenen davranış |
+|---|---|---|
+| AC-012, AC-013, AC-014 | SPDX-01–SPDX-03, RULE-02 | Ham kanıt ve çelişki, SPDX 3.0.1 grameri, sürümlü kimlik, AST, eski/özel kimlik ayrımı. NRM-001–NRM-026 araştırma test adayları korunur. |
+| AC-015 | KB-01–KB-03 | 12 lisansın ayrı işlevsel alanları, sürümlü madde kaydı ve ücret olgusundan bağımsız sınıflandırma. |
+| AC-016, AC-017, AC-018, AC-019 | RULE-01–RULE-04 | Yön ve bağlam, AND/OR/WITH, dal gerekçesi, yükümlülük/ifa, ayrı politika sürümü ve yanlış ALLOW denetimi. CMP-001–CMP-013 araştırma dayanağıdır. |
+| AC-020, AC-024, AC-026 | KB-01–KB-03 | Madde, istisna ve özet doğrulaması, yanlış sürümün reddi ve gerekli kaynak sığmazsa çağrının engellenmesi. |
+| AC-027, AC-033 | RULE-03, RULE-04, KB-02 | AI için salt okunur karar ve raporun sürümlü kaynak referansları. |
+
+[SPDX normalizasyonu](../05-design/spdx-normalization-and-parser-design.md), [bilgi tabanı tasarımı](../05-design/license-knowledge-base-design.md), [teknik uyumluluk ve politika motoru](../05-design/rule-based-policy-engine-design.md).
+
+#### Korunan doğrulama izleri
+
+| Konu | Mevcut AC ve tasarım izi | Beklenen gözlem |
+|---|---|---|
+| SQLite bileşik anahtarları | AC-002, AC-009, AC-039. DB-02 ve DD-02. | Bir analizden diğerinin düğümüne kenar yazılamaz. NULL kök/hedef davranışı ve aynı paketin farklı konumu korunur. Hedef temiz ortamda FK denetimi ve yerel yazma ayrı doğrulanır. |
+| AI rezervasyon kurtarma | AC-029, AC-030. DB-03, DD-04 ve API-206–API-207. | Kesinti sonrası bilinmeyen tüketim kullanılabilir bütçeye iade edilmez. Yalnız gerçekleşen tüketim ya da çağrının gönderilmediği doğrulanırsa rezervasyon kapatılır. Geçmiş rapor erişilebilir kalır ve otomatik sağlayıcı çağrısı açılmaz. |
+| npm semver doğrulaması | AC-002, AC-006, AC-009, AC-010. ALG-02, ALG-03 ve ALG-05. | En yakın konumdaki sürüm beyanla çeliştiğinde ilişki çözümlenmemiş kalır. Manifest-only tam görünümlü belirteç, kurulu sürüm veya registry isteği için dayanak oluşturmaz. Desteklenen aralık ve ön sürüm sınamaları bu iz altında yürütülür. |
+
+Bu izler mevcut kabul kriterlerine bağlıdır. Test yürütümü ve doğrulama sonucu alanları beklemededir.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
-| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-003 mimari ilişkileri ile DES-004–DES-006 veri, API ve npm sözleşmeleri işlendi. |
+| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-003 mimari ilişkileri, DES-004–DES-006 veri/API/npm sözleşmeleri ve DES-007–DES-009 SPDX, bilgi tabanı ve karar tasarımı işlendi. |
 | Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | Beklemede |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Beklemede |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
@@ -332,3 +356,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-008 |
 | 0.2 | 2026-12-15 | 68 gereksinim ve 39 AC mimari modül ve diyagramlara bağlandı. | DES-001–DES-003 |
 | 0.3 | 2026-12-15 | 37 kabul kriterine veri, API veya npm algoritması tasarım izi eklendi. | DES-004–DES-006 |
+| 0.4 | 2026-12-15 | SPDX, bilgi tabanı ve karar tasarımı için 13 kabul kriteri izi eklendi. Grup 2 doğrulama izleri korundu. | DES-007–DES-009 |

@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- DES-007–DES-009 için SPDX ayrıştırma, sürümlü lisans bilgi tabanı ve teknik uyumluluk ile kurum politikası tasarımları eklendi.
 - DES-004–DES-006 için SQLite modeli, veri sözlüğü, REST uç sözleşmeleri ve statik npm bağımlılık algoritması eklendi.
 - DES-001–DES-003 için sistem mimarisi, modüler katman tasarımı ve altı UML/süreç görünümü eklendi.
 - REQ-007–REQ-009 için kabul kriterleri, izlenebilirlik matrisi ve yazılım gereksinimleri belirtimi eklendi.
@@ -32,6 +33,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Changed
 
+- Tasarım Grup 2 rapor ve belge incelemesi, Grup 3 için 13 ayrıntılı kabul kriteri izi ve korunan doğrulama bağları kaydedildi.
 - Tasarım Grup 1 rapor incelemesi ve 37 kabul kriterinin ayrıntılı tasarım izleri kaydedildi.
 - Aşama 04’ün rapora dayalı belge kabulü ve kapanışı ile Aşama 05 başlangıcı kaydedildi. RTM’ye 68 gereksinim ve 39 kabul kriterinin ilk mimari tasarım bağlantıları işlendi.
 - Gereksinim Grup 2 rapor incelemesi ve Aşama 04 kullanıcı inceleme durumu kaydedildi.

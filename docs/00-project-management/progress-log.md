@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.20 |
+| Sürüm | 0.2.21 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -240,9 +240,23 @@ SQLite modeli 12 tablo, REST sözleşmesi sekiz endpoint içerir. npm algoritmas
 
 Dört şablon, tablo ve endpoint kimlikleri, ER kardinaliteleri, örnek JSON, tasarımlar arası veri ve hata sözleşmeleri, RTM, envanter ve yerel bağlantılar belge düzeyinde kontrol edildi. Mermaid görsel doğrulaması, uygulama ve API çağrısı yapılmadı.
 
+## Tasarım Grup 3 teslimi
+
+Kullanıcı 15 Aralık 2026’da DES-004–DES-006 sonuç raporunu ve paylaşılan tasarım belgelerini inceledi. Tasarım Grup 3’e geçişi uygun buldu.
+
+| Görev | Durum | Belge |
+|---|---|---|
+| DES-007 | İncelemeye hazır | [SPDX normalizasyonu ve ayrıştırma](../05-design/spdx-normalization-and-parser-design.md) |
+| DES-008 | İncelemeye hazır | [Sürümlü lisans bilgi tabanı](../05-design/license-knowledge-base-design.md) |
+| DES-009 | İncelemeye hazır | [Teknik uyumluluk ve politika motoru](../05-design/rule-based-policy-engine-design.md) |
+
+SPDX 3.0.1 için sınırlandırılmış özyinelemeli iniş referans algoritması, 12 lisans için sürümlü madde erişimi ve ayrı teknik/kurum kuralları tanımlandı. 13 kabul kriterine ayrıntılı tasarım izi eklendi. Ayrıştırıcı kütüphanesi ve sürümü, yürütüm sınırları, ilk etkin bilgi ve kural/politika paketleri ile önceki ortam ve sağlayıcı doğrulamaları açık.
+
+Şablonlar, 12 lisansın kaynak kimlikleri, SPDX örnek AST’si, karar durumları ve tasarımlar arası sözleşmeler belge düzeyinde kontrol edildi. SQLite bileşik anahtar, AI rezervasyon kurtarma ve npm semver doğrulama izleri mevcut AC kayıtlarına bağlı kaldı. Veri yükleme, API çağrısı ve test yürütümü yapılmadı.
+
 ## Sonraki görev
 
-Tasarım Grup 2 kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Tasarım Grup 3 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -270,3 +284,4 @@ Tasarım Grup 2 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 | 0.2.18 | 2026-12-15 | Gereksinim Grup 2 rapor incelemesi, REQ-007–REQ-009 ve Aşama 04 inceleme durumu kaydedildi. |
 | 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |
 | 0.2.20 | 2026-12-15 | Tasarım Grup 1 rapor incelemesi ve DES-004–DES-006 teslimi kaydedildi. |
+| 0.2.21 | 2026-12-15 | Tasarım Grup 2 rapor ve belge incelemesi ile DES-007–DES-009 teslimi kaydedildi. |
