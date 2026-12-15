@@ -1,6 +1,6 @@
 # Kapsam ve gereksinimler
 
-Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksinim kayıtlarını barındırır. Aşama 03, kapsam taban çizgisinin onayıyla kapatıldı. Gereksinim Grup 2 sonuç raporu incelendi. Aşama 04 SRS, kabul kriterleri ve izlenebilirlik matrisi kullanıcı incelemesine hazır.
+Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksinim kayıtlarını barındırır. Aşama 03, kapsam taban çizgisinin onayıyla kapatıldı. Gereksinim Grup 2 sonuç raporu incelendi. Aşama 04 paylaşılan sonuç raporu üzerinden belge düzeyinde kabul edildi ve kapatıldı. RTM, Tasarım Grup 1 eşleştirmelerini içerir.
 
 | Görev | Belge |
 |---|---|

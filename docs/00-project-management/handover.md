@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.18 |
+| Sürüm | 0.2.19 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -73,6 +73,14 @@ REQ-004–REQ-006 sonuç raporu 15 Aralık 2026’da incelendi ve Gereksinim Gru
 
 REQ-007–REQ-009 ve Aşama 04 belgeleri kullanıcı incelemesine hazır. Kabul kriteri ve izlenebilirlik belge kontrolleri tamamlandı. Tasarım, uygulama ve test kanıtları gelecek aşamalarda izlenecek. [Gereksinim Grup 3 teslimi](progress-log.md#gereksinim-grup-3-teslimi) ve [SRS](../03-requirements/software-requirements-specification.md).
 
+## Aşama 04 kapanışı ve Aşama 05 başlangıcı
+
+Kullanıcı 15 Aralık 2026’da Aşama 04’ü paylaşılan sonuç raporu üzerinden belge düzeyinde kabul etti. Gereksinim aşaması kapatıldı ve onaylı gereksinimler üzerinden Aşama 05 başlatıldı. Uygulama, kabul testleri ve canlı AI doğrulaması ilgili sonraki aşamalara bırakıldı. [Kapanış kaydı](progress-log.md#aşama-04-kapanışı-ve-aşama-05-başlangıcı).
+
+DES-001–DES-003 incelemeye hazır. 13 modül ve altı diyagram, 68 gereksinim ve 39 kabul kriterine bağlandı. Katmanlı modüler monolit, bağımsız teknik ve politika kararları, yazma yetkisi bulunmayan AI açıklama akışı ve değiştirilebilir sağlayıcı portu belgelendi. [Tasarım Grup 1 teslimi](progress-log.md#tasarım-grup-1-teslimi).
+
+Canlı entegrasyon için sağlayıcı erişimi, bütçe ve model doğrulaması açık. Hedef ortam, yama sürümleri ve dosya boyutu, süre ve token sınırları açık. Uç nokta sözleşmeleri, veri şeması ve dağıtım ayrıntıları sonraki tasarım görevlerinde ele alınacak.
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -96,7 +104,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Aşama 04 belgeleri için kullanıcı incelemesini ve yeni görev talimatını beklemek.
+Tasarım Grup 1 kullanıcı incelemesini ve yeni görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -132,3 +140,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |
 | 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |
 | 0.2.18 | 2026-12-15 | Gereksinim Grup 2 rapor incelemesi, REQ-007–REQ-009 ve Aşama 04 inceleme durumu kaydedildi. |
+| 0.2.19 | 2026-12-15 | Aşama 04 belge kabulü ve kapanışı, Aşama 05 başlangıcı ve DES-001–DES-003 teslimi kaydedildi. |

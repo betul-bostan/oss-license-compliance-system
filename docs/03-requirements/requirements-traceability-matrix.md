@@ -4,8 +4,8 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.1 |
-| Durum | İncelemeye hazır |
+| Sürüm | 0.2 |
+| Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -145,11 +145,132 @@ NFR-006–NFR-010 gibi süreç veya teslim kalitesi hedeflerinin kanıtı AC tab
 | AI yayın denetimi ve kalite hedefleri | Geçersiz açıklama tekil vakada reddedilir. Kaynak doğruluğu ve kaynağa dayalılık, yayımlanan açıklamalarda ayrı paydalarla ölçülür. AC-025, AC-026 ve AC-031. |
 | Açık kararlar | Sayısal boyut, süre, token ve bütçe sınırları ile canlı servis ve model koşulları beklemede. Bu alanlar çalışma sonucu olarak puanlanmaz. |
 
+### Gereksinim ve AC → mimari tasarım
+
+İlişkiler DES-001–DES-003 sürüm 0.1 için belge düzeyindedir. Gereksinim satırı, bağlı kabul kriterlerinin ele aldığı mimari sınırları toplar. Kabul kriteri satırı, sınırın hangi davranış için kullanılacağını belirtir. MOD kimlikleri arayüz ve sorumluluklara, DGM kimlikleri görünümlere karşılık gelir. Karar tabanı ADR-001 ve ADR-002 ile koşullu ADR-003’tür. [Sistem mimarisi](../04-architecture/system-architecture-design.md), [modül sözleşmeleri](../04-architecture/modular-layered-architecture.md) ve [diyagramlar](../05-design/uml-and-process-diagrams.md).
+
+#### Gereksinim görünümü
+
+| Gereksinim | İlgili AC | İlgili modüller | Diyagramlar |
+|---|---|---|---|
+| FR-001 | AC-001 | MOD-001, MOD-002, MOD-003, MOD-004 | DGM-001, DGM-003, DGM-004 |
+| FR-002 | AC-002 | MOD-003, MOD-004 | DGM-003, DGM-004 |
+| FR-003 | AC-003 | MOD-001, MOD-002, MOD-003, MOD-004 | DGM-003, DGM-004 |
+| FR-004 | AC-004 | MOD-003, MOD-004 | DGM-004 |
+| FR-005 | AC-005 | MOD-003, MOD-004 | DGM-004 |
+| FR-006 | AC-003, AC-006 | MOD-001, MOD-002, MOD-003, MOD-004, MOD-009 | DGM-003, DGM-004 |
+| FR-007 | AC-007 | MOD-002, MOD-004, MOD-009 | DGM-005, DGM-006 |
+| FR-008 | AC-002 | MOD-003, MOD-004 | DGM-003, DGM-004 |
+| FR-009 | AC-009 | MOD-003, MOD-004 | DGM-002, DGM-004 |
+| FR-010 | AC-009 | MOD-003, MOD-004 | DGM-002, DGM-004 |
+| FR-011 | AC-007 | MOD-002, MOD-004, MOD-009 | DGM-005, DGM-006 |
+| FR-012 | AC-006, AC-010 | MOD-003, MOD-004, MOD-005, MOD-009 | DGM-002, DGM-003, DGM-004, DGM-005, DGM-006 |
+| FR-013 | AC-011 | MOD-003, MOD-009 | DGM-005, DGM-006 |
+| FR-014 | AC-012 | MOD-003, MOD-005, MOD-012 | DGM-002, DGM-005 |
+| FR-015 | AC-010, AC-012 | MOD-003, MOD-005, MOD-009, MOD-012 | DGM-002, DGM-005, DGM-006 |
+| FR-016 | AC-013 | MOD-005, MOD-008 | DGM-002, DGM-005 |
+| FR-017 | AC-013 | MOD-005, MOD-008 | DGM-002, DGM-005 |
+| FR-018 | AC-014 | MOD-005, MOD-006 | DGM-002, DGM-003, DGM-004 |
+| FR-019 | AC-015 | MOD-005, MOD-008 | DGM-002, DGM-005 |
+| FR-020 | AC-015 | MOD-005, MOD-008 | DGM-002, DGM-005 |
+| FR-021 | AC-016 | MOD-003, MOD-006, MOD-007 | DGM-002, DGM-003, DGM-004 |
+| FR-022 | AC-016 | MOD-003, MOD-006, MOD-007 | DGM-002, DGM-003, DGM-004 |
+| FR-023 | AC-014, AC-016 | MOD-003, MOD-005, MOD-006, MOD-007 | DGM-002, DGM-003, DGM-004 |
+| FR-024 | AC-017 | MOD-006, MOD-012 | DGM-002, DGM-005 |
+| FR-025 | AC-017 | MOD-006, MOD-012 | DGM-002, DGM-005 |
+| FR-026 | AC-018 | MOD-006, MOD-007, MOD-012, MOD-013 | DGM-002, DGM-005 |
+| FR-027 | AC-019 | MOD-005, MOD-006, MOD-007 | DGM-003, DGM-004 |
+| FR-028 | AC-018 | MOD-006, MOD-007, MOD-012, MOD-013 | DGM-002, DGM-005 |
+| FR-029 | AC-020 | MOD-008, MOD-010 | DGM-002, DGM-003, DGM-005 |
+| FR-030 | AC-021, AC-022, AC-028 | MOD-002, MOD-008, MOD-010, MOD-011, MOD-012, MOD-013 | DGM-003, DGM-004, DGM-005, DGM-006 |
+| FR-031 | AC-021, AC-025, AC-026 | MOD-008, MOD-010, MOD-011, MOD-012 | DGM-002, DGM-003, DGM-006 |
+| FR-032 | AC-027 | MOD-006, MOD-007, MOD-010, MOD-011, MOD-013 | DGM-002, DGM-005 |
+| FR-033 | AC-024, AC-030 | MOD-008, MOD-010, MOD-011, MOD-012 | DGM-001, DGM-003, DGM-004 |
+| FR-034 | AC-001, AC-032 | MOD-001, MOD-002, MOD-003, MOD-004, MOD-012 | DGM-001, DGM-003, DGM-004 |
+| FR-035 | AC-032 | MOD-001, MOD-002, MOD-012 | DGM-001, DGM-003 |
+| FR-036 | AC-033 | MOD-001, MOD-005, MOD-006, MOD-007, MOD-012, MOD-013 | DGM-002, DGM-005 |
+| FR-037 | AC-034 | MOD-001, MOD-012, MOD-013 | DGM-001, DGM-002, DGM-005 |
+| FR-038 | AC-034 | MOD-001, MOD-012, MOD-013 | DGM-001, DGM-002, DGM-005 |
+| FR-039 | AC-035 | MOD-002, MOD-012, MOD-013 | DGM-001, DGM-002, DGM-005 |
+| NFR-001 | AC-008, AC-036 | MOD-002, MOD-003, MOD-010 | DGM-003, DGM-005 |
+| NFR-002 | AC-001, AC-007, AC-008 | MOD-001, MOD-002, MOD-003, MOD-004, MOD-009 | DGM-001, DGM-003, DGM-004, DGM-005, DGM-006 |
+| NFR-003 | AC-011, AC-030 | MOD-003, MOD-009, MOD-010, MOD-011, MOD-012 | DGM-001, DGM-003, DGM-004, DGM-005, DGM-006 |
+| NFR-004 | AC-019 | MOD-005, MOD-006, MOD-007 | DGM-003, DGM-004 |
+| NFR-005 | AC-032 | MOD-001, MOD-002, MOD-012 | DGM-001, DGM-003 |
+| NFR-006 | AC-023 | MOD-008, MOD-010, MOD-011 | DGM-005 |
+| NFR-007 | AC-037 | MOD-001, MOD-002, MOD-003, MOD-004, MOD-005, MOD-006, MOD-007, MOD-008, MOD-009, MOD-010, MOD-011, MOD-012, MOD-013 | DGM-005 |
+| NFR-008 | AC-016 | MOD-003, MOD-006, MOD-007 | DGM-002, DGM-003, DGM-004 |
+| NFR-009 | AC-038 | MOD-004, MOD-005, MOD-006, MOD-007 | DGM-005 |
+| NFR-010 | AC-039 | MOD-001, MOD-002, MOD-013 | DGM-006 |
+| NFR-011 | AC-028 | MOD-002, MOD-010, MOD-011, MOD-012, MOD-013 | DGM-005, DGM-006 |
+| NFR-012 | AC-012, AC-018, AC-033, AC-035 | MOD-001, MOD-002, MOD-003, MOD-005, MOD-006, MOD-007, MOD-012, MOD-013 | DGM-001, DGM-002, DGM-005 |
+| NFR-013 | AC-025 | MOD-010, MOD-012 | DGM-002, DGM-003 |
+| NFR-014 | AC-031 | MOD-008, MOD-010 | DGM-002, DGM-003 |
+| NFR-015 | AC-029 | MOD-010, MOD-011 | DGM-003, DGM-004, DGM-006 |
+| AI-R-001 | AC-021 | MOD-008, MOD-010, MOD-011 | DGM-003, DGM-006 |
+| AI-R-002 | AC-022 | MOD-010, MOD-011 | DGM-003, DGM-004, DGM-006 |
+| AI-R-003 | AC-023 | MOD-008, MOD-010, MOD-011 | DGM-005 |
+| AI-R-004 | AC-030 | MOD-010, MOD-011, MOD-012 | DGM-001, DGM-003, DGM-004 |
+| AI-R-005 | AC-020 | MOD-008, MOD-010 | DGM-002, DGM-003, DGM-005 |
+| AI-R-006 | AC-020 | MOD-008, MOD-010 | DGM-002, DGM-003, DGM-005 |
+| AI-R-007 | AC-024 | MOD-008, MOD-010 | DGM-003, DGM-004 |
+| AI-R-008 | AC-021, AC-025 | MOD-008, MOD-010, MOD-011, MOD-012 | DGM-002, DGM-003, DGM-006 |
+| AI-R-009 | AC-021, AC-026 | MOD-008, MOD-010, MOD-011 | DGM-002, DGM-003, DGM-006 |
+| AI-R-010 | AC-027 | MOD-006, MOD-007, MOD-010, MOD-011, MOD-013 | DGM-002, DGM-005 |
+| AI-R-011 | AC-027 | MOD-006, MOD-007, MOD-010, MOD-011, MOD-013 | DGM-002, DGM-005 |
+| AI-R-012 | AC-028 | MOD-002, MOD-010, MOD-011, MOD-012, MOD-013 | DGM-005, DGM-006 |
+| AI-R-013 | AC-029 | MOD-010, MOD-011 | DGM-003, DGM-004, DGM-006 |
+| AI-R-014 | AC-030 | MOD-010, MOD-011, MOD-012 | DGM-001, DGM-003, DGM-004 |
+
+#### Kabul kriteri görünümü
+
+| Kabul kriteri | İlgili modüller | Diyagramlar | Tasarım karşılığı |
+|---|---|---|---|
+| AC-001 | MOD-001, MOD-002, MOD-003, MOD-004 | DGM-001, DGM-003, DGM-004 | Dosya hatası ve analiz reddi. |
+| AC-002 | MOD-003, MOD-004 | DGM-003, DGM-004 | Kök kilit sürümü ve paket konumu. |
+| AC-003 | MOD-001, MOD-002, MOD-003, MOD-004 | DGM-003, DGM-004 | Kilit hatasında geçerli manifestle devam. |
+| AC-004 | MOD-003, MOD-004 | DGM-004 | Uyuşmayan dosyaların ayrı tutulması. |
+| AC-005 | MOD-003, MOD-004 | DGM-004 | Yalnız kök kilit kapsamı. |
+| AC-006 | MOD-003, MOD-004, MOD-009 | DGM-003, DGM-004 | Beyan ile kurulu sürüm ayrımı. |
+| AC-007 | MOD-002, MOD-004, MOD-009 | DGM-005, DGM-006 | Statik işleme ve izinli ağ hedefi. |
+| AC-008 | MOD-002 | DGM-005 | Boyut denetimi, eşik açık. |
+| AC-009 | MOD-003, MOD-004 | DGM-002, DGM-004 | Rol, işaret ve ilişki kapsamı. |
+| AC-010 | MOD-003, MOD-005, MOD-009 | DGM-002, DGM-005, DGM-006 | Tam sürüm metadata ve kaynak kökeni. |
+| AC-011 | MOD-003, MOD-009 | DGM-005, DGM-006 | Registry kesintisinde statik envanter. |
+| AC-012 | MOD-003, MOD-005, MOD-012 | DGM-002, DGM-005 | Çelişen ve saklanan kanıtlar. |
+| AC-013 | MOD-005, MOD-008 | DGM-002, DGM-005 | Sürümlü SPDX ve ifade yapısı. |
+| AC-014 | MOD-005, MOD-006 | DGM-002, DGM-003, DGM-004 | Belirsiz kanıt ve teknik UNKNOWN. |
+| AC-015 | MOD-005, MOD-008 | DGM-002, DGM-005 | Lisans sürümü ve madde, ücret bağımsızlığı. |
+| AC-016 | MOD-003, MOD-006, MOD-007 | DGM-002, DGM-003, DGM-004 | Yönlü kural, bağlam ve sabit doğrulama girdileri. |
+| AC-017 | MOD-006, MOD-012 | DGM-002, DGM-005 | Yükümlülük ve ifa kanıtının ayrımı. |
+| AC-018 | MOD-006, MOD-007, MOD-012, MOD-013 | DGM-002, DGM-005 | Politika sürümü ve teknik kararın korunması. |
+| AC-019 | MOD-005, MOD-006, MOD-007 | DGM-003, DGM-004 | Eksik dayanakta REVIEW ve doğrulanmış yasakta DENY. |
+| AC-020 | MOD-008, MOD-010 | DGM-002, DGM-003, DGM-005 | Madde ve kaynak bütünlüğü kapısı. |
+| AC-021 | MOD-008, MOD-010, MOD-011 | DGM-003, DGM-006 | Canlı açıklama yolu, sağlayıcı doğrulaması açık. |
+| AC-022 | MOD-010, MOD-011 | DGM-003, DGM-004, DGM-006 | Etkinleştirme kapısı. |
+| AC-023 | MOD-008, MOD-010, MOD-011 | DGM-005 | Sağlayıcı portu ve değiştirilebilir adaptör. |
+| AC-024 | MOD-008, MOD-010 | DGM-003, DGM-004 | Bağlam sınırı, eşik açık. |
+| AC-025 | MOD-010, MOD-012 | DGM-002, DGM-003 | Sürümlü şema ve yayın kapısı. |
+| AC-026 | MOD-008, MOD-010 | DGM-002, DGM-003 | Getirilen maddeyle iddia ve atıf denetimi. |
+| AC-027 | MOD-006, MOD-007, MOD-010, MOD-011, MOD-013 | DGM-002, DGM-005 | Salt okunur karar, dış araç yetkisi yok. |
+| AC-028 | MOD-002, MOD-010, MOD-011, MOD-012, MOD-013 | DGM-005, DGM-006 | Asgari aktarım, güvenli log ve geçmiş. |
+| AC-029 | MOD-010, MOD-011 | DGM-003, DGM-004, DGM-006 | Çağrı öncesi bütçe ve üst maliyet, eşik açık. |
+| AC-030 | MOD-010, MOD-011, MOD-012 | DGM-001, DGM-003, DGM-004 | Kesinti ve redden bağımsız rapor. |
+| AC-031 | MOD-008, MOD-010 | DGM-002, DGM-003 | İzlenebilir iddia–atıf çifti, kalite ölçümü bekliyor. |
+| AC-032 | MOD-001, MOD-002, MOD-012 | DGM-001, DGM-003 | Türkçe durumlar ve ayrı sonuç görünümleri. |
+| AC-033 | MOD-001, MOD-005, MOD-006, MOD-007, MOD-012, MOD-013 | DGM-002, DGM-005 | Sürümlü ve gerekçeli analiz raporu. |
+| AC-034 | MOD-001, MOD-012, MOD-013 | DGM-001, DGM-002, DGM-005 | Tarihli ve benzersiz geçmiş kaydı. |
+| AC-035 | MOD-002, MOD-012, MOD-013 | DGM-001, DGM-002, DGM-005 | Kayıt anına göre rapor ve bulunamayan kayıt. |
+| AC-036 | MOD-003, MOD-010 | DGM-003, DGM-005 | Ayrı çekirdek ve AI ölçüm sınırı, süre eşiği açık. |
+| AC-037 | MOD-001, MOD-002, MOD-003, MOD-004, MOD-005, MOD-006, MOD-007, MOD-008, MOD-009, MOD-010, MOD-011, MOD-012, MOD-013 | DGM-005 | Modül sınırları üzerinden kabul planı, yürütüm bekliyor. |
+| AC-038 | MOD-004, MOD-005, MOD-006, MOD-007 | DGM-005 | Çekirdek birim testi sınırı, kesin ölçüm kapsamı ve yürütüm bekliyor. |
+| AC-039 | MOD-001, MOD-002, MOD-013 | DGM-006 | Derleme, başlatma ve SQLite, hedef ortam doğrulaması bekliyor. |
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
-| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | Beklemede |
+| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-003 düzeyinde eşlendi. Ayrıntılı sözleşmeler daha sonra izlenecek. |
 | Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | Beklemede |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Beklemede |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
@@ -158,7 +279,7 @@ Gelecekteki kayıtlar gereksinim sürümünü ve AC kimliğini korur. Uygulanabi
 
 ## Çıktılar
 
-Üç yönlü kaynak, kullanıcı akışı ve kabul görünümü ile izlenebilirlik denetimi.
+Kaynak, kullanıcı akışı, kabul ve tasarım görünümleri ile izlenebilirlik denetimi.
 
 ## İlgili gereksinimler ve kararlar
 
@@ -166,11 +287,11 @@ Aday-01–Aday-11 ve ADR-001–ADR-003. İlgili normatif kayıtlar SRS’de bir 
 
 ## Doğrulama kriterleri
 
-Her matris kimliği tanımlı olmalı. Aday izi korunmalı, tüm gereksinimler kaynak ve AC’ye bağlı olmalı, sekiz UC ve sekiz US görünmeli.
+Her matris kimliği tanımlı olmalı. Aday izi korunmalı, tüm gereksinimler kaynak ve AC’ye bağlı olmalı, sekiz UC ve sekiz US görünmeli. 68 gereksinim ve 39 AC mevcut modül ve diyagram kimliklerine bağlanmalı.
 
 ## Sınırlılıklar
 
-Matristeki bağlantılar belge düzeyinde doğrulandı. Uygulama, tasarım ve test gerçekleştirildiğine ilişkin kanıt yoktur.
+Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. Uygulama ve test alanları beklemededir.
 
 ## Kaynakça
 
@@ -190,3 +311,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Uygulama, tasarım ve te
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-008 |
+| 0.2 | 2026-12-15 | 68 gereksinim ve 39 AC mimari modül ve diyagramlara bağlandı. | DES-001–DES-003 |

@@ -4,8 +4,8 @@
 |---|---|
 | Doküman kimliği | REQ-009 |
 | Başlık | Yazılım gereksinimleri belirtimi |
-| Sürüm | 0.1 |
-| Durum | İncelemeye hazır |
+| Sürüm | 0.2 |
+| Durum | Belge düzeyinde kabul edildi |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -63,7 +63,7 @@ ADR-001 statik npm, ADR-002 Python/FastAPI ve React/TypeScript tabanlı katmanl�
 
 [UC-001–UC-008](use-cases.md) girdi ve hata, belirsiz lisans, politika riski, kaynaklı açıklama ve kesinti, rapor ve geçmiş akışlarını kapsar. [US-001–US-008](user-stories.md) bu akışları kullanıcı değeriyle ilişkilendirir. [AC-001–AC-039](acceptance-criteria.md) başarı, hata, eksik veri ve sınır koşullarında beklenen gözlemleri tanımlar. SCP-007 hedefleri ve paydaları geçerlidir. Canlı teslim kriteri, izinli gerçek sağlayıcıyla uçtan uca kanıt ister. Kesinti testi, temel analizin korunmasına ilişkin ayrı bir kanıttır.
 
-[İzlenebilirlik matrisi](requirements-traceability-matrix.md) 73 bulgu ve 11 adayın gereksinimlere, 68 gereksinimin de AC kayıtlarına bağını gösterir. Tasarım, uygulama, test koşusu ve sonuç bağlantıları kanıtları oluştukça eklenir.
+[İzlenebilirlik matrisi](requirements-traceability-matrix.md) 73 bulgu ve 11 adayın gereksinimlere, 68 gereksinimin de AC kayıtlarına bağını gösterir. İlk mimari tasarım ilişkileri DES-001–DES-003 için kaydedildi. Ayrıntılı tasarım, uygulama, test koşusu ve sonuç bağlantıları kanıtları oluştukça eklenir.
 
 ### Açık kararlar ve Aşama 04 kriterleri
 
@@ -74,7 +74,7 @@ Dosya boyutu, gecikme/zaman aşımı, token ve tekrar sınırları, bütçe tuta
 | Benzersiz ve açık gereksinim | 39 FR, 15 NFR ve 14 AI-R. Kimlik ve kapsam kontrolü. | Belge düzeyinde karşılandı |
 | Doğrulanabilir gereksinim | 39 AC, hata ve sınır durumları, korunmuş SUC-001–SUC-007. | Belge düzeyinde karşılandı |
 | Kaynağına bağlı gereksinim | Aday, araştırma ve kaynak dizini, UC/US ve gereksinim → AC izleri. | Belge düzeyinde karşılandı |
-| Aşama 04 incelemesi | SRS, kabul kriterleri ve izlenebilirlik matrisi sunuldu. | Kullanıcı incelemesi bekleniyor |
+| Aşama 04 incelemesi | SRS, kabul kriterleri ve izlenebilirlik matrisi sunuldu. | 15 Aralık 2026’da paylaşılan sonuç raporu üzerinden kabul edildi. |
 
 ## Çıktılar
 
@@ -90,7 +90,7 @@ SRS kapsamı onaylı taban çizgisiyle tutarlı olmalı. Kimlik, kaynak ve kabul
 
 ## Sınırlılıklar
 
-Kabul ölçümleri, gerçek API kullanımı, çalışma zamanı ve model doğrulaması yapılmadı. Aşama 04 kullanıcı incelemesine hazırdır.
+Kabul ölçümleri, gerçek API kullanımı, çalışma zamanı ve model doğrulaması yapılmadı.
 
 ## Kaynakça
 
@@ -108,3 +108,4 @@ Kabul ölçümleri, gerçek API kullanımı, çalışma zamanı ve model doğrul
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-009 |
+| 0.2 | 2026-12-15 | Rapor üzerinden belge kabulü ve ilk mimari tasarım izi kaydedildi. | DES-001–DES-003 |
