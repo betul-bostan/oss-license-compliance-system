@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-003 |
 | Başlık | Fonksiyonel gereksinimler |
-| Sürüm | 0.1 |
+| Sürüm | 0.2 |
 | Durum | İncelemeye hazır |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -23,7 +23,7 @@ Onaylı SCP-009, SCP-006, REQ-001, REQ-002, ADR-001–ADR-003 ve mevcut RES/BEN 
 
 ## Yöntem
 
-Her FR bir işlev veya tek hata/kapsam yolunu tanımlar. Doğrulama sütunu ileride gözlenecek davranışı belirtir. **MVP zorunlu**, onaylı çekirdeği ve gerekli hata yollarını gösterir. **MVP koşullu**, dış sağlayıcının etkinleştirilmesini ADR-003 koşullarına bağlar.
+Her FR bir işlev veya tek hata/kapsam yolunu tanımlar. Doğrulama sütunu ileride gözlenecek davranışı belirtir. **MVP zorunlu**, onaylı çekirdeği ve gerekli hata yollarını gösterir. FR-030’da canlı entegrasyon teslimde zorunludur. Belirli bir sağlayıcıya çağrı ADR-003 koşullarına bağlıdır.
 
 ## Bulgular veya teknik açıklama
 
@@ -75,7 +75,7 @@ Her FR bir işlev veya tek hata/kapsam yolunu tanımlar. Doğrulama sütunu iler
 | Kimlik | Gereksinim | Kaynak | Gerekçe | Öncelik | Doğrulama yaklaşımı |
 |---|---|---|---|---|---|
 | FR-029 | **Madde erişimi.** Sistem, AI açıklaması için resmî pasajı SPDX kimliği, lisans sürümü ve madde kimliğiyle getirmelidir. | ADR-003, Aday-09, Aday-11 | Benzer isim veya başka sürüm hukuki dayanak yerine geçmez. | MVP zorunlu | Doğru ve yanlış sürümlü kayıtları birlikte ver. Sadece eşleşen maddeyi bekle. |
-| FR-030 | **Koşullu açıklama isteği.** Sistem, canlı kullanım koşulları doğrulandığında AI sağlayıcısına yalnız onaylı asgari teknik özet ve doğrulanabilir kaynak pasajlarıyla Türkçe açıklama isteği hazırlamalıdır. | CR-001, ADR-003, RSK-005, RSK-010 | Modelin amacı karar açıklamasıdır ve ham dosya aktarımı gerektirmez. | MVP koşullu | Sahte sağlayıcıda koşul kapalıyken çağrı yokluğunu ve açık temsili koşulda izinli istek alanlarını denetle. |
+| FR-030 | **Canlı açıklama entegrasyonu.** Sistem, canlı kullanım koşulları doğrulandığında etkin AI sağlayıcısına yalnız onaylı asgari teknik özet ve doğrulanabilir kaynak pasajlarıyla Türkçe açıklama isteği göndermelidir. | CR-001, ADR-003, RSK-005, RSK-010, AI-R-001, AI-R-002 | Canlı yetenek teslim hedefidir. Sağlayıcının erişim, maliyet ve model koşulları doğrulanmadan veri aktarımı açılmaz. | MVP zorunlu, çağrı koşullu | Sahte sağlayıcıyla koşul ve izinli alanları denetle. Teslimde koşulları doğrulanmış sağlayıcı üzerinden canlı uçtan uca açıklamayı ayrıca göster. |
 | FR-031 | **Yayın doğrulaması.** Sistem, yalnız çıktı şeması ve getirilen kanıtla atıf/iddia desteği doğrulanmış AI açıklamalarını yayımlamalıdır. | ADR-003, Aday-11, RSK-006 | Biçimsel geçerlilik, kaynak doğruluğunu tek başına göstermez. | MVP zorunlu | Bozuk şema, yanlış madde ve desteklenmeyen iddia için yayın reddi gözle. |
 | FR-032 | **Karar bütünlüğü.** Sistem, AI çıktısının kayıtlı teknik uyumluluk veya kurum politikası sonucunu değiştirmesini engellemelidir. | CR-001, ADR-003, Aday-08, RSK-007 | Karar yetkisi kural ve politika katmanlarındadır. | MVP zorunlu | Yapay model cevabına farklı karar etiketi ekle. Önceki iki deterministik kararın değişmediğini doğrula. |
 | FR-033 | **AI kesintisi.** Sistem, AI erişimi, kaynak veya doğrulama yetersiz olduğunda deterministik raporu erişilebilir tutup açıklamanın oluşmama gerekçesini göstermelidir. | ADR-003, RSK-004, RSK-006 | Açıklamanın yokluğu temel analiz sonucunu kaybettirmemelidir. | MVP zorunlu | Sahte kesinti, erişim kapalı ve kanıt hatası vakalarında raporun korunduğunu ve başka sağlayıcıya geçilmediğini denetle. |
@@ -95,7 +95,7 @@ Teknik uyumluluk, kurum politikası ve AI açıklaması birbirinden bağımsız 
 
 ## Çıktılar
 
-Beş işlev grubunda 39 FR. 38 zorunlu MVP davranışı ve canlı sağlayıcı çağrısı için bir koşullu davranış.
+Beş işlev grubunda 39 FR. Canlı AI entegrasyonu zorunlu teslim davranışıdır. FR-030 çağrıyı ADR-003 koşullarına bağlar. [REQ-005](ai-requirements.md).
 
 ## İlgili gereksinimler ve kararlar
 
@@ -131,3 +131,4 @@ Gereksinimler incelemeye hazırdır. Testler, model deneyi ve çalışma zamanı
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-003 |
+| 0.2 | 2026-12-15 | FR-030’da zorunlu teslim yeteneği ve koşullu çağrı açıklandı. FR kimlikleri korundu. | REQ-005 |

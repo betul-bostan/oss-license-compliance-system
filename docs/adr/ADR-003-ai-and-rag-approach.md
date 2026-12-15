@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | ADR-003 |
 | Başlık | ADR-003 — AI sağlayıcısı ve RAG yaklaşımı |
-| Sürüm | 0.2 |
+| Sürüm | 0.3 |
 | Durum | Koşullu onaylandı |
 | Oluşturulma tarihi | 2026-12-14 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -41,6 +41,8 @@ AI modeline yalnız onaylı, asgari teknik özet ve resmî pasajlar iletilir. Ku
 
 15 Aralık 2026 tarihli kullanıcı onayı **API erişimi, maliyet ve model doğrulamasına** bağlıdır. Hesap erişimi ve uygunluk, bütçe ve gerçek tüketim sınırı, Türkçe açıklama ve kaynak doğruluğu kanıtı açık. Bu koşullar sağlanana kadar canlı model etkinleşmez. Kesinti veya koşul eksikliğinde deterministik rapor kullanılır. [SCP-009 kapsam onayı](../03-requirements/scope-and-technology-baseline.md).
 
+Canlı AI entegrasyonu zorunlu akademik teslim hedefidir. Koşullu onay, hangi sağlayıcının hangi koşulda etkinleştirileceğini belirler. Deterministik geri dönüş, çalışma sırasında sonucu korur. Teslim hedefi için koşulları sağlanmış sağlayıcıyla canlı açıklama kanıtı gerekir. [REQ-005 AI gereksinimleri](../03-requirements/ai-requirements.md).
+
 ## Çıktılar
 
 SCP-005 ile izlenebilir model sırası ve kaynak erişimi kararı.
@@ -70,3 +72,4 @@ API erişimi, yerel model kapasitesi, atıf doğruluğu, Türkçe kalitesi ve ge
 |---|---|---|---|
 | 0.1 | 2026-12-14 | İlk belge incelemeye hazırlandı. | SCP-005 |
 | 0.2 | 2026-12-15 | Koşullu kullanıcı onayı ve açık doğrulamalar kaydedildi. | SCP-009 |
+| 0.3 | 2026-12-15 | Zorunlu canlı teslim hedefi ve koşullu sağlayıcı seçimi ayrı ifade edildi. | REQ-005 |

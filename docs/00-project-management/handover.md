@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.16 |
+| Sürüm | 0.2.17 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -65,6 +65,10 @@ SCP-004–SCP-006 sonuç raporu 15 Aralık 2026’da kullanıcı tarafından inc
 
 Kullanıcı 15 Aralık 2026’da SCP-009 kapsam taban çizgisini, ADR-001 ve ADR-002’yi onayladı. ADR-003, API erişimi, maliyet ve model doğrulamasına bağlı olarak koşullu onaylandı. Aşama 03 kapatıldı. Aşama 04’te REQ-001–REQ-003 incelemeye hazır. [Kapanış kaydı](progress-log.md#aşama-03-kapanışı-ve-aşama-04-başlangıcı) ve [Gereksinim Grup 1 teslimi](progress-log.md#gereksinim-grup-1-teslimi).
 
+REQ-001–REQ-003 sonuç raporu 15 Aralık 2026’da incelendi ve Gereksinim Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+REQ-004–REQ-006 incelemeye hazır. Canlı AI entegrasyonu zorunlu teslim hedefi. ADR-003 sağlayıcı koşulları açık. [Gereksinim Grup 2 teslimi](progress-log.md#gereksinim-grup-2-teslimi).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -88,7 +92,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Gereksinim Grup 1 incelemesini ve yeni görev talimatını beklemek.
+Gereksinim Grup 2 incelemesini ve yeni görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -122,3 +126,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
 | 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
 | 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |
+| 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |

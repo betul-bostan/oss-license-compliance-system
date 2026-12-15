@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- REQ-004–REQ-006 için fonksiyonel olmayan gereksinimler, AI gereksinimleri, kullanım senaryoları ve kullanıcı hikâyeleri eklendi.
 - REQ-001–REQ-003 için paydaş analizi, gereksinim türetme kaydı ve 39 fonksiyonel gereksinim eklendi.
 - SCP-007–SCP-009 için risk kaydı, başarı hedefleri, 28 teknoloji öğrenme kartı ve kapsam taban çizgisi eklendi.
 - SCP-004–SCP-006 için yazılım ve AI teknoloji seçimleri, MVP kapsamı, ADR-002 ve ADR-003 eklendi.
@@ -28,6 +29,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Changed
 
+- Gereksinim Grup 1 rapor incelemesi ve FR-030/ADR-003 canlı AI teslim ayrımı kaydedildi.
 - SCP-009 ve ADR-001/002 onayları, ADR-003 koşullu onayı ve Aşama 03 kapanışı kaydedildi.
 - Kapsam Grup 2’nin rapor üzerinden incelendiği ve Aşama 03’ün kullanıcı onayını beklediği kaydedildi.
 - Kapsam Grup 1 rapor incelemesi ve Grup 2 teslimi yönetim kayıtlarına işlendi.

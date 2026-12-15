@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.16 |
+| Sürüm | 0.2.17 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -180,9 +180,23 @@ Aşama 04, onaylı kapsam üzerinden başladı.
 
 Üç şablon, 73 bulgunun 11 adayla eşleşmesi, 39 FR, 13 risk bağlantısı, dört onay durumu, kapsam, envanter, Markdown bağlantıları ve Git değişiklikleri kontrol edildi. Uygulama testi, kullanıcı görüşmesi ve model API çağrısı yapılmadı.
 
+## Gereksinim Grup 2 teslimi
+
+REQ-001–REQ-003 sonuç raporu 15 Aralık 2026’da incelendi ve Gereksinim Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+| Görev | Durum | Çıktı |
+|---|---|---|
+| REQ-004 | İncelemeye hazır | [15 fonksiyonel olmayan gereksinim](../03-requirements/non-functional-requirements.md) |
+| REQ-005 | İncelemeye hazır | [14 AI gereksinimi](../03-requirements/ai-requirements.md) |
+| REQ-006 | İncelemeye hazır | [Sekiz kullanım senaryosu](../03-requirements/use-cases.md) ve [sekiz kullanıcı hikâyesi](../03-requirements/user-stories.md) |
+
+SCP-007 hedefleri korundu. FR-030 kimliği ve 39 FR korunarak canlı AI entegrasyonunun zorunlu teslim hedefi olduğu açıklandı. ADR-003’ün koşullu onayı ve sağlayıcı sırası geçerli. API erişimi, maliyet, model ve çalışma ortamı doğrulamaları açık.
+
+Dört şablon, 39 FR kimliği, 15 NFR, 14 AI-R, sekiz UC, sekiz US, ölçüm hedefleri, kaynak ve gereksinim izleri, 106 envanter kaydı, 152 yerel bağlantı ve Git kapsamı kontrol edildi. Uygulama testi ve API çağrısı yapılmadı.
+
 ## Sonraki görev
 
-Gereksinim Grup 1 incelemesini ve yeni görev talimatını beklemek.
+Gereksinim Grup 2 incelemesini ve yeni görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -206,3 +220,4 @@ Gereksinim Grup 1 incelemesini ve yeni görev talimatını beklemek.
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
 | 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
 | 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |
+| 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |

@@ -22,7 +22,7 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 03 kapatıldı. Aşama 04’te REQ-001–REQ-003 incelemeye hazır. [Onaylı taban çizgisi](docs/03-requirements/scope-and-technology-baseline.md), [gereksinim belgeleri](docs/03-requirements/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#gereksinim-grup-1-teslimi).
+Aşama 03 kapatıldı. Aşama 04’te REQ-004–REQ-006 incelemeye hazır. [Onaylı taban çizgisi](docs/03-requirements/scope-and-technology-baseline.md), [gereksinim belgeleri](docs/03-requirements/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#gereksinim-grup-2-teslimi).
 
 Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 
