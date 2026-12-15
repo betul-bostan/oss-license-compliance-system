@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.15 |
+| Sürüm | 0.2.16 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.15 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.16 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.15 | Aktif | Tümü |
-| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.4 | Başlangıç taslağı | 00–03 |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.16 | Aktif | Tümü |
+| PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.15 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.15 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.16 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.16 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.15 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.16 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -55,7 +55,7 @@
 | BEN-005 | `docs/02-benchmark/ai-license-analysis-literature.md` | 0.1 | İncelemeye hazır | 02 |
 | BEN-MTX-006 | `docs/02-benchmark/benchmark-comparison-matrix.md` | 0.1 | İncelemeye hazır | 02 |
 | BEN-006 | `docs/02-benchmark/benchmark-analysis-report.md` | 0.1 | İncelemeye hazır | 02 |
-| DIR-REQ-001 | `docs/03-requirements/README.md` | 0.4.0 | Aktif | 03–04 |
+| DIR-REQ-001 | `docs/03-requirements/README.md` | 0.5.0 | Aktif | 03–04 |
 | SCP-001 | `docs/03-requirements/problem-definition-and-target-users.md` | 0.1 | İncelemeye hazır | 03 |
 | SCP-002 | `docs/03-requirements/feasibility-study.md` | 0.1 | İncelemeye hazır | 03 |
 | SCP-003 | `docs/03-requirements/manifest-ecosystem-selection.md` | 0.1 | İncelemeye hazır | 03 |
@@ -65,7 +65,10 @@
 | SCP-007 | `docs/03-requirements/risk-register.md` | 0.1 | İncelemeye hazır | 03 |
 | SCP-CRIT-007 | `docs/03-requirements/project-success-criteria.md` | 0.1 | İncelemeye hazır | 03 |
 | SCP-008 | `docs/03-requirements/technology-study/README.md` | 0.1 | İncelemeye hazır | 03 |
-| SCP-009 | `docs/03-requirements/scope-and-technology-baseline.md` | 0.1 | Onay bekliyor | 03 |
+| SCP-009 | `docs/03-requirements/scope-and-technology-baseline.md` | 0.2 | Onaylandı | 03 |
+| REQ-001 | `docs/03-requirements/stakeholder-and-user-analysis.md` | 0.1 | İncelemeye hazır | 04 |
+| REQ-002 | `docs/03-requirements/requirements-derivation.md` | 0.1 | İncelemeye hazır | 04 |
+| REQ-003 | `docs/03-requirements/functional-requirements.md` | 0.1 | İncelemeye hazır | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
 | TECH-003 | `docs/03-requirements/technology-study/static-dependency-analysis.md` | 0.1 | Öneri | 03 |
@@ -100,10 +103,10 @@
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
 | DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
-| ADR-IDX-001 | `docs/adr/README.md` | 0.3.1 | Aktif | 03–10 |
-| ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.1 | Önerildi | 03 |
-| ADR-002 | `docs/adr/ADR-002-software-technology-stack.md` | 0.1 | Önerildi | 03 |
-| ADR-003 | `docs/adr/ADR-003-ai-and-rag-approach.md` | 0.1 | Önerildi | 03 |
+| ADR-IDX-001 | `docs/adr/README.md` | 0.4.0 | Aktif | 03–10 |
+| ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.2 | Onaylandı | 03 |
+| ADR-002 | `docs/adr/ADR-002-software-technology-stack.md` | 0.2 | Onaylandı | 03 |
+| ADR-003 | `docs/adr/ADR-003-ai-and-rag-approach.md` | 0.2 | Koşullu onaylandı | 03 |
 | TPL-DOC-001 | `docs/templates/document-template.md` | 1.0.0 | Aktif | Tümü |
 | TPL-TECH-001 | `docs/templates/technology-study-template.md` | 1.0.0 | Aktif | 05, 10 |
 | CR-001 | `docs/00-project-management/change-requests/CR-001-ai-integration.md` | 0.1.0 | Akademik beklentiler kaydedildi, teknik kararlar açık | 01, 03–05, 10 |
@@ -132,3 +135,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
 | 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
+| 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |

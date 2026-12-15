@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.15 |
+| Sürüm | 0.2.16 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -158,13 +158,31 @@ SCP-004–SCP-006 sonuç raporu 15 Aralık 2026’da kullanıcı tarafından inc
 | SCP-008 | İncelemeye hazır | [28 teknoloji ve yöntem öğrenme kartı](../03-requirements/technology-study/README.md). |
 | SCP-009 | Onay bekliyor | [Kapsam ve teknoloji taban çizgisi](../03-requirements/scope-and-technology-baseline.md). |
 
-Aşama 03’ün dahil/hariç kapsam, kısıt ve risk yanıtı kriterleri belge düzeyinde karşılandı. ADR-001–ADR-003 öneri durumunda. Aşama 03 açık kullanıcı onayı bekliyor.
+Aşama 03’ün dahil/hariç kapsam, kısıt ve risk yanıtı kriterleri belge düzeyinde karşılandı. Bu teslimde ADR-001–ADR-003 öneri durumuyla incelemeye sunuldu.
 
 Dört doküman şablonu, 28 kartın 14 alanı, 13 risk, yedi başarı hedefi, 11 gereksinim adayı, üç ADR durumu, doküman envanteri, Markdown bağlantıları ve Git kapsamı kontrol edildi. Başarı hedefleri planlandı. Uygulama, test, sunum provası ve API kullanımı bu görevde yürütülmedi.
 
+## Aşama 03 kapanışı ve Aşama 04 başlangıcı
+
+Kullanıcı 15 Aralık 2026’da SCP-009 kapsam taban çizgisini, ADR-001 ve ADR-002’yi onayladı. ADR-003, API erişimi, maliyet ve model doğrulamasına bağlı olarak koşullu onaylandı. Dahil/hariç kapsam, kısıtlar ve risk yanıtları belge düzeyinde doğrulandı. Aşama 03 kapatıldı. Açık çalışma zamanı, sürüm ve yapay zekâ doğrulamaları [SCP-009 taban çizgisinde](../03-requirements/scope-and-technology-baseline.md) izlenir.
+
+## Gereksinim Grup 1 teslimi
+
+Aşama 04, onaylı kapsam üzerinden başladı.
+
+| Görev | Durum | Belge |
+|---|---|---|
+| REQ-001 | İncelemeye hazır | [Paydaş ve kullanıcı analizi](../03-requirements/stakeholder-and-user-analysis.md) |
+| REQ-002 | İncelemeye hazır | [Gereksinimlerin türetilmesi](../03-requirements/requirements-derivation.md) |
+| REQ-003 | İncelemeye hazır | [Fonksiyonel gereksinimler](../03-requirements/functional-requirements.md) |
+
+73 bulgu ve 11 aday yeniden kullanıldı. 39 fonksiyonel gereksinim yazıldı. 38’i çekirdek MVP davranışı, biri koşullu canlı AI erişimidir. Gereksinimler incelemeye hazırdır.
+
+Üç şablon, 73 bulgunun 11 adayla eşleşmesi, 39 FR, 13 risk bağlantısı, dört onay durumu, kapsam, envanter, Markdown bağlantıları ve Git değişiklikleri kontrol edildi. Uygulama testi, kullanıcı görüşmesi ve model API çağrısı yapılmadı.
+
 ## Sonraki görev
 
-Aşama 03 kapsamı ve ADR önerileri için kullanıcı onayını ve yeni görev talimatını beklemek.
+Gereksinim Grup 1 incelemesini ve yeni görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -187,3 +205,4 @@ Aşama 03 kapsamı ve ADR önerileri için kullanıcı onayını ve yeni görev 
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
 | 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
+| 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |

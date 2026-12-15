@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.15 |
+| Sürüm | 0.2.16 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -63,12 +63,12 @@ SCP-004–SCP-006 incelemeye hazır. npm girdileri ADR-001’de, yazılım yığ
 
 SCP-004–SCP-006 sonuç raporu 15 Aralık 2026’da kullanıcı tarafından incelendi ve Kapsam Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
 
-SCP-007 ve SCP-008 incelemeye hazır. SCP-009 taban çizgisi ve ADR-001–ADR-003 açık kullanıcı onayı bekliyor. Aşama 03 belge kriterleri kontrol edildi. [Kapsam Grup 3 teslimi](progress-log.md#kapsam-grup-3-teslimi) ve [onaya sunulan taban çizgisi](../03-requirements/scope-and-technology-baseline.md).
+Kullanıcı 15 Aralık 2026’da SCP-009 kapsam taban çizgisini, ADR-001 ve ADR-002’yi onayladı. ADR-003, API erişimi, maliyet ve model doğrulamasına bağlı olarak koşullu onaylandı. Aşama 03 kapatıldı. Aşama 04’te REQ-001–REQ-003 incelemeye hazır. [Kapanış kaydı](progress-log.md#aşama-03-kapanışı-ve-aşama-04-başlangıcı) ve [Gereksinim Grup 1 teslimi](progress-log.md#gereksinim-grup-1-teslimi).
 
 ## Henüz kesinleşmemiş kararlar
 
-- MVP’nin nihai onayı, desteklenecek lisans kural kapsamı ve kabul ölçütleri
-- Önerilen yığının yama sürümleri ve çalışma ortamı doğrulaması
+- Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
+- Onaylanan yığının yama sürümleri ve çalışma ortamı doğrulaması
 - AI hesap erişimi, bütçe, gizlilik ve Türkçe atıf kalitesi
 - Lisans/veri kaynakları ve eşleştirme stratejisi
 - Uyumluluk ve risk sınıflandırma modeli
@@ -88,7 +88,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Aşama 03 kapsamı ve ADR önerileri için kullanıcı onayını ve yeni görev talimatını beklemek.
+Gereksinim Grup 1 incelemesini ve yeni görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -121,3 +121,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
 | 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
+| 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |

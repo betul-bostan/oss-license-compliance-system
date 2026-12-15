@@ -4,18 +4,18 @@
 |---|---|
 | Doküman kimliği | SCP-009 |
 | Başlık | Kapsam ve teknoloji taban çizgisi |
-| Sürüm | 0.1 |
-| Durum | Onay bekliyor |
+| Sürüm | 0.2 |
+| Durum | Onaylandı |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
 
 ## Amaç
 
-Aşama 03 çıktılarından, kullanıcı incelemesine sunulacak tek bir kapsam ve teknoloji taban çizgisi oluşturmak.
+Aşama 03’te onaylanan kapsam ve teknoloji taban çizgisini Aşama 04 için kayıt altında tutmak.
 
 ## Kapsam
 
-ADR-001–ADR-003, MVP sınırları, riskler, başarı hedefleri, öğrenme kartları ve açık doğrulamalar. Durum **Onay bekliyor**. Kapsam Grup 3’e geçiş izni ayrı bir inceleme kaydıdır.
+ADR-001–ADR-003, MVP sınırları, riskler, başarı hedefleri, öğrenme kartları ve açık doğrulamalar. Kullanıcı, 15 Aralık 2026’da SCP-009 kapsamını, ADR-001 ve ADR-002’yi onayladı. ADR-003, API erişimi, maliyet ve model doğrulamasına bağlı olarak koşullu onaylandı.
 
 ## Girdiler
 
@@ -27,7 +27,7 @@ Kapsam, teknoloji, risk, hedef ve öğrenme kanıtları ortak kayıtlarla eşlen
 
 ## Bulgular veya teknik açıklama
 
-### Kullanıcı onayına sunulan kapsam
+### Kullanıcı tarafından onaylanan kapsam
 
 | Sınıf | Sınır |
 |---|---|
@@ -37,13 +37,13 @@ Kapsam, teknoloji, risk, hedef ve öğrenme kanıtları ortak kayıtlarla eşlen
 
 Manifest-only durumda doğrudan beyan ve aralık görünür. Kurulu sürüm ile dolaylı kapsam doğrulanmış sayılmaz. Teknik uyumluluk, kurum kararı ve AI açıklaması ayrı çıktılardır. Kesinti veya kanıt yokluğunda mevcut deterministik sonuç korunur. [Ayrıntılı MVP kapsamı](mvp-scope-definition.md).
 
-### Teknoloji önerileri ve karar durumları
+### Teknoloji kararları ve durumları
 
 | Kayıt | Öneri | Durum |
 |---|---|---|
-| [ADR-001](../adr/ADR-001-manifest-ecosystem.md) | npm. Statik manifest ve v2/v3 lockfile, tam sürüm metadata’sı, gerekçeli kısmi çıktı. | Önerildi |
-| [ADR-002](../adr/ADR-002-software-technology-stack.md) | Python 3.13, FastAPI/Pydantic 2 ve minimal Uvicorn. React 19.2/React DOM, TypeScript 5.9, Node.js 26 LTS, Vite 8 ve Tailwind CSS 4. SQLite 3, REST, OpenAPI 3.1.0 ve Pytest 9. Katmanlı modüler monolit. | Önerildi |
-| [ADR-003](../adr/ADR-003-ai-and-rag-approach.md) | Birincil `gpt-6-luna`, alternatif `gemini-3.5-flash-lite`, koşullu yerel Ollama `qwen3:4b`. SQLite üzerinde SPDX kimliği, lisans sürümü ve maddeyle metadata tabanlı RAG. Yapısal ve kaynak doğrulaması. | Önerildi |
+| [ADR-001](../adr/ADR-001-manifest-ecosystem.md) | npm. Statik manifest ve v2/v3 lockfile, tam sürüm metadata’sı, gerekçeli kısmi çıktı. | Onaylandı |
+| [ADR-002](../adr/ADR-002-software-technology-stack.md) | Python 3.13, FastAPI/Pydantic 2 ve minimal Uvicorn. React 19.2/React DOM, TypeScript 5.9, Node.js 26 LTS, Vite 8 ve Tailwind CSS 4. SQLite 3, REST, OpenAPI 3.1.0 ve Pytest 9. Katmanlı modüler monolit. | Onaylandı |
+| [ADR-003](../adr/ADR-003-ai-and-rag-approach.md) | Birincil `gpt-6-luna`, alternatif `gemini-3.5-flash-lite`, koşullu yerel Ollama `qwen3:4b`. SQLite üzerinde SPDX kimliği, lisans sürümü ve maddeyle metadata tabanlı RAG. Yapısal ve kaynak doğrulaması. | Koşullu onaylandı |
 
 ### İzlenebilirlik ve kabul kanıtı
 
@@ -60,7 +60,7 @@ Manifest-only durumda doğrudan beyan ve aralık görünür. Kurulu sürüm ile 
 
 | Konu | Beklenen kanıt veya karar |
 |---|---|
-| Kullanıcı kapsam onayı | MVP sınıfı, sonraki öncelikler, kapsam dışı işler ve önerilen üç ADR için açık kullanıcı kararı. |
+| Kullanıcı kapsam onayı | 15 Aralık 2026 tarihli doğrudan kullanıcı beyanı. ADR-003 koşullarının doğrulaması açık. |
 | API erişimi ve sağlayıcı koşulları | Hesap/kimlik erişimi, kota, bölge, şema isteği ve gizlilik koşulları. Alternatif sağlayıcıya otomatik veri aktarımı önerilmez. |
 | Bütçe, gecikme ve takvim | İzinli deneme, token hacmi, resmî fiyat ve gerçek zaman kısıtından hareketle doğrulanacak eşikler. Tarihli örnekler harcama kaydı değildir. |
 | Ortam ve sürümler | Python 3.13 kurulumu/uyumluluğu, Node.js 26 LTS yaması, çalışma zamanı ve bağımlılık yamaları, temiz derleme ve test koşusu. |
@@ -73,17 +73,17 @@ Manifest-only durumda doğrudan beyan ve aralık görünür. Kurulu sürüm ile 
 | Dahil ve hariç kapsam izlenebilir | SCP-006, taban çizgisi kapsam tablosu ve 11 aday ilişkisi. | Belge düzeyinde karşılandı |
 | Kısıtlar izlenebilir | SCP-002, ADR-001–ADR-003 ve açık doğrulamalar. | Belge düzeyinde karşılandı |
 | Risk yanıtları izlenebilir | SCP-007 riskler, sahiplik önerileri, önlemler ve başarı hedefleri. | Belge düzeyinde karşılandı |
-| Nihai karar kaydı | Onay bekleyen kapsam ve öneri durumundaki ADR kayıtları. | Kullanıcı onayı bekleniyor |
+| Nihai karar kaydı | Kullanıcı kapsamı ve ADR-001/002’yi onayladı. ADR-003 koşulları kayıtlı. | Kaydedildi |
 
-Aşama 03 belge teslimi incelemeye hazırdır. Nihai kabul açık kullanıcı onayıyla kaydedilir.
+Aşama 03 kapatıldı. API erişimi, maliyet ve model kanıtı ADR-003’ün koşuludur. Ortam, yama ve diğer uygulamalı doğrulamalar açık kalır. [Kapanış kaydı](../00-project-management/progress-log.md#aşama-03-kapanışı-ve-aşama-04-başlangıcı).
 
 ## Çıktılar
 
-Onaya sunulan kapsam, teknoloji önerileri, risk ve başarı bağlantıları, öğrenme kartları ve açık doğrulama listesi.
+Onaylı kapsam, karar durumları, risk ve başarı bağlantıları, öğrenme kartları ve açık doğrulama listesi.
 
 ## İlgili gereksinimler ve kararlar
 
-Aday-01–Aday-11, CR-001, ADR-001–ADR-003, SCP-007 ve SCP-008. Adaylar, onaylanmış ayrı gereksinim kayıtlarına dönüştürülmedi.
+Aday-01–Aday-11, CR-001, ADR-001–ADR-003, SCP-007 ve SCP-008. Adaylardan türetilen ilk gereksinimler [REQ-002](requirements-derivation.md) ve [REQ-003](functional-requirements.md) belgelerinde incelemeye sunuldu.
 
 ## Doğrulama kriterleri
 
@@ -91,7 +91,7 @@ Aday-01–Aday-11, CR-001, ADR-001–ADR-003, SCP-007 ve SCP-008. Adaylar, onayl
 
 ## Sınırlılıklar
 
-Bu taban çizgisi uygulama veya test kanıtı içermez. Kapsam, sürümler ve kullanılan model kullanıcı onayı ve çalışma zamanı doğrulaması bekler.
+Bu taban çizgisi uygulama veya test kanıtı içermez. Sürüm uyumluluğu ve çalışma zamanı kanıtı henüz elde edilmedi. ADR-003’ün erişim, maliyet ve model doğrulaması açıktır.
 
 ## Kaynakça
 
@@ -109,3 +109,4 @@ Bu taban çizgisi uygulama veya test kanıtı içermez. Kapsam, sürümler ve ku
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | SCP-009 |
+| 0.2 | 2026-12-15 | Kullanıcı onayı ve açık doğrulamalar kaydedildi. | SCP-009 |

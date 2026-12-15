@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | ADR-003 |
 | Başlık | ADR-003 — AI sağlayıcısı ve RAG yaklaşımı |
-| Sürüm | 0.1 |
-| Durum | Önerildi |
+| Sürüm | 0.2 |
+| Durum | Koşullu onaylandı |
 | Oluşturulma tarihi | 2026-12-14 |
-| Güncellenme tarihi | 2026-12-14 |
+| Güncellenme tarihi | 2026-12-15 |
 
 ## Amaç
 
@@ -15,7 +15,7 @@ Kaynak destekli açıklama için sağlayıcı ve erişim yaklaşımını, karar 
 
 ## Kapsam
 
-Model adayları, RAG ve açıklama kesintisi. Kesin kapsam onayı SCP-009’a aittir.
+Model adayları, RAG ve açıklama kesintisi. SCP-009 kapsamı onaylandı. Bu karar koşullu onay kapsamındadır.
 
 ## Girdiler
 
@@ -31,13 +31,15 @@ Yapılandırılmış çıktı, maliyet, veri aktarımı, model erişimi ve kayna
 
 Küçük bir resmî lisans metni kümesi ve doğrulanmış kural çıktıları var sayılır. LLM’nin işi Türkçe açıklama oluşturmaktır. Bulut API seçenekleri düşük yerel donanım gerektirir. Ollama yerel hizmetini kullanmak veri aktarımını azaltabilir ve doğrulanmış donanım kapasitesi gerektirir. Vektör erişimi açık uçlu sorgularda yararlı olabilir. Kuralın belirlediği kaynak kimlikleri için tam eşleştirme daha az işletim bileşeni gerektirir.
 
-### Önerilen karar
+### Koşullu onaylanan karar
 
 Birincil model `gpt-6-luna`, alternatif bulut modeli `gemini-3.5-flash-lite`. Yerel `qwen3:4b` Ollama seçeneği donanım ve performans doğrulamasına bağlıdır. MVP’de SQLite üzerinden **SPDX kimliği + lisans sürümü + madde kimliği** ile sürümlü kaynak pasajı getirilir. Embedding, FAISS ve ChromaDB ilk dağıtımda kullanılmaz.
 
 ### Sonuçlar
 
 AI modeline yalnız onaylı, asgari teknik özet ve resmî pasajlar iletilir. Kural motoru ve kurum politikası sonuçlarına yazma yolu kapalıdır. Şema, kaynak kökeni ve destek kontrolünden geçmeyen açıklama yayımlanmaz. Kesintide deterministik gerekçe ve analiz sonucu kullanılabilir kalır. Başka sağlayıcıya otomatik aktarım yapılmaz. Doğrulanmış kalite, gizlilik veya kullanım kapsamı tam eşleşmeyi yetersiz kılarsa karar yeniden değerlendirilecektir.
+
+15 Aralık 2026 tarihli kullanıcı onayı **API erişimi, maliyet ve model doğrulamasına** bağlıdır. Hesap erişimi ve uygunluk, bütçe ve gerçek tüketim sınırı, Türkçe açıklama ve kaynak doğruluğu kanıtı açık. Bu koşullar sağlanana kadar canlı model etkinleşmez. Kesinti veya koşul eksikliğinde deterministik rapor kullanılır. [SCP-009 kapsam onayı](../03-requirements/scope-and-technology-baseline.md).
 
 ## Çıktılar
 
@@ -67,3 +69,4 @@ API erişimi, yerel model kapasitesi, atıf doğruluğu, Türkçe kalitesi ve ge
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-14 | İlk belge incelemeye hazırlandı. | SCP-005 |
+| 0.2 | 2026-12-15 | Koşullu kullanıcı onayı ve açık doğrulamalar kaydedildi. | SCP-009 |

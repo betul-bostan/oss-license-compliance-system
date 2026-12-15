@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-CHR-001 |
-| Sürüm | 0.1.4 |
+| Sürüm | 0.1.5 |
 | Durum | Başlangıç taslağı |
 | Oluşturulma tarihi | 2026-12-13 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -30,13 +30,13 @@ Kapsam Grup 1, yazılım geliştiricileri birincil kullanıcı olarak önerir. T
 
 Kapsam Grup 2’de [yazılım yığını](../adr/ADR-002-software-technology-stack.md), [AI ve RAG yaklaşımı](../adr/ADR-003-ai-and-rag-approach.md) ve [MVP sınırları](../03-requirements/mvp-scope-definition.md) önerildi.
 
-Kapsam Grup 3, [kapsam taban çizgisini](../03-requirements/scope-and-technology-baseline.md), [risk kaydını](../03-requirements/risk-register.md) ve [başarı hedeflerini](../03-requirements/project-success-criteria.md) birleştirir. Kullanıcı onayı bekleniyor.
+Kapsam Grup 3, [kapsam taban çizgisini](../03-requirements/scope-and-technology-baseline.md), [risk kaydını](../03-requirements/risk-register.md) ve [başarı hedeflerini](../03-requirements/project-success-criteria.md) birleştirir. Taban çizgisi kullanıcı tarafından onaylandı.
 
 ## Kapsam dışı veya sınırlandırılmış konular
 
 - Kesin hukuki görüş sunmak kapsam dışıdır.
 - Lisans tespiti ile kuruma özgü politika değerlendirmesi ayrı sorumluluklardır.
-- Teknoloji taban çizgisi öneri durumundadır. Dağıtım ve işletim planı açıktır.
+- Yazılım taban çizgisi onaylandı. AI kararı API erişimi, maliyet ve model doğrulamasına bağlı. Dağıtım ve işletim planı açıktır.
 
 ## Paydaşlar
 
@@ -64,7 +64,7 @@ Ek paydaşlar gereksinim analizi sırasında doğrulanacaktır.
 
 ## Henüz kesinleşmemiş kararlar
 
-MVP kapsam onayı, desteklenen ilk lisans ve kural kümesi, yama sürümleri, dağıtım, veri saklama ve AI işletim koşulları açık kararlardır. AI erişimi, atıf doğruluğu ve Türkçe açıklama kalitesi uygulamalı doğrulama bekliyor.
+Desteklenen ilk lisans ve kural kümesi, yama sürümleri, dağıtım, veri saklama ve AI işletim koşulları açık kararlardır. AI erişimi, atıf doğruluğu ve Türkçe açıklama kalitesi uygulamalı doğrulama bekliyor.
 
 ## Onay ve değişiklik yönetimi
 
@@ -79,3 +79,4 @@ Bu belge başlangıç taslağıdır. Kapsam ve başarı ölçütleri gereksinim 
 | 0.1.2 | 2026-12-14 | Kapsam Grup 1 belgeleri ve ekosistem önerisi ilişkilendirildi. |
 | 0.1.3 | 2026-12-14 | Kapsam Grup 2 yığın, AI ve MVP önerileri ilişkilendirildi. |
 | 0.1.4 | 2026-12-15 | Kapsam taban çizgisi, risk ve başarı kayıtları ilişkilendirildi. |
+| 0.1.5 | 2026-12-15 | Kapsam onayı ve koşullu AI kararı kaydedildi. |

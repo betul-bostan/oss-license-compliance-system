@@ -1,6 +1,6 @@
 # Kapsam ve gereksinimler
 
-Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksinim kayıtlarını barındırır. Kapsam Grup 2 raporu incelendi. Aşama 03 kapsam taban çizgisi kullanıcı onayını bekliyor.
+Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksinim kayıtlarını barındırır. Aşama 03, kapsam taban çizgisinin onayıyla kapatıldı. Aşama 04 Gereksinim Grup 1 belgeleri incelemeye hazır.
 
 | Görev | Belge |
 |---|---|
@@ -13,5 +13,8 @@ Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksini
 | SCP-007 | [Risk kaydı](risk-register.md) ve [başarı kriterleri](project-success-criteria.md) |
 | SCP-008 | [Teknoloji öğrenme kartları](technology-study/README.md) |
 | SCP-009 | [Kapsam ve teknoloji taban çizgisi](scope-and-technology-baseline.md) |
+| REQ-001 | [Paydaş ve kullanıcı analizi](stakeholder-and-user-analysis.md) |
+| REQ-002 | [Gereksinimlerin türetilmesi](requirements-derivation.md) |
+| REQ-003 | [Fonksiyonel gereksinimler](functional-requirements.md) |
 
-Teknoloji önerileri [ADR dizininde](../adr/README.md) izlenir. Nihai kapsam onayı SCP-009’a aittir. [Kapsam Grup 3 teslim kaydı](../00-project-management/progress-log.md#kapsam-grup-3-teslimi).
+Karar durumları [ADR dizininde](../adr/README.md) izlenir. [Aşama geçişi](../00-project-management/progress-log.md#aşama-03-kapanışı-ve-aşama-04-başlangıcı) ve [Gereksinim Grup 1 teslimi](../00-project-management/progress-log.md#gereksinim-grup-1-teslimi).
