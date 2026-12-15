@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.14 |
+| Sürüm | 0.2.15 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-14 |
+| Güncellenme tarihi | 2026-12-15 |
 
 ## Projenin tanımı ve amacı
 
@@ -47,7 +47,7 @@ Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi v
 
 RES-001 sonuç raporu üzerinden incelendi ve geçiş uygun bulundu. RES-001 Mermaid görsel doğrulaması yapılmadı. RES-002’ye ilişkin geçiş kararı paylaşılan sonuç raporunun incelemesine dayanır. ChatGPT dokümanın tam metnini doğrudan incelemedi. Mermaid görsel doğrulaması yapılmadı. RES-003 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-003 Mermaid görsel doğrulaması yapılmadı. RES-004 sonuç raporu incelendi ve RES-005’e geçiş uygun bulundu. RES-005 geçiş kararı paylaşılan sonuç raporunun incelemesine dayanıyor. RES-005 Mermaid görsel doğrulaması ve ayrıştırıcı testleri yapılmadı. RES-006 incelemeye hazır. RES-007 ve RES-010 Grup 1’de incelemeye hazır. RES-011, RES-012 ve RES-013 incelemeye hazır. RES-014, RES-008 ve RES-009 incelemeye hazır.
 
-[PLAN-001](PLAN-001-roadmap-baseline.md) sabit görev sırasını kaydeder. Grup 1’de RES-006 önceki teslimi doğrulandı, RES-007 ve RES-010 belgeleri eklendi. Teknoloji seçimi kesinleştiğinde her kullanılan teknoloji için [ayrı öğrenme belgesi](../templates/technology-study-template.md) hazırlanacak.
+[PLAN-001](PLAN-001-roadmap-baseline.md) sabit görev sırasını kaydeder. Grup 1’de RES-006 önceki teslimi doğrulandı, RES-007 ve RES-010 belgeleri eklendi. Önerilen teknolojiler ve yöntemler için [ayrı öğrenme kartları](../03-requirements/technology-study/README.md) hazırlandı.
 
 Grup 1’den Grup 2’ye geçiş, paylaşılan sonuç raporunun incelenmesine dayanır. Grup 2’de beş araştırma belgesi hazırlandı. Model, yerel/bulut dağıtımı, embedding, arama ve saklama seçimleri SCP-005’e bırakıldı.
 
@@ -60,6 +60,10 @@ Aşama 02 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi v
 SCP-001–SCP-003 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Kapsam Grup 2’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
 
 SCP-004–SCP-006 incelemeye hazır. npm girdileri ADR-001’de, yazılım yığını ADR-002’de, AI ve RAG seçimi ADR-003’te öneri olarak kayıtlı. Nihai kapsam onayı SCP-009’a aittir. [Kapsam belgeleri](../03-requirements/README.md) ve [Kapsam Grup 2 teslimi](progress-log.md#kapsam-grup-2-teslimi).
+
+SCP-004–SCP-006 sonuç raporu 15 Aralık 2026’da kullanıcı tarafından incelendi ve Kapsam Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+SCP-007 ve SCP-008 incelemeye hazır. SCP-009 taban çizgisi ve ADR-001–ADR-003 açık kullanıcı onayı bekliyor. Aşama 03 belge kriterleri kontrol edildi. [Kapsam Grup 3 teslimi](progress-log.md#kapsam-grup-3-teslimi) ve [onaya sunulan taban çizgisi](../03-requirements/scope-and-technology-baseline.md).
 
 ## Henüz kesinleşmemiş kararlar
 
@@ -84,7 +88,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Kapsam Grup 2 için kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Aşama 03 kapsamı ve ADR önerileri için kullanıcı onayını ve yeni görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -116,3 +120,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
+| 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |

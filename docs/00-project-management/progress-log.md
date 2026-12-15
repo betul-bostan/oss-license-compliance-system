@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.14 |
+| Sürüm | 0.2.15 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-14 |
+| Güncellenme tarihi | 2026-12-15 |
 
 Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle desteklenen sonuçları kaydeder.
 
@@ -148,9 +148,23 @@ Modüler monolit ve katmanlı mimari için yazılım taban çizgisi önerildi. A
 
 Beş belge şablonu, 38 resmî kaynak bağlantısı, sürüm ve lisans dayanakları, altı temsili maliyet hesabı, 11 gereksinim adayı, envanter, Markdown bağlantıları ve Git kapsamı kontrol edildi. Yerel araç envanteri okuma amaçlı doğrulandı. Kurulum, ücretli API isteği, çalışma zamanı uyumluluk testi veya model performans ölçümü yapılmadı.
 
+## Kapsam Grup 3 teslimi
+
+SCP-004–SCP-006 sonuç raporu 15 Aralık 2026’da kullanıcı tarafından incelendi ve Kapsam Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+| Görev | Durum | Çıktı |
+|---|---|---|
+| SCP-007 | İncelemeye hazır | [Risk kaydı](../03-requirements/risk-register.md) ve [başarı kriterleri](../03-requirements/project-success-criteria.md). |
+| SCP-008 | İncelemeye hazır | [28 teknoloji ve yöntem öğrenme kartı](../03-requirements/technology-study/README.md). |
+| SCP-009 | Onay bekliyor | [Kapsam ve teknoloji taban çizgisi](../03-requirements/scope-and-technology-baseline.md). |
+
+Aşama 03’ün dahil/hariç kapsam, kısıt ve risk yanıtı kriterleri belge düzeyinde karşılandı. ADR-001–ADR-003 öneri durumunda. Aşama 03 açık kullanıcı onayı bekliyor.
+
+Dört doküman şablonu, 28 kartın 14 alanı, 13 risk, yedi başarı hedefi, 11 gereksinim adayı, üç ADR durumu, doküman envanteri, Markdown bağlantıları ve Git kapsamı kontrol edildi. Başarı hedefleri planlandı. Uygulama, test, sunum provası ve API kullanımı bu görevde yürütülmedi.
+
 ## Sonraki görev
 
-Kapsam Grup 2 için kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Aşama 03 kapsamı ve ADR önerileri için kullanıcı onayını ve yeni görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -172,3 +186,4 @@ Kapsam Grup 2 için kullanıcı incelemesini ve sonraki görev talimatını bekl
 | 0.2.12 | 2026-12-14 | Benchmark Grup 1 rapor incelemesi, BEN-004–BEN-006 ve Aşama 02 inceleme durumu kaydedildi. |
 | 0.2.13 | 2026-12-14 | Aşama 02 rapor kabulü, Aşama 03 başlangıcı ve SCP-001–SCP-003 teslimi kaydedildi. |
 | 0.2.14 | 2026-12-14 | Kapsam Grup 1 rapor incelemesi, SCP-004–SCP-006 ve iki ADR önerisi kaydedildi. |
+| 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
