@@ -1,0 +1,844 @@
+{
+  "knowledge_version": "kb-1.0.0",
+  "verified_at": "2026-12-15T20:18:00.000Z",
+  "snapshot_commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+  "entries": [
+    {
+      "spdx_id": "MIT",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-026",
+      "official_url": "https://opensource.org/license/mit",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MIT.txt",
+      "snapshot_sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+      "sections": [
+        {
+          "section_key": "permission-notice",
+          "passage": "Permission is hereby granted, free of charge",
+          "integrity_sha256": "a584206f12abb26774d8753b329427524df2f65b578350f861136b85e18da6ce",
+          "permissions": [
+            "Kullanım, değişiklik ve dağıtım"
+          ],
+          "conditions": [
+            "İzin ve telif bildirimi korunur"
+          ],
+          "obligations": [
+            "KEEP_MIT_NOTICE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "notice",
+          "passage": "The above copyright notice and this permission notice shall be included",
+          "integrity_sha256": "fe75bf35f4a2ff25406db4655e62e29c171592c59441bee5eaa61f90b603cb1d",
+          "permissions": [],
+          "conditions": [
+            "Kopya veya önemli kısım"
+          ],
+          "obligations": [
+            "KEEP_MIT_NOTICE"
+          ],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "Apache-2.0",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-027",
+      "official_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/Apache-2.0.txt",
+      "snapshot_sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. Grant of Copyright License. Subject to the terms and conditions of this License, each",
+          "integrity_sha256": "a446e3768d2aa5c0b4093c029bbf3dd3b641f3e9977cc940d7e5cb58637fbcab",
+          "permissions": [
+            "Telif hakları kapsamında kullanım ve dağıtım"
+          ],
+          "conditions": [
+            "Lisans şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3",
+          "passage": "3. Grant of Patent License. Subject to the terms and conditions of this License, each",
+          "integrity_sha256": "add45f77cc94d083cff7af58fe103e22ca13e2c374c675e943f82437b930d2df",
+          "permissions": [
+            "Belirli katkıcı patent hakları"
+          ],
+          "conditions": [
+            "Patent davasında sona erme şartı"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4",
+          "passage": "4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof",
+          "integrity_sha256": "44c6c9b1389a157de077825b342b82b08b864823e18660f452d1c4c052034b40",
+          "permissions": [
+            "Kaynak veya nesne biçiminde dağıtım"
+          ],
+          "conditions": [
+            "§4(a–d) şartlarıyla"
+          ],
+          "obligations": [
+            "KEEP_APACHE_TERMS"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4d",
+          "passage": "If the Work includes a \"NOTICE\" text file",
+          "integrity_sha256": "e8a8672967c3fe8d0ef8ff6aeb38a6787394b1062cbdee97b4607be77966b8fe",
+          "permissions": [],
+          "conditions": [
+            "NOTICE içeren çalışma ve dağıtılan türev"
+          ],
+          "obligations": [
+            "KEEP_APACHE_NOTICE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "9",
+          "passage": "9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You",
+          "integrity_sha256": "3f9429de763f0040c64bafdc0dced402be382d5581ad0816e91039e6273df265",
+          "permissions": [
+            "Kendi adına destek veya garanti üstlenme"
+          ],
+          "conditions": [
+            "Katkıcı adına üstlenilmez"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "BSD-2-Clause",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-029",
+      "official_url": "https://opensource.org/license/bsd-2-clause",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/BSD-2-Clause.txt",
+      "snapshot_sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "sections": [
+        {
+          "section_key": "grant",
+          "passage": "Redistribution and use in source and binary forms",
+          "integrity_sha256": "c09a293fadcde102d3edec09fe8254963a49a92350bd2245612ab0228e5fa238",
+          "permissions": [
+            "Kaynak ve ikili dağıtım"
+          ],
+          "conditions": [
+            "Koşul 1–2"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "1",
+          "passage": "1. Redistributions of source code must retain",
+          "integrity_sha256": "50c1c24815e82831d7f5741db0281e6da5fbb9358e6660e6b50c1b0cf2349272",
+          "permissions": [],
+          "conditions": [
+            "Kaynak dağıtımı"
+          ],
+          "obligations": [
+            "KEEP_BSD_SOURCE_NOTICE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "2",
+          "passage": "2. Redistributions in binary form must reproduce",
+          "integrity_sha256": "94633a46ee3dc1e54c20db6f4596dcdf5419a877efa34f3e7c4db0e5e42c0967",
+          "permissions": [],
+          "conditions": [
+            "İkili dağıtım"
+          ],
+          "obligations": [
+            "KEEP_BSD_BINARY_NOTICE"
+          ],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "BSD-3-Clause",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-030",
+      "official_url": "https://opensource.org/license/bsd-3-clause",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/BSD-3-Clause.txt",
+      "snapshot_sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+      "sections": [
+        {
+          "section_key": "grant",
+          "passage": "Redistribution and use in source and binary forms",
+          "integrity_sha256": "c09a293fadcde102d3edec09fe8254963a49a92350bd2245612ab0228e5fa238",
+          "permissions": [
+            "Kaynak ve ikili dağıtım"
+          ],
+          "conditions": [
+            "Koşul 1–3"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "1",
+          "passage": "1. Redistributions of source code must retain",
+          "integrity_sha256": "50c1c24815e82831d7f5741db0281e6da5fbb9358e6660e6b50c1b0cf2349272",
+          "permissions": [],
+          "conditions": [
+            "Kaynak dağıtımı"
+          ],
+          "obligations": [
+            "KEEP_BSD_SOURCE_NOTICE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "2",
+          "passage": "2. Redistributions in binary form must reproduce",
+          "integrity_sha256": "94633a46ee3dc1e54c20db6f4596dcdf5419a877efa34f3e7c4db0e5e42c0967",
+          "permissions": [],
+          "conditions": [
+            "İkili dağıtım"
+          ],
+          "obligations": [
+            "KEEP_BSD_BINARY_NOTICE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3",
+          "passage": "3. Neither the name of the copyright holder",
+          "integrity_sha256": "bea29102ed5a46770cc35de254c3195e42451dbb5f02f71f66f88d8dcbcccfa8",
+          "permissions": [],
+          "conditions": [
+            "Önceden yazılı izin olmadan tanıtımda ad kullanılmaz"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "ISC",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "LICENSE",
+      "classification": "PERMISSIVE",
+      "source_id": "SRC-031",
+      "official_url": "https://opensource.org/license/isc",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/ISC.txt",
+      "snapshot_sha256": "521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53",
+      "sections": [
+        {
+          "section_key": "permission-notice",
+          "passage": "Permission to use, copy, modify, and/or distribute",
+          "integrity_sha256": "f11cddaede1c2b84d80f21e94d41ac0b3c38d8271cc81a26ddc6eee348bf9e16",
+          "permissions": [
+            "Kullanım, kopyalama ve dağıtım"
+          ],
+          "conditions": [
+            "Bildirimlerin korunması"
+          ],
+          "obligations": [
+            "KEEP_ISC_NOTICE"
+          ],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "LGPL-2.1-only",
+      "document_version": "2.1",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-032",
+      "official_url": "https://opensource.org/license/lgpl-2-1",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/LGPL-2.1-only.txt",
+      "snapshot_sha256": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",
+      "sections": [
+        {
+          "section_key": "4",
+          "passage": "4. You may copy and distribute the Library",
+          "integrity_sha256": "ebdb81099c1f4ca5a9bbb6d34b03a8fdadb3f7a026fd915f623e1fc0f2d6aafd",
+          "permissions": [
+            "İkili kütüphane dağıtımı"
+          ],
+          "conditions": [
+            "Karşılık gelen kütüphane kaynağı"
+          ],
+          "obligations": [
+            "PROVIDE_LIBRARY_SOURCE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "6",
+          "passage": "6. As an exception to the Sections above",
+          "integrity_sha256": "f8d73ae65c1ee49c921f4439cf3727142fb17def72018e14774e3b4f1eea92f6",
+          "permissions": [
+            "Birleşik uygulama dağıtımı"
+          ],
+          "conditions": [
+            "Değiştirme ve hata ayıklama korunur"
+          ],
+          "obligations": [
+            "KEEP_LGPL_NOTICES"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "6a",
+          "passage": "Accompany the work with the complete corresponding machine-readable source code",
+          "integrity_sha256": "66639286dc44d9902e835decd89e2ae194b628654d9e53fe851394c9ed82df33",
+          "permissions": [],
+          "conditions": [
+            "İlgili yeniden bağlama yolu"
+          ],
+          "obligations": [
+            "PROVIDE_RELINK_MATERIAL"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "6b",
+          "passage": "Use a suitable shared library mechanism for linking with the Library",
+          "integrity_sha256": "fd9c92e4b6b0b4c535424f1d8f81ebc73254d2921a256fe314dededefa0b6930",
+          "permissions": [],
+          "conditions": [
+            "Uyumlu değiştirilmiş kütüphane ile çalışma"
+          ],
+          "obligations": [
+            "PRESERVE_REPLACEABLE_LIBRARY"
+          ],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "LGPL-3.0-only",
+      "document_version": "3.0",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-021",
+      "official_url": "https://opensource.org/license/lgpl-3-0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/LGPL-3.0-only.txt",
+      "snapshot_sha256": "996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1",
+      "sections": [
+        {
+          "section_key": "3",
+          "passage": "3. Object Code Incorporating Material from Library Header Files.",
+          "integrity_sha256": "59500eaad416addd9472acf34c78978addb62fdd9c0b50499f947f877d158261",
+          "permissions": [
+            "Başlık dosyası malzemesini içeren nesne kodu"
+          ],
+          "conditions": [
+            "§3 şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4",
+          "passage": "4. Combined Works. You may convey a Combined Work under terms of your choice that,",
+          "integrity_sha256": "48bd0ded58d41b77607c89b3f2ad950c85aa05d6030d8a57974b86ca8a636e38",
+          "permissions": [
+            "Birleşik uygulama dağıtımı"
+          ],
+          "conditions": [
+            "§4(a–e), değiştirme ve hata ayıklama şartları"
+          ],
+          "obligations": [
+            "KEEP_LGPL_NOTICES"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4d0",
+          "passage": "Convey the Minimal Corresponding Source under the terms of this License",
+          "integrity_sha256": "6273098b77b9c88bb5db5dc570770d0074265f45886407785ece5e1f12fc0f11",
+          "permissions": [],
+          "conditions": [
+            "İlgili yeniden bağlama yolu"
+          ],
+          "obligations": [
+            "PROVIDE_RELINK_MATERIAL"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4d1",
+          "passage": "Use a suitable shared library mechanism for linking with the Library",
+          "integrity_sha256": "fd9c92e4b6b0b4c535424f1d8f81ebc73254d2921a256fe314dededefa0b6930",
+          "permissions": [],
+          "conditions": [
+            "Uyumlu değiştirilmiş kütüphane ile çalışma"
+          ],
+          "obligations": [
+            "PRESERVE_REPLACEABLE_LIBRARY"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4e",
+          "passage": "Provide Installation Information, but only if you would otherwise be required to provide such information",
+          "integrity_sha256": "fcdd2eff1c0bca0b47e19384950601c7ee46c34e5d11d951f24b82499d1a0ddb",
+          "permissions": [],
+          "conditions": [
+            "GPLv3 §6 gerektiriyorsa"
+          ],
+          "obligations": [
+            "PROVIDE_INSTALLATION_INFORMATION"
+          ],
+          "cross_refs": [
+            [
+              "INCORPORATES_SECTION",
+              "GPL-3.0-only",
+              "6"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spdx_id": "MPL-2.0",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-033",
+      "official_url": "https://www.mozilla.org/en-US/MPL/2.0/",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MPL-2.0.txt",
+      "snapshot_sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "sections": [
+        {
+          "section_key": "1.5",
+          "passage": "1.5. \"Incompatible With Secondary Licenses\" means (a) that the initial Contributor has attached the notice",
+          "integrity_sha256": "448c2b27e7e7b4dfafe040982465811c4b198130acc3839010be319da8a428ea",
+          "permissions": [],
+          "conditions": [
+            "Exhibit B veya eski MPL dağıtım geçmişi"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "1.7",
+          "passage": "1.7. \"Larger Work\" means a work that combines Covered Software with other material, in a",
+          "integrity_sha256": "61fc4080a2840709aafa6bc1a558d3077c456d2ee3595615dd8cf7853c7b9577",
+          "permissions": [],
+          "conditions": [
+            "Ayrı dosyalar içeren birleşik eser"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "2.1",
+          "passage": "2.1. Grants Each Contributor hereby grants You a world-wide, royalty-free, non-exclusive license: (a) under intellectual",
+          "integrity_sha256": "8392443cffb75a9cf124f739b8b48380bc23572bd1e7095005b2dd6450470506",
+          "permissions": [
+            "Katkının kullanımı, değiştirilmesi ve dağıtımı"
+          ],
+          "conditions": [
+            "Belirtilen grant kapsamı"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3.1",
+          "passage": "3.1. Distribution of Source Form All distribution of Covered Software in Source Code Form, including",
+          "integrity_sha256": "35d510d71b0f139f69f7b468e79af2410745c63dcbfbcff6ead25b4273135c4f",
+          "permissions": [],
+          "conditions": [
+            "Kapsanan kaynak MPL altında kalır"
+          ],
+          "obligations": [
+            "KEEP_MPL_SOURCE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3.2",
+          "passage": "3.2. Distribution of Executable Form If You distribute Covered Software in Executable Form then: (a)",
+          "integrity_sha256": "16c3e08993728329aa1f87448b23432b3aa6f95d61b1c1a4b6af26bb0ef13bc1",
+          "permissions": [
+            "İkili biçim dağıtımı"
+          ],
+          "conditions": [
+            "Kapsanan kaynak ve edinim bilgisi"
+          ],
+          "obligations": [
+            "PROVIDE_MPL_SOURCE_ACCESS"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3.3",
+          "passage": "3.3. Distribution of a Larger Work You may create and distribute a Larger Work under",
+          "integrity_sha256": "ddf8f167b1207f21c2212b6674a4a39f730ff8f976ff32e8484fe376e5550fa1",
+          "permissions": [
+            "Daha büyük eserin ve koşullu ikincil lisansın dağıtımı"
+          ],
+          "conditions": [
+            "§1.5 ve §3.1 şartları korunur"
+          ],
+          "obligations": [
+            "PRESERVE_MPL_RECIPIENT_CHOICE"
+          ],
+          "cross_refs": [
+            [
+              "REQUIRES_SECTION",
+              "MPL-2.0",
+              "1.5"
+            ],
+            [
+              "REQUIRES_SECTION",
+              "MPL-2.0",
+              "exhibit-b"
+            ]
+          ]
+        },
+        {
+          "section_key": "exhibit-b",
+          "passage": "Exhibit B - \"Incompatible With Secondary Licenses\" Notice",
+          "integrity_sha256": "23e4b9c36eea9e2544fb89f65391332a30cd9f7e38891c56af4acd707061ca0c",
+          "permissions": [],
+          "conditions": [
+            "İkincil lisans uyumsuzluğu bildirimi"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "EPL-2.0",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "WEAK_COPYLEFT",
+      "source_id": "SRC-035",
+      "official_url": "https://www.eclipse.org/legal/epl-2.0/",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/EPL-2.0.txt",
+      "snapshot_sha256": "61616a4066701bc7888ad910de1633dbc55eb4d4d30d930feef55afb9492e33c",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. GRANT OF RIGHTS a) Subject to the terms of this Agreement, each Contributor hereby",
+          "integrity_sha256": "46411931a090740392e879e3379aacc0e6d4ac8aad12ee4d792f63d6cf9afb76",
+          "permissions": [
+            "Katkının kullanımı ve dağıtımı"
+          ],
+          "conditions": [
+            "§3 şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3.1",
+          "passage": "3.1 If a Contributor Distributes the Program in any form",
+          "integrity_sha256": "8aa69a1caefda78649e55fa3d56b72bc89ffd815bb188739b3c3ccb7ea59331a",
+          "permissions": [],
+          "conditions": [
+            "Program dağıtımı"
+          ],
+          "obligations": [
+            "PROVIDE_EPL_SOURCE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3.2",
+          "passage": "3.2 When the Program is Distributed as Source Code",
+          "integrity_sha256": "e5ea112177041af2998490b6fdd21e34aa2b7a7c0b0e55fa1002ba9b2d66723a",
+          "permissions": [],
+          "conditions": [
+            "İkincil lisans yolu ilk katkıcı bildirimi ve ilgili koşullara bağlı"
+          ],
+          "obligations": [
+            "KEEP_EPL_NOTICES"
+          ],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "GPL-2.0-only",
+      "document_version": "2.0",
+      "entry_kind": "LICENSE",
+      "classification": "STRONG_COPYLEFT",
+      "source_id": "SRC-036",
+      "official_url": "https://opensource.org/license/gpl-2.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/GPL-2.0-only.txt",
+      "snapshot_sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+      "sections": [
+        {
+          "section_key": "1",
+          "passage": "1. You may copy and distribute verbatim copies",
+          "integrity_sha256": "8e7d2d12691b7b44cee47e83f4255ca52240f4ab469638f45e77ca62f3499fa7",
+          "permissions": [
+            "Değiştirilmemiş kaynak dağıtımı"
+          ],
+          "conditions": [
+            "Bildirim ve lisans metni"
+          ],
+          "obligations": [
+            "KEEP_GPL_NOTICES"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "2",
+          "passage": "2. You may modify your copy or copies",
+          "integrity_sha256": "9aefae5107ae86aa19cf8b93ecfb3de690a2eddc548f789d0832ba17b030c8e8",
+          "permissions": [
+            "Değişiklik ve koşullu dağıtım"
+          ],
+          "conditions": [
+            "Kapsanan eser için §2(b)"
+          ],
+          "obligations": [
+            "KEEP_GPL_TERMS"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "3",
+          "passage": "3. You may copy and distribute the Program (or a work based on it",
+          "integrity_sha256": "57f9fd9dc4e29a45f5189f0f4f4696f0cdd92c281c3499264cb8fe93d263e622",
+          "permissions": [
+            "İkili dağıtım"
+          ],
+          "conditions": [
+            "Kaynak veya belirtilen dağıtım yolu"
+          ],
+          "obligations": [
+            "PROVIDE_GPL_SOURCE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "6",
+          "passage": "6. Each time you redistribute the Program",
+          "integrity_sha256": "409237dbc17054116912e0019ea627af021f21ee9de5317ede6e15ec3ec0c1a9",
+          "permissions": [],
+          "conditions": [
+            "Alıcının haklarına ek kısıt getirme"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "7",
+          "passage": "7. If, as a consequence of a court judgment",
+          "integrity_sha256": "465ab1d21483d6c15ecb8d7304d7c907d753dc4415b3b7b96dc359d86eb0eb0e",
+          "permissions": [],
+          "conditions": [
+            "Çelişen koşullarda dağıtım mümkün olmayabilir"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "9",
+          "passage": "9. The Free Software Foundation may publish revised",
+          "integrity_sha256": "bb06b78b60a557afaa3b155bddc048d22caa24ade9f578d24ad4dbe2d0f33046",
+          "permissions": [
+            "Bildirim izin verdiğinde sürüm seçimi"
+          ],
+          "conditions": [
+            "Hak sahibinin sürüm bildirimi"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "GPL-3.0-only",
+      "document_version": "3.0",
+      "entry_kind": "LICENSE",
+      "classification": "STRONG_COPYLEFT",
+      "source_id": "SRC-037",
+      "official_url": "https://opensource.org/license/gpl-3.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/GPL-3.0-only.txt",
+      "snapshot_sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. Basic Permissions. All rights granted under this License are granted for the term of",
+          "integrity_sha256": "ccecad7b4b526361ff171f39dd5ab2f5e035c37cde2128b5819cdc7ca5124f2d",
+          "permissions": [
+            "Çalıştırma ve şartlı değiştirme"
+          ],
+          "conditions": [
+            "Uygulanabilir kapsam"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "4",
+          "passage": "4. Conveying Verbatim Copies. You may convey verbatim copies of the Program's source code as",
+          "integrity_sha256": "3c19581da8c31767093aa9a230477029ed5cb3571eff3784765d4e7cbe94bba8",
+          "permissions": [
+            "Değiştirilmemiş kaynak dağıtımı"
+          ],
+          "conditions": [
+            "Lisans ve bildirimler"
+          ],
+          "obligations": [
+            "KEEP_GPL_NOTICES"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "5",
+          "passage": "5. Conveying Modified Source Versions. You may convey a work based on the Program, or",
+          "integrity_sha256": "9d1109b096db7759ff5285c4a20908b6ac19c3d783ef79d5755a99dedaaf9fd3",
+          "permissions": [
+            "Değiştirilmiş kaynak dağıtımı ve agregat ayrımı"
+          ],
+          "conditions": [
+            "Kapsanan bütün çalışma için §5(c)"
+          ],
+          "obligations": [
+            "KEEP_GPL_TERMS"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "6",
+          "passage": "6. Conveying Non-Source Forms. You may convey a covered work in object code form under",
+          "integrity_sha256": "49be7d2e759efd5585dff35c340b2231d43d4898c85bc2f863963bccc0cac19b",
+          "permissions": [
+            "İkili dağıtım"
+          ],
+          "conditions": [
+            "Karşılık gelen kaynak ve ilgili durumda kurulum bilgisi"
+          ],
+          "obligations": [
+            "PROVIDE_GPL_SOURCE"
+          ],
+          "cross_refs": []
+        },
+        {
+          "section_key": "7",
+          "passage": "7. Additional Terms. “Additional permissions” are terms that supplement the terms of this License by",
+          "integrity_sha256": "04240db02301a6017e325be15493ca669ff0e8a00141b15f77a9cfa406bb949a",
+          "permissions": [],
+          "conditions": [
+            "Ek şart ve izin ayrımı"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "11",
+          "passage": "11. Patents. A “contributor” is a copyright holder who authorizes use under this License of",
+          "integrity_sha256": "3f1ff1f11145131f3ba79528e66d6c816975f681ea00ab27721858aae7c3218e",
+          "permissions": [
+            "Belirli katkıcı patent hakları"
+          ],
+          "conditions": [
+            "§11 şartlarıyla"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "14",
+          "passage": "14. Revised Versions of this License. The Free Software Foundation may publish revised and/or new",
+          "integrity_sha256": "2a70e879c6d7c527d5510c28f0d0b33bbe0c692d99d58b23be6b39130662c499",
+          "permissions": [
+            "Bildirim izin verdiğinde sürüm seçimi"
+          ],
+          "conditions": [
+            "Hak sahibinin sürüm bildirimi"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "AGPL-3.0-only",
+      "document_version": "3.0",
+      "entry_kind": "LICENSE",
+      "classification": "NETWORK_COPYLEFT",
+      "source_id": "SRC-020",
+      "official_url": "https://opensource.org/license/agpl-3.0",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/AGPL-3.0-only.txt",
+      "snapshot_sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "sections": [
+        {
+          "section_key": "2",
+          "passage": "2. Basic Permissions. All rights granted under this License are granted for the term of",
+          "integrity_sha256": "ccecad7b4b526361ff171f39dd5ab2f5e035c37cde2128b5819cdc7ca5124f2d",
+          "permissions": [
+            "Çalıştırma ve koşullu değiştirme"
+          ],
+          "conditions": [
+            "Uygulanabilir kapsam"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        },
+        {
+          "section_key": "13",
+          "passage": "13. Remote Network Interaction; Use with the GNU General Public License.",
+          "integrity_sha256": "e15f0c21eb37212d8dc98a53a184a12c754a07af557e50cc84049d868bf332e1",
+          "permissions": [],
+          "conditions": [
+            "Değiştirilmiş sürümle fiilî ağ etkileşimi"
+          ],
+          "obligations": [
+            "OFFER_AGPL_NETWORK_SOURCE"
+          ],
+          "cross_refs": []
+        }
+      ]
+    },
+    {
+      "spdx_id": "Linux-syscall-note",
+      "document_version": "unversioned-v3.29.0",
+      "entry_kind": "EXCEPTION",
+      "classification": null,
+      "source_id": "SRC-022",
+      "official_url": "https://spdx.org/licenses/Linux-syscall-note.html",
+      "snapshot_url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/Linux-syscall-note.txt",
+      "snapshot_sha256": "5bcef4fedbfc08776630e65d5d0d074dd31208037eddb167ca46a9ec4f737764",
+      "sections": [
+        {
+          "section_key": "note",
+          "passage": "services by normal system calls - this is merely considered normal use of the kernel,",
+          "integrity_sha256": "0ff98275aa2d326b9df6856dbe13931b3e85e8189fa705cc914c515346645729",
+          "permissions": [
+            "Normal sistem çağrısıyla sınırlandırılmış kullanım notu"
+          ],
+          "conditions": [
+            "Bileşen bildirimi ve kullanım kapsamı doğrulanır"
+          ],
+          "obligations": [],
+          "cross_refs": []
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.7 |
+| Sürüm | 0.8 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -340,12 +340,22 @@ Bu satırlar tasarım ve birim test uygulamasına bağlanır. Tam uçtan uca kab
 
 Çalıştırılan 57 yeni test ve 67 önceki test geçti. npm semver karşılaştırmasının 594 vakası yerel npm üzerinde tekrar doğrulandı. Tam kabul ve aktif bilgi tabanı doğrulaması beklemededir. [Koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-2-teslimi).
 
+### Uygulama ve birim test izleri — DEV-007–DEV-009
+
+| Görev | Tasarım ve gereksinim izi | Yerel test kanıtı |
+|---|---|---|
+| DEV-007 | DES-004 DD-03, DES-008 KB-01–03, MOD-008, FR-019/028/029 ve AC-015/020/026’nın bilgi ve madde doğrulama alt kapsamı | [Bilgi tabanı testleri](../../backend/tests/test_knowledge.py). Sürümlü kaynak, SQLite kalıcı okuma, SHA-256 ve kopuk çapraz bağ. |
+| DEV-008 | DES-007 AST, DES-009 RULE-01/02/04, MOD-006, FR-021–FR-025 ve AC-016/017 | [Teknik kural testleri](../../backend/tests/test_compatibility.py). CMP-001–CMP-013, yön, AND/OR/WITH, sürüm, yükümlülük ve ifa. |
+| DEV-009 | DES-009 RULE-03, MOD-007, FR-026–FR-028, NFR-004/008/012 ve AC-018/019 | [Uyumluluk ve politika testleri](../../backend/tests/test_compatibility.py). Eksik kanıt, kaynak bozulması, yanlış ALLOW ve ayrı kurum kararı. |
+
+Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve toplam 175 test geçti. Tam kabul koşusu, canlı sağlayıcı ve gerçek kurum verileriyle doğrulama beklemededir. [Koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-3-teslimi).
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
 | Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-013 mimari, veri/API, algoritma, AI güvenliği, arayüz ve test planı ilişkileri işlendi. Taban çizgisi kullanıcı incelemesine hazır. |
-| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-006 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
+| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-009 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Test aileleri ve kritik vaka taslakları DES-013’te. Ayrıntılı vakalar, veri/ortam sürümü ve koşu kimliği beklemede. |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
 
@@ -365,7 +375,7 @@ Her matris kimliği tanımlı olmalı. Aday izi korunmalı, tüm gereksinimler k
 
 ## Sınırlılıklar
 
-Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. DEV-001–DEV-006 için çalıştırılan birim ve smoke testleri kayıtlıdır. Tam kapsamlı uygulama ve kabul alanları beklemededir.
+Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. DEV-001–DEV-009 için çalıştırılan birim, entegrasyon ve smoke testleri kayıtlıdır. Tam kapsamlı uygulama ve kabul alanları beklemededir.
 
 ## Kaynakça
 
@@ -391,3 +401,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.5 | 2026-12-15 | DES-010–DES-013 ayrıntılı tasarımı, 39 AC test stratejisi ve taban çizgisi bağlantıları eklendi. | DES-010–DES-013 |
 | 0.6 | 2026-12-15 | DEV-001–DEV-003 için uygulama ve yerel test izleri eklendi. | DEV-001–DEV-003 |
 | 0.7 | 2026-12-15 | Registry erişimi, SPDX normalizasyonu, ayrıştırıcı ve regresyon izleri eklendi. | DEV-004–DEV-006 |
+| 0.8 | 2026-12-15 | Bilgi tabanı, CMP vakaları ve kurum politikası test izleri eklendi. | DEV-007–DEV-009 |

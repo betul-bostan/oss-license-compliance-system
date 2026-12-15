@@ -9,7 +9,7 @@ from app.domain.spdx_parser import ExpressionError, Node, Profile, SpdxLimits, p
 
 LicenseStatus = Literal["MISSING", "AMBIGUOUS", "INVALID", "UNSUPPORTED", "REDACTED", "NORMALIZED"]
 SPECIAL_MISSING = {"NONE", "NOASSERTION", "UNLICENSED"}
-AMBIGUOUS_NAMES = {"bsd license", "gnu gpl"}
+AMBIGUOUS_NAMES = {"bsd license", "gnu gpl", "gpl", "lgpl", "agpl"}
 SENSITIVE = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----"
     r"|https?://[^\s:/@]+:[^\s/@]+@"

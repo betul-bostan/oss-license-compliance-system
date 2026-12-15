@@ -1,6 +1,6 @@
 # Backend
 
-Backend, statik npm analizi, isteğe bağlı sürüme özgü Registry zenginleştirmesi ve SPDX kanıt normalizasyonu sunar. [Modül sözleşmeleri](../docs/04-architecture/modular-layered-architecture.md) ve [npm algoritması](../docs/05-design/manifest-dependency-analysis-design.md).
+Backend, statik npm analizi, isteğe bağlı sürüme özgü Registry erişimi, SPDX normalizasyonu ve kaynaklı uyumluluk değerlendirmesi sunar. [Modül sözleşmeleri](../docs/04-architecture/modular-layered-architecture.md) ve [npm algoritması](../docs/05-design/manifest-dependency-analysis-design.md).
 
 ## Yerel çalıştırma
 
@@ -25,7 +25,7 @@ Uvicorn açıkken başka bir terminalde `curl -fsS http://127.0.0.1:8000/health`
 - Dosya başına 8 MiB, JSON derinliği 64 yerel varsayılandır. Bayt sınırı UTF-8 çözümlemesinden önce, derinlik sınırı JSON ayrıştırmasından önce denetlenir. Bu varsayılanlar büyük girdinin bellek ve yığın etkisini sınırlamak içindir. Nihai kabul eşikleri açıktır.
 - `package.json` ve kök `package-lock.json` v2/v3 desteklenir. Manifest-only analizde çözülmüş sürüm ve konum boştur. Kilitli paketler analiz içi konum anahtarlarıyla ayrılır. Kalıcı DD-02 UUID eşlemesi saklama aşamasında yapılacaktır.
 - npm aralığı için sabitlenmiş `node-semver` Python portu kullanılır. Doğrulama, en yakın paket konumundaki mevcut kilit sürümüyle sınırlıdır. Etiket, alias, link ve çözülemeyen aralık kesin sürüm ilişkisi üretmez. Genel npm kökeni ayrı bir kanıttır. Hassas URL ve yol içerebilecek belirteçler çıktıdan çıkarılır.
-- Örnekleri çalıştırmak için `.venv/bin/python -m pytest tests/test_manifest.py tests/test_npm_analysis.py tests/test_npm_semver.py` kullanılabilir. Fikstürler yereldir. Analiz HTTP uçları ve SQLite saklama sonraki kapsamdadır.
+- Örnekleri çalıştırmak için `.venv/bin/python -m pytest tests/test_manifest.py tests/test_npm_analysis.py tests/test_npm_semver.py` kullanılabilir. Fikstürler yereldir. Analiz HTTP uçları ve analiz sonuçlarının kalıcı saklanması sonraki kapsamdadır.
 
 ## Registry ve SPDX
 
@@ -37,4 +37,18 @@ Uvicorn açıkken başka bir terminalde `curl -fsS http://127.0.0.1:8000/health`
 ```sh
 .venv/bin/python -m pytest -q -W error tests/test_npm_registry.py tests/test_spdx_catalog.py tests/test_spdx_normalization.py
 .venv/bin/python -c 'from app.domain.spdx_normalization import normalize_license; print(normalize_license("(MIT OR BSD-3-Clause) AND Apache-2.0").expression_tree)'
+```
+
+## Bilgi tabanı ve karar değerlendirmesi
+
+- `kb-1.0.0`, 12 lisans, bir ayrı Linux istisnası ve seçilen 50 madde pasajını içerir. Her kaynak için resmî adres, SPDX yayım commit’ine sabitlenen metin adresi ve kaynak SHA-256 değeri bulunur. Pasaj özetleri ve küratörlü izin/koşul/yükümlülük kayıtları ayrı alanlardır. [Bilgi tabanı verisi](app/infrastructure/knowledge_data/seed.json).
+- `install_knowledge(connection)`, DES-004’teki iki tabloya tek işlemde veri yükler. Aynı sürüm üzerine yazılmaz. `SqliteKnowledgeReader`, bilgi sürümü, SPDX kimliği, belge sürümü ve madde anahtarıyla tam eşleşme arar. Kaynak özeti, pasaj özeti ve çapraz bağlar uyuşmazsa madde geçerli dayanak sayılmaz.
+- `CompatibilityEngine`, `compatibility-1.0.0` kural paketiyle SPDX dallarını ve yönlü kuralları değerlendirir. AND yollarında ortak şartlar, WITH yolunda doğrulanmış istisna ve OR yolunda seçilen dal ile alternatif gerekçeleri izlenir. Yerel sınır 64 alternatif yoldur. Kural seti kayıtlı CMP senaryolarına bağlıdır ve bilinmeyen kapsamda teknik sonuç UNKNOWN kalır.
+- `assess_analysis`, teknik bulgu ve kurum kararını ayrı döndürür. `POL-EX-001@0.1` temsili politikadır. İç kullanım olguları, özel hedef lisans ve ifa kayıtları yalnız doğrulanmış kanıtla girilir. Gerçek kurum politikası, ek madde ve istisnalar ile analiz sonuçlarının kalıcı saklanması sonraki kapsamda doğrulanacaktır.
+
+Çevrimdışı kontrol için çalıştırın.
+
+```sh
+.venv/bin/python -m pytest -q -W error tests/test_knowledge.py tests/test_compatibility.py
+.venv/bin/python -m pytest -q -W error
 ```

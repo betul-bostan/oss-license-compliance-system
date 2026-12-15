@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.24 |
+| Sürüm | 0.2.25 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -111,6 +111,10 @@ DEV-001–DEV-003 tamamlandı. Python 3.13.18 ARM64 ve sabit wheel sürümleriyl
 
 Kullanıcı 15 Aralık 2026’da DEV-001–DEV-003 sonuç raporunu inceledi ve Geliştirme Grup 2’ye geçişi uygun buldu. DEV-004–DEV-006 tamamlandı. Sabit npm Registry erişimi, SPDX License List v3.29.0 ve SPDX 3.0.1 ayrıştırması eklendi. 57 yeni ve 67 önceki test geçti. Yerel npm node-semver 7.8.4 ile 594 karşılaştırmada fark yok. Tam metin eşleştirmesi, özel referans metninin doğrulanması, etkin bilgi tabanı ve canlı AI koşulları açık. Registry ve SPDX sınırları yerel varsayımlardır. [Grup 2 teslimi](progress-log.md#geliştirme-grup-2-teslimi).
 
+## Geliştirme Grup 3
+
+DEV-004–DEV-006 tesliminin paylaşılan sonuç raporu ve kod örnekleri üzerinden incelendiği 15 Aralık 2026’da kaydedildi. DEV-007–DEV-009 tamamlandı. 12 lisans ve bir ayrı istisnadan 50 sürümlü pasaj, salt okunur madde erişimi, yönlü teknik kurallar ve ayrı temsili kurum politikası eklendi. 51 yeni ve 124 önceki test geçti. Ek hukuki senaryolar ve istisnalar, gerçek kurum politikası, analiz/karar sonuçlarının kalıcı saklanması ve tam kabul koşusu açık. ADR-003 koşullu. [Grup 3 teslimi](progress-log.md#geliştirme-grup-3-teslimi).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -134,7 +138,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Geliştirme Grup 2 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Geliştirme Grup 3 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -176,3 +180,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |
 | 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
+| 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |

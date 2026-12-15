@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.24 |
+| Sürüm | 0.2.25 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -300,9 +300,23 @@ SPDX yayım commit’i `31ba1a50e5397e00a304dbadc76531740e89ee48`. [SPDX kaynak 
 
 Tam metin eşleştirmesi, özel referans metninin doğrulanması, etkin bilgi tabanı ve canlı AI koşulları açık. Registry ve SPDX sınırları yerel varsayımlardır.
 
+## Geliştirme Grup 3 teslimi
+
+DEV-004–DEV-006 tesliminin paylaşılan sonuç raporu ve kod örnekleri üzerinden incelendiği 15 Aralık 2026’da kaydedildi.
+
+| Görev | Koşu ve sonuç |
+|---|---|
+| DEV-007 | 11 bilgi tabanı ve SQLite testi geçti. 12 lisans, bir ayrı istisna ve 50 pasaj için sabit SPDX metni, kaynak geçmişi ve SHA-256 kaydedildi. |
+| DEV-008–DEV-009 | 40 teknik/politika testi geçti. İlk koşuda CMP-013 genel GPL etiketini kural eksikliği olarak gösterdi. Aile adı normalizasyonu düzeltilerek kanıt belirsizliği ayrıldı. CMP-001–CMP-013 ve yanlış ALLOW sınamaları geçti. |
+| Grup | 124 önceki test ve 51 yeni test geçti. Toplam 175. pip check temiz. |
+
+[Kaynak geçmişi](../../backend/app/infrastructure/knowledge_data/seed.json), [çalıştırma](../../backend/README.md#bilgi-tabanı-ve-karar-değerlendirmesi), [RTM](../03-requirements/requirements-traceability-matrix.md#uygulama-ve-birim-test-izleri--dev-007dev-009).
+
+Ek hukuki senaryolar ve istisnalar, gerçek kurum politikası, analiz/karar sonuçlarının kalıcı saklanması ve tam kabul koşusu açık. ADR-003 koşullu.
+
 ## Sonraki görev
 
-Geliştirme Grup 2 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Geliştirme Grup 3 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -334,3 +348,4 @@ Geliştirme Grup 2 kullanıcı incelemesini ve sonraki görev talimatını bekle
 | 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |
 | 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
+| 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
