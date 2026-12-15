@@ -1,0 +1,15 @@
+{
+  "release": "v3.29.0",
+  "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+  "source": "https://github.com/spdx/license-list-data/releases/tag/v3.29.0",
+  "files": {
+    "licenses.json": {
+      "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/json/licenses.json",
+      "sha256": "47d1cc681abe31166b342b6cc4aab13a6ba8ea5c48794697fe3bf8b1dbaf509a"
+    },
+    "exceptions.json": {
+      "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/json/exceptions.json",
+      "sha256": "59ee7c150de521d635cbf9367b8cf543b8da6781ea3ac1c073d305524f84ada2"
+    }
+  }
+}

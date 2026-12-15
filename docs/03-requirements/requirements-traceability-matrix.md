@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.6 |
+| Sürüm | 0.7 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-15 |
@@ -330,12 +330,22 @@ Bu izler mevcut kabul kriterlerine bağlıdır. Test yürütümü ve doğrulama 
 
 Bu satırlar tasarım ve birim test uygulamasına bağlanır. Tam uçtan uca kabul, canlı sağlayıcı ve performans ölçümü beklemededir. [Geliştirme Grup 1 koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-1-teslimi).
 
+### Uygulama ve birim test izleri — DEV-004–DEV-006
+
+| Görev | Tasarım ve gereksinim izi | Yerel test kanıtı |
+|---|---|---|
+| DEV-004 | MOD-009, DES-006 ALG-03, DD-02/03, FR-012–FR-015 ve AC-006/007/010–012’nin veri erişimi alt kapsamı | [Registry testleri](../../backend/tests/test_npm_registry.py). Tam sürüm, scoped ad, tekilleştirme, sınırlar, kesinti ve ayrı kökenli lisans kanıtı. |
+| DEV-005 | MOD-005, SPDX-01, DD-03, FR-014–FR-018 ve AC-012–AC-014 | [Katalog](../../backend/tests/test_spdx_catalog.py) ve [normalizasyon](../../backend/tests/test_spdx_normalization.py). Sürüm, bütünlük, bilinen ve eski kimlik, aday ad ve kanıt durumları. |
+| DEV-006 | MOD-005, SPDX-02/03, FR-016–FR-018, AC-013/014, NRM-001–NRM-026 | [Ayrıştırıcı ve NRM vakaları](../../backend/tests/test_spdx_normalization.py). AST, öncelik, profil, sınır, referans ve ret davranışı. NRM-025/026 tam metin adayının ham kanıt olarak korunmasını ve eşleştirme yapılmadığı durumunu doğrular. |
+
+Çalıştırılan 57 yeni test ve 67 önceki test geçti. npm semver karşılaştırmasının 594 vakası yerel npm üzerinde tekrar doğrulandı. Tam kabul ve aktif bilgi tabanı doğrulaması beklemededir. [Koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-2-teslimi).
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
 | Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-013 mimari, veri/API, algoritma, AI güvenliği, arayüz ve test planı ilişkileri işlendi. Taban çizgisi kullanıcı incelemesine hazır. |
-| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-003 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
+| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-006 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Test aileleri ve kritik vaka taslakları DES-013’te. Ayrıntılı vakalar, veri/ortam sürümü ve koşu kimliği beklemede. |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
 
@@ -355,7 +365,7 @@ Her matris kimliği tanımlı olmalı. Aday izi korunmalı, tüm gereksinimler k
 
 ## Sınırlılıklar
 
-Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. DEV-001–DEV-003 çalıştırılan birim/smoke testleri kayıtlıdır. Tam kapsamlı uygulama ve kabul alanları beklemededir.
+Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi kavramsal düzeydedir. DEV-001–DEV-006 için çalıştırılan birim ve smoke testleri kayıtlıdır. Tam kapsamlı uygulama ve kabul alanları beklemededir.
 
 ## Kaynakça
 
@@ -380,3 +390,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.4 | 2026-12-15 | SPDX, bilgi tabanı ve karar tasarımı için 13 kabul kriteri izi eklendi. Grup 2 doğrulama izleri korundu. | DES-007–DES-009 |
 | 0.5 | 2026-12-15 | DES-010–DES-013 ayrıntılı tasarımı, 39 AC test stratejisi ve taban çizgisi bağlantıları eklendi. | DES-010–DES-013 |
 | 0.6 | 2026-12-15 | DEV-001–DEV-003 için uygulama ve yerel test izleri eklendi. | DEV-001–DEV-003 |
+| 0.7 | 2026-12-15 | Registry erişimi, SPDX normalizasyonu, ayrıştırıcı ve regresyon izleri eklendi. | DEV-004–DEV-006 |

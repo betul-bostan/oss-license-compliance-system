@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.23 |
+| Sürüm | 0.2.24 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -286,9 +286,23 @@ DEV-001–DEV-003 tamamlandı. macOS 27.2.1 ARM64 üzerinde CPython 3.13.18 proj
 
 8 MiB dosya ve 64 JSON derinliği yerel varsayımlardır. Nihai eşikler, diğer platformlar, etkin veri/kural paketi, kalıcı veri ve canlı AI doğrulamaları açıktır. [Çalıştırma rehberi](../../backend/README.md) ve [izlenebilirlik](../03-requirements/requirements-traceability-matrix.md#uygulama-ve-birim-test-izleri--dev-001dev-003).
 
+## Geliştirme Grup 2 teslimi
+
+Kullanıcı 15 Aralık 2026’da DEV-001–DEV-003 sonuç raporunu inceledi ve Geliştirme Grup 2’ye geçişi uygun buldu.
+
+| Görev | Koşu ve sonuç |
+|---|---|
+| DEV-004 | 12 çevrimdışı Registry testi geçti. Ek olarak tek genel npm isteğinde is-number@7.0.0, FOUND ve MIT bildirimi doğrulandı. |
+| DEV-005–DEV-006 | 45 SPDX testi geçti. NRM-001–NRM-026 kimlikleri otomatik vakalara bağlı. Digest, kanıt çelişkisi, öncelik ve sınırlar denetlendi. |
+| Regresyon ve toplam | Eski 67 test, yeni 57 test, toplam 124 başarılı. npm semver 7.8.4 ile 594 karşılaştırma eşleşti. pip check temiz. |
+
+SPDX yayım commit’i `31ba1a50e5397e00a304dbadc76531740e89ee48`. [SPDX kaynak ve özetleri](../../backend/app/domain/spdx_data/sources.json), [güncel RTM](../03-requirements/requirements-traceability-matrix.md#uygulama-ve-birim-test-izleri--dev-004dev-006).
+
+Tam metin eşleştirmesi, özel referans metninin doğrulanması, etkin bilgi tabanı ve canlı AI koşulları açık. Registry ve SPDX sınırları yerel varsayımlardır.
+
 ## Sonraki görev
 
-Geliştirme Grup 1 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Geliştirme Grup 2 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -319,3 +333,4 @@ Geliştirme Grup 1 kullanıcı incelemesini ve sonraki görev talimatını bekle
 | 0.2.21 | 2026-12-15 | Tasarım Grup 2 rapor ve belge incelemesi ile DES-007–DES-009 teslimi kaydedildi. |
 | 0.2.22 | 2026-12-15 | Tasarım Grup 3 rapor ve belge incelemesi, DES-010–DES-013 ve Aşama 05 onay bekleme durumu kaydedildi. |
 | 0.2.23 | 2026-12-15 | DES-013 v0.1 belge onayı, Aşama 06 başlangıcı ve DEV-001–DEV-003 test sonuçları kaydedildi. |
+| 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |

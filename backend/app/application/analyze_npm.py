@@ -1,13 +1,17 @@
 """Select the static analysis scope from the two npm input parts."""
 
 from dataclasses import dataclass, replace
+from datetime import UTC, datetime
 from typing import Callable, Literal, TypeVar
 
+from app.application.registry_enrichment import RegistryReader, enrich_inventory
 from app.domain.input_limits import InputLimits
+from app.domain.license_evidence import LicenseEvidence, evidence_conflicts, normalize_evidence
 from app.domain.npm_inputs import InputError, Manifest, SpecKind, parse_manifest
 from app.domain.npm_inventory import Inventory, lock_inventory, manifest_inventory
 from app.domain.npm_lockfile import parse_lockfile
-from app.settings import input_limits_from_env
+from app.domain.spdx_parser import SpdxLimits
+from app.settings import input_limits_from_env, registry_request_limit_from_env, spdx_limits_from_env
 
 InputMode = Literal["LOCKED", "LOCK_ONLY", "MANIFEST_ONLY", "INPUT_CONFLICT"]
 Completeness = Literal["AVAILABLE", "PARTIAL", "CONFLICT"]
@@ -45,6 +49,7 @@ class NpmAnalysis:
     file_statuses: tuple[FileStatus, FileStatus]
     diagnostics: tuple[Diagnostic, ...]
     inventory: Inventory
+    root_license_evidence: tuple[LicenseEvidence, ...] = ()
 
 
 def _parse(
@@ -84,11 +89,23 @@ def _compare_roots(manifest: Manifest, locked: Manifest) -> Literal["MATCH", "MI
     return "UNVERIFIED" if unverified else "MATCH"
 
 
+def _root_license_evidence(
+    manifest: Manifest | None, lock_root: Manifest | None, observed_at: datetime, limits: SpdxLimits,
+) -> tuple[LicenseEvidence, ...]:
+    items = []
+    if manifest is not None:
+        items.append(LicenseEvidence("MANIFEST", "package.json.license", manifest.version, observed_at, manifest.license))
+    if lock_root is not None:
+        items.append(LicenseEvidence("LOCKFILE", 'packages[""].license', lock_root.version, observed_at, lock_root.license))
+    return tuple(normalize_evidence(item, limits) for item in items)
+
+
 def analyze_npm(
     manifest_data: bytes | None,
     lockfile_data: bytes | None = None,
     *,
     limits: InputLimits | None = None,
+    registry: RegistryReader | None = None,
 ) -> NpmAnalysis:
     if limits is None:
         limits = input_limits_from_env()
@@ -96,19 +113,28 @@ def analyze_npm(
     lockfile, lock_status = _parse("LOCKFILE", lockfile_data, parse_lockfile, limits)
     files = (manifest_status, lock_status)
     diagnostics = [Diagnostic(file.reason_code, file.file) for file in files if file.reason_code]
-    if lockfile is None:
-        if manifest is None:
-            raise NoUsableInput(files)
+    if lockfile is None and manifest is None:
+        raise NoUsableInput(files)
+    observed_at = datetime.now(UTC)
+    spdx_limits = spdx_limits_from_env()
+    root_evidence = _root_license_evidence(manifest, lockfile.root if lockfile else None, observed_at, spdx_limits)
+    if lockfile is None and manifest is not None:
         diagnostics.extend(
             Diagnostic("UNSUPPORTED_SOURCE", "MANIFEST", f"manifest:{item.name}")
             for item in manifest.declarations if item.spec_kind == SpecKind.UNSUPPORTED
         )
+        inventory = manifest_inventory(manifest)
+        if registry is not None:
+            inventory = replace(inventory, dependencies=tuple(
+                replace(node, metadata_status="INELIGIBLE") for node in inventory.dependencies
+            ))
         return NpmAnalysis(
             "MANIFEST_ONLY", "PARTIAL", manifest.name, None, files,
             (*diagnostics, Diagnostic("MANIFEST_SCOPE_ONLY", "MANIFEST")),
-            manifest_inventory(manifest),
+            inventory, root_evidence,
         )
 
+    assert lockfile is not None
     mode: InputMode = "LOCK_ONLY" if manifest is None else "LOCKED"
     if manifest is None:
         diagnostics.append(Diagnostic("MANIFEST_NOT_VERIFIED", "LOCKFILE"))
@@ -117,7 +143,7 @@ def analyze_npm(
         if comparison == "MISMATCH":
             return NpmAnalysis(
                 "INPUT_CONFLICT", "CONFLICT", None, None, files,
-                (Diagnostic("ROOT_DECLARATION_MISMATCH"),), Inventory(),
+                (Diagnostic("ROOT_DECLARATION_MISMATCH"),), Inventory(), root_evidence,
             )
         if comparison == "UNVERIFIED":
             diagnostics.append(Diagnostic("ROOT_DECLARATIONS_UNVERIFIED", "LOCKFILE"))
@@ -142,8 +168,29 @@ def analyze_npm(
         for edge in inventory.relations
         if edge.reason_code and edge.reason_code != "DECLARATION_SHADOWED"
     )
+    if evidence_conflicts(root_evidence):
+        diagnostics.append(Diagnostic("LICENSE_EVIDENCE_CONFLICT"))
+    inventory = replace(inventory, dependencies=tuple(
+        replace(node, license_evidence=(LicenseEvidence(
+            "LOCKFILE", f"packages[{node.location}].license",
+            node.resolved_version, observed_at, node.raw_license,
+        ),))
+        for node in inventory.dependencies
+    ))
+    if registry is not None:
+        inventory, issues = enrich_inventory(
+            inventory, registry, max_requests=registry_request_limit_from_env(),
+        )
+        diagnostics.extend(Diagnostic(code, node_key=key) for key, code in issues)
+    normalized_nodes = []
+    for node in inventory.dependencies:
+        evidence = tuple(normalize_evidence(item, spdx_limits) for item in node.license_evidence)
+        if evidence_conflicts(evidence):
+            diagnostics.append(Diagnostic("LICENSE_EVIDENCE_CONFLICT", node_key=node.node_key))
+        normalized_nodes.append(replace(node, raw_license=evidence[0].raw_declaration, license_evidence=evidence))
+    inventory = replace(inventory, dependencies=tuple(normalized_nodes))
     completeness = "PARTIAL" if diagnostics else "AVAILABLE"
     return NpmAnalysis(
         mode, completeness, lockfile.root.name or (manifest.name if manifest else None),
-        lockfile.version, files, tuple(diagnostics), inventory,
+        lockfile.version, files, tuple(diagnostics), inventory, root_evidence,
     )

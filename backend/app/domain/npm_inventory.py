@@ -5,10 +5,12 @@ from dataclasses import dataclass
 from itertools import chain
 from typing import Iterable, Literal
 
+from app.domain.license_evidence import LicenseEvidence
 from app.domain.npm_inputs import Declaration, DependencyKind, Manifest, SourceKind, SpecKind
 from app.domain.npm_lockfile import LockedPackage, Lockfile
 from app.domain.npm_semver import satisfies
 
+MetadataStatus = Literal["NOT_REQUESTED", "INELIGIBLE", "FOUND", "NOT_FOUND", "NO_LICENSE", "UNAVAILABLE", "RESPONSE_MISMATCH"]
 Role = Literal["DIRECT", "TRANSITIVE", "UNKNOWN"]
 EdgeStatus = Literal["CONFIRMED", "DECLARED_ONLY", "UNRESOLVED"]
 Flag = Literal["DEV", "OPTIONAL", "PEER"]
@@ -26,7 +28,8 @@ class Dependency:
     role: Role
     flags: tuple[str, ...] = ()
     raw_license: str | None = None
-    metadata_status: Literal["NOT_REQUESTED"] = "NOT_REQUESTED"
+    metadata_status: MetadataStatus = "NOT_REQUESTED"
+    license_evidence: tuple[LicenseEvidence, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

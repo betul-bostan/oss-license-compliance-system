@@ -1,3 +1,2 @@
 -r requirements.in
-httpx
 pytest>=9,<10
