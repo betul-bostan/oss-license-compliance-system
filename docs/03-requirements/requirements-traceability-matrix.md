@@ -1,0 +1,192 @@
+# Gereksinim izlenebilirlik matrisi
+
+| Alan | Değer |
+|---|---|
+| Doküman kimliği | REQ-008 |
+| Başlık | Gereksinim izlenebilirlik matrisi |
+| Sürüm | 0.1 |
+| Durum | İncelemeye hazır |
+| Oluşturulma tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-15 |
+
+## Amaç
+
+Araştırma ve karar kaynaklarından gereksinim ve kabul kriterine, kullanıcı akışlarından da aynı kabul kayıtlarına ulaşılmasını sağlamak.
+
+## Kapsam
+
+73 araştırma bulgusu, 11 aday, 39 FR, 15 NFR, 14 AI-R, 8 UC, 8 US ve 39 AC. Tasarım, uygulama ve test kanıtları gelecek aşamalarda eklenir.
+
+## Girdiler
+
+RES-009, REQ-002–REQ-007, SCP-007, SCP-009, ADR-001–ADR-003 ve BEN bulguları.
+
+## Yöntem
+
+Aday satırları REQ-002’deki kaynağı korur. FR, NFR ve AI-R satırlarında özgün kaynak hücresi ile REQ-007’de her gereksinime dönen AC kayıtları eşlendi. UC ve US sütunları doğrudan belirtilen gereksinimleri gösterir. AC sütunu senaryonun kabul kanıtı bağlamıdır.
+
+## Bulgular veya teknik açıklama
+
+### Araştırma bulgusu → aday → FR
+
+| Aday | Mevcut araştırma izi | FR karşılığı |
+|---|---|---|
+| Aday-01 | FND-001, FND-009, FND-035, FND-037, FND-043, FND-045, FND-048, FND-050, FND-057, FND-059, FND-061, FND-069 | FR-002, FR-006, FR-008, FR-012, FR-015 |
+| Aday-02 | FND-002, FND-018, FND-020, FND-025, FND-027, FND-031, FND-039, FND-041, FND-052, FND-062 | FR-019, FR-025 |
+| Aday-03 | FND-003 | FR-020 |
+| Aday-04 | FND-004, FND-016, FND-023, FND-032, FND-035, FND-042–FND-044, FND-050, FND-053, FND-058–FND-059, FND-061, FND-063–FND-064, FND-067–FND-068, FND-071 | FR-001, FR-003–FR-004, FR-010, FR-013–FR-014, FR-018, FR-023, FR-027 |
+| Aday-05 | FND-005, FND-013, FND-019, FND-023, FND-028–FND-029, FND-035, FND-039, FND-044, FND-047–FND-048, FND-051, FND-058 | FR-021–FR-023 |
+| Aday-06 | FND-006, FND-010, FND-014, FND-018, FND-020–FND-023, FND-025, FND-028–FND-029, FND-031, FND-036, FND-039–FND-041, FND-047, FND-052 | FR-024–FR-025 |
+| Aday-07 | FND-007, FND-017, FND-034, FND-038, FND-055–FND-056, FND-060, FND-070 | FR-005–FR-006, FR-009, FR-016, FR-018, FR-035–FR-036 |
+| Aday-08 | FND-008, FND-024, FND-027, FND-033, FND-038–FND-039, FND-044, FND-049, FND-051, FND-055, FND-063, FND-065, FND-068, FND-071 | FR-022, FR-026–FR-028, FR-032, FR-035 |
+| Aday-09 | FND-011–FND-012, FND-025, FND-030, FND-032, FND-035, FND-037, FND-042, FND-045–FND-046, FND-050, FND-054, FND-057, FND-060, FND-062, FND-066, FND-069–FND-070, FND-073 | FR-014–FR-016, FR-019, FR-028–FR-029, FR-036–FR-039 |
+| Aday-10 | FND-015, FND-022, FND-030, FND-035, FND-040, FND-042, FND-053, FND-064, FND-067 | FR-017, FR-022 |
+| Aday-11 | FND-026, FND-034, FND-036, FND-043, FND-045–FND-046, FND-051, FND-054, FND-056, FND-059–FND-060, FND-062–FND-070, FND-072–FND-073 | FR-019, FR-028–FR-029, FR-031, FR-035–FR-036, FR-039 |
+
+### Gereksinim → kaynak ve kabul kriteri
+
+Kaynak kimliklerinin ayrıntıları [türetme kaydı](requirements-derivation.md) ile FR, NFR ve AI-R belgelerinin kaynakçalarında yer alır.
+
+| Gereksinim | Kaynak kaydındaki kimlikler | AC |
+|---|---|---|
+| FR-001 | ADR-001, Aday-04, RSK-011 | AC-001 |
+| FR-002 | ADR-001, Aday-01, RSK-012 | AC-002 |
+| FR-003 | ADR-001, Aday-04, RSK-012 | AC-003 |
+| FR-004 | ADR-001, Aday-04 | AC-004 |
+| FR-005 | ADR-001, Aday-07 | AC-005 |
+| FR-006 | ADR-001, Aday-01, Aday-07 | AC-003, AC-006 |
+| FR-007 | ADR-001, RSK-011 | AC-007 |
+| FR-008 | ADR-001, Aday-01, RES-007 | AC-002 |
+| FR-009 | ADR-001, Aday-07, RES-007 | AC-009 |
+| FR-010 | ADR-001, Aday-04, RES-007 | AC-009 |
+| FR-011 | ADR-001, SCP-009, RSK-010 | AC-007 |
+| FR-012 | ADR-001, Aday-01, RSK-010 | AC-006, AC-010 |
+| FR-013 | ADR-001, Aday-04, RSK-004 | AC-011 |
+| FR-014 | ADR-001, Aday-04, Aday-09, RSK-001 | AC-012 |
+| FR-015 | Aday-01, Aday-09, BEN-003 | AC-010, AC-012 |
+| FR-016 | Aday-07, Aday-09, RES-005 | AC-013 |
+| FR-017 | Aday-10, RES-005 | AC-013 |
+| FR-018 | Aday-04, Aday-07, RSK-001 | AC-014 |
+| FR-019 | Aday-02, Aday-09, Aday-11, SCP-006 | AC-015 |
+| FR-020 | Aday-03, FND-003, SCP-006 | AC-015 |
+| FR-021 | Aday-05, RES-004, SCP-006 | AC-016 |
+| FR-022 | Aday-05, Aday-10, RES-004 | AC-016 |
+| FR-023 | Aday-04, Aday-05, RSK-007 | AC-014, AC-016 |
+| FR-024 | Aday-06, RES-004 | AC-017 |
+| FR-025 | Aday-02, Aday-06, RSK-002 | AC-017 |
+| FR-026 | Aday-08, RES-006, BEN-001 | AC-018 |
+| FR-027 | Aday-04, Aday-08, RSK-007 | AC-019 |
+| FR-028 | Aday-09, Aday-11, BEN-002 | AC-018 |
+| FR-029 | ADR-003, Aday-09, Aday-11 | AC-020 |
+| FR-030 | CR-001, ADR-003, RSK-005, RSK-010, AI-R-001, AI-R-002 | AC-021, AC-022, AC-028 |
+| FR-031 | ADR-003, Aday-11, RSK-006 | AC-021, AC-025, AC-026 |
+| FR-032 | CR-001, ADR-003, Aday-08, RSK-007 | AC-027 |
+| FR-033 | ADR-003, RSK-004, RSK-006 | AC-024, AC-030 |
+| FR-034 | SCP-006, REQ-001, BEN-006 | AC-001, AC-032 |
+| FR-035 | Aday-07, Aday-08, Aday-11, BEN-006 | AC-032 |
+| FR-036 | SCP-006, Aday-09, Aday-11 | AC-033 |
+| FR-037 | SCP-006, Aday-09, ADR-002 | AC-034 |
+| FR-038 | SCP-006, REQ-001 | AC-034 |
+| FR-039 | SCP-006, Aday-09, Aday-11 | AC-035 |
+| NFR-001 | SCP-007, SCP-009, FR-036 | AC-008, AC-036 |
+| NFR-002 | ADR-001, RSK-011, FR-007 | AC-001, AC-007, AC-008 |
+| NFR-003 | RSK-004, FR-013, FR-033 | AC-011, AC-030 |
+| NFR-004 | SUC-003, RSK-007, FR-027 | AC-019 |
+| NFR-005 | REQ-001, FR-034, FR-035, FR-038 | AC-032 |
+| NFR-006 | ADR-002, ADR-003, FR-032 | AC-023 |
+| NFR-007 | SUC-001, FR-001, FR-039 | AC-037 |
+| NFR-008 | SUC-002, FR-022, FR-026 | AC-016 |
+| NFR-009 | SUC-007, ADR-002 | AC-038 |
+| NFR-010 | ADR-002, RSK-012 | AC-039 |
+| NFR-011 | RSK-010, ADR-003, FR-030 | AC-028 |
+| NFR-012 | Aday-09, Aday-11, FR-028, FR-039 | AC-012, AC-018, AC-033, AC-035 |
+| NFR-013 | SUC-004, ADR-003, FR-031 | AC-025 |
+| NFR-014 | SUC-005, SUC-006, FR-031 | AC-031 |
+| NFR-015 | SCP-007, RSK-009, ADR-003 | AC-029 |
+| AI-R-001 | CR-001, FR-030, SCP-009 | AC-021 |
+| AI-R-002 | ADR-003, RSK-005, FR-030 | AC-022 |
+| AI-R-003 | ADR-002, ADR-003, NFR-006 | AC-023 |
+| AI-R-004 | ADR-003, RSK-010, FR-033 | AC-030 |
+| AI-R-005 | ADR-003, FR-029, Aday-09 | AC-020 |
+| AI-R-006 | ADR-003, Aday-11, FR-029 | AC-020 |
+| AI-R-007 | RES-012, ADR-003, RSK-009 | AC-024 |
+| AI-R-008 | FR-031, NFR-013, SUC-004 | AC-021, AC-025 |
+| AI-R-009 | FR-031, NFR-014, RSK-006 | AC-021, AC-026 |
+| AI-R-010 | FR-032, Aday-08, RSK-007 | AC-027 |
+| AI-R-011 | RES-014, RSK-011, FR-032 | AC-027 |
+| AI-R-012 | ADR-003, RSK-010, NFR-011 | AC-028 |
+| AI-R-013 | RSK-009, NFR-015, ADR-003 | AC-029 |
+| AI-R-014 | FR-033, RSK-004, NFR-003 | AC-030 |
+
+### Kullanım senaryosu ve kullanıcı hikâyesi → gereksinim ve AC
+
+| UC | US | UC’nin doğrudan izi | US’nin doğrudan izi | Senaryo AC kayıtları |
+|---|---|---|---|---|
+| UC-001 | US-001 | FR-002–FR-006, FR-008–FR-013, FR-034, NFR-001, NFR-003, NFR-005 | FR-002–FR-006, FR-008–FR-013, NFR-001, NFR-003 | AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-009, AC-010, AC-011, AC-032, AC-036 |
+| UC-002 | US-002 | FR-001, FR-003, FR-007, FR-034, NFR-002, NFR-005 | FR-001, FR-003, FR-007, FR-034, NFR-002, NFR-005 | AC-001, AC-003, AC-007, AC-008, AC-032 |
+| UC-003 | US-003 | FR-014–FR-019, FR-023, FR-035, NFR-004, NFR-012 | FR-014–FR-019, FR-023, NFR-004, NFR-012 | AC-012, AC-013, AC-014, AC-015, AC-019 |
+| UC-004 | US-004 | FR-021–FR-028, FR-035, NFR-004, NFR-012 | FR-022–FR-028, FR-035, NFR-004, NFR-005, NFR-012 | AC-016, AC-017, AC-018, AC-019, AC-032 |
+| UC-005 | US-005 | FR-029–FR-033, NFR-011, NFR-013–NFR-015, AI-R-001–AI-R-012 | FR-029–FR-032, FR-035, NFR-011, NFR-013–NFR-014, AI-R-001, AI-R-005–AI-R-010, AI-R-012 | AC-020, AC-021, AC-022, AC-023, AC-024, AC-025, AC-026, AC-027, AC-028, AC-029, AC-031, AC-032, AC-036 |
+| UC-006 | US-006 | FR-031–FR-033, FR-035–FR-036, NFR-003, NFR-013, AI-R-002, AI-R-004, AI-R-009–AI-R-010, AI-R-013–AI-R-014 | FR-031–FR-033, FR-036, NFR-003, NFR-004, NFR-015, AI-R-002, AI-R-004, AI-R-009–AI-R-010, AI-R-013–AI-R-014 | AC-022, AC-024, AC-025, AC-026, AC-027, AC-029, AC-030, AC-032 |
+| UC-007 | US-007 | FR-015, FR-028, FR-035–FR-036, NFR-005, NFR-012 | FR-015, FR-028, FR-035–FR-036, NFR-005, NFR-012 | AC-018, AC-032, AC-033 |
+| UC-008 | US-008 | FR-036–FR-039, NFR-005, NFR-012 | FR-037–FR-039, NFR-005, NFR-012 | AC-032, AC-034, AC-035 |
+
+NFR-006–NFR-010 gibi süreç veya teslim kalitesi hedeflerinin kanıtı AC tablosunda bulunur. Bir kullanıcı hikâyesine bağlanması gerekli olmayan koşu ve ortam kontrolleri de izlenir.
+
+### Kapsam ve tutarlılık denetimi
+
+| Kontrol | Sonuç |
+|---|---|
+| Kaynağı olmayan gereksinim | 0. Her FR, NFR ve AI-R mevcut bulgu, aday, karar, risk, başarı hedefi veya başka bir gereksinime bağlı. |
+| Kapsanmayan aday veya bulgu | 0. Adayların 11’i FR’ye bağlı. Özgün 73 bulgunun tamamı araştırma zincirinde izlenebilir. Bu sayı doğrudan 73 ürün davranışı anlamına gelmez. |
+| AC bağlantısı olmayan gereksinim | 0. 68 gereksinimin her biri en az bir AC’ye bağlı. Her AC en az bir geçerli gereksinimi işaret eder. |
+| Canlı AI ile kesinti yolunun tutarlılığı | Canlı açıklama zorunlu teslim hedefidir. Sağlayıcı etkinliği ADR-003 koşullarına bağlıdır. Kesinti sırasında temel rapor korunur. AC-021 ve AC-022, AC-030’dan ayrı kanıt ister. |
+| Teknik ve kurum kararları | Eksik teknik bağlam `UNKNOWN` olabilir. Yeterli dayanak olmadan `ALLOW` verilemez. Doğrulanmış bağımsız yasak varsa `DENY` uygulanır. FR-023, FR-027 ve AC-019. |
+| AI yayın denetimi ve kalite hedefleri | Geçersiz açıklama tekil vakada reddedilir. Kaynak doğruluğu ve kaynağa dayalılık, yayımlanan açıklamalarda ayrı paydalarla ölçülür. AC-025, AC-026 ve AC-031. |
+| Açık kararlar | Sayısal boyut, süre, token ve bütçe sınırları ile canlı servis ve model koşulları beklemede. Bu alanlar çalışma sonucu olarak puanlanmaz. |
+
+### İleride doldurulacak alanlar
+
+| Alan | Kaydedileceği aşama | Bu teslimdeki durum |
+|---|---|---|
+| Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | Beklemede |
+| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | Beklemede |
+| AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Beklemede |
+| AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
+
+Gelecekteki kayıtlar gereksinim sürümünü ve AC kimliğini korur. Uygulanabilir ilişki kanıtlandığında doldurulur.
+
+## Çıktılar
+
+Üç yönlü kaynak, kullanıcı akışı ve kabul görünümü ile izlenebilirlik denetimi.
+
+## İlgili gereksinimler ve kararlar
+
+Aday-01–Aday-11 ve ADR-001–ADR-003. İlgili normatif kayıtlar SRS’de bir araya getirilmiştir.
+
+## Doğrulama kriterleri
+
+Her matris kimliği tanımlı olmalı. Aday izi korunmalı, tüm gereksinimler kaynak ve AC’ye bağlı olmalı, sekiz UC ve sekiz US görünmeli.
+
+## Sınırlılıklar
+
+Matristeki bağlantılar belge düzeyinde doğrulandı. Uygulama, tasarım ve test gerçekleştirildiğine ilişkin kanıt yoktur.
+
+## Kaynakça
+
+| Kimlik | Kaynak | Kapsam |
+|---|---|---|
+| RES-009 | [Araştırma ve aday matrisi](../01-domain-research/domain-research-report.md#çıktılar-ve-ilgili-gereksinimler-ve-kararlar) | 73 bulgu, 11 aday |
+| REQ-002 | [Gereksinim türetme](requirements-derivation.md) | Adaydan FR’ye |
+| REQ-003 | [Fonksiyonel gereksinimler](functional-requirements.md) | 39 FR |
+| REQ-004 | [Fonksiyonel olmayan gereksinimler](non-functional-requirements.md) | 15 NFR |
+| REQ-005 | [AI gereksinimleri](ai-requirements.md) | 14 AI-R |
+| REQ-006 | [Kullanım senaryoları](use-cases.md) | 8 UC |
+| REQ-US-006 | [Kullanıcı hikâyeleri](user-stories.md) | 8 US |
+| REQ-007 | [Kabul kriterleri](acceptance-criteria.md) | 39 AC |
+
+## Değişiklik geçmişi
+
+| Sürüm | Tarih | Değişiklik | Yazar / görev |
+|---|---|---|---|
+| 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-008 |

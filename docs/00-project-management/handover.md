@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.17 |
+| Sürüm | 0.2.18 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-15 |
 
@@ -69,6 +69,10 @@ REQ-001–REQ-003 sonuç raporu 15 Aralık 2026’da incelendi ve Gereksinim Gru
 
 REQ-004–REQ-006 incelemeye hazır. Canlı AI entegrasyonu zorunlu teslim hedefi. ADR-003 sağlayıcı koşulları açık. [Gereksinim Grup 2 teslimi](progress-log.md#gereksinim-grup-2-teslimi).
 
+REQ-004–REQ-006 sonuç raporu 15 Aralık 2026’da incelendi ve Gereksinim Grup 3’e geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır.
+
+REQ-007–REQ-009 ve Aşama 04 belgeleri kullanıcı incelemesine hazır. Kabul kriteri ve izlenebilirlik belge kontrolleri tamamlandı. Tasarım, uygulama ve test kanıtları gelecek aşamalarda izlenecek. [Gereksinim Grup 3 teslimi](progress-log.md#gereksinim-grup-3-teslimi) ve [SRS](../03-requirements/software-requirements-specification.md).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -92,7 +96,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Gereksinim Grup 2 incelemesini ve yeni görev talimatını beklemek.
+Aşama 04 belgeleri için kullanıcı incelemesini ve yeni görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -127,3 +131,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.15 | 2026-12-15 | Kapsam Grup 2 rapor incelemesi, SCP-007–SCP-009 ve kapsam onay durumu kaydedildi. |
 | 0.2.16 | 2026-12-15 | Kapsam ve ADR onayları, Aşama 03 kapanışı ve REQ-001–REQ-003 teslimi kaydedildi. |
 | 0.2.17 | 2026-12-15 | Gereksinim Grup 1 rapor incelemesi, REQ-004–REQ-006 ve canlı AI teslim koşulu kaydedildi. |
+| 0.2.18 | 2026-12-15 | Gereksinim Grup 2 rapor incelemesi, REQ-007–REQ-009 ve Aşama 04 inceleme durumu kaydedildi. |

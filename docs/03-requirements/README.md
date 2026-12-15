@@ -1,6 +1,6 @@
 # Kapsam ve gereksinimler
 
-Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksinim kayıtlarını barındırır. Aşama 03, kapsam taban çizgisinin onayıyla kapatıldı. Gereksinim Grup 1 sonuç raporu incelendi. Aşama 04 Gereksinim Grup 2 belgeleri incelemeye hazır.
+Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksinim kayıtlarını barındırır. Aşama 03, kapsam taban çizgisinin onayıyla kapatıldı. Gereksinim Grup 2 sonuç raporu incelendi. Aşama 04 SRS, kabul kriterleri ve izlenebilirlik matrisi kullanıcı incelemesine hazır.
 
 | Görev | Belge |
 |---|---|
@@ -19,5 +19,8 @@ Bu klasör Aşama 03 kapsam ve yapılabilirlik belgeleri ile Aşama 04 gereksini
 | REQ-004 | [Fonksiyonel olmayan gereksinimler](non-functional-requirements.md) |
 | REQ-005 | [AI gereksinimleri](ai-requirements.md) |
 | REQ-006 | [Kullanım senaryoları](use-cases.md) ve [kullanıcı hikâyeleri](user-stories.md) |
+| REQ-007 | [Kabul kriterleri](acceptance-criteria.md) |
+| REQ-008 | [Gereksinim izlenebilirlik matrisi](requirements-traceability-matrix.md) |
+| REQ-009 | [Yazılım gereksinimleri belirtimi](software-requirements-specification.md) |
 
-Karar durumları [ADR dizininde](../adr/README.md) izlenir. [Aşama geçişi](../00-project-management/progress-log.md#aşama-03-kapanışı-ve-aşama-04-başlangıcı) ve [Gereksinim Grup 2 teslimi](../00-project-management/progress-log.md#gereksinim-grup-2-teslimi).
+Karar durumları [ADR dizininde](../adr/README.md) izlenir. [Aşama geçişi](../00-project-management/progress-log.md#aşama-03-kapanışı-ve-aşama-04-başlangıcı) ve [Gereksinim Grup 3 teslimi](../00-project-management/progress-log.md#gereksinim-grup-3-teslimi).
