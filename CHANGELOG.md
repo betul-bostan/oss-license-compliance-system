@@ -6,6 +6,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- UI-004–UI-006 kapsamında analiz özeti, kısmi kayıt nedenleri, bağımlılık ve lisans kanıtları ile kurum politikası görünümü eklendi.
+
 - UI-001–UI-003 ile Türkçe kontrol paneli, son analizler, npm dosya ve kullanım bağlamı formu, REST bağlantısı ve frontend testleri eklendi.
 
 - DEV-013–DEV-015 kapsamında Türkçe açıklama seçenekleri, Pydantic ve madde denetimleri, yerel HTTP güvenlik testleri ve çekirdek kapsam ölçümü eklendi.

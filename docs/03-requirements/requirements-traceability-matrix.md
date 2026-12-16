@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.11 |
+| Sürüm | 0.12 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-16 |
@@ -378,6 +378,16 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 [Tarayıcı ve test kaydı](../../frontend/README.md). Tam kabul ve diğer ekranlar açık.
 
+### Web arayüzü uygulama izleri — UI-004–UI-006
+
+| Görev | Sözleşme ve gereksinim | Uygulama kanıtı |
+|---|---|---|
+| UI-004 | API-203, FR-021/034/035, AC-003–006/032 | [Özet](../../frontend/src/AnalysisDetail.tsx), yükleme sonrası yönlendirme, dosya durumu, gerçek tanı kodu, bağlam ve sürümler |
+| UI-005 | API-204, FR-009–018/022–025/028/035, AC-009–017/032 | [Paket ayrıntısı](../../frontend/src/Results.tsx), sürüm ayrımı, lisans kanıtları, teknik yükümlülük ve ifa |
+| UI-006 | API-205, FR-026–028/035, AC-018/019/032 | [Kimlik ve imleç eşleştirme](../../frontend/src/analysis.ts), kurum gerekçesi ve kaynakları, teknik durumdan ayrı politika kararı |
+
+[Dokuz yeni test](../../frontend/tests/analysis.test.ts) ve [tarayıcı kapsamı](../../frontend/README.md#analiz-ayrıntıları) arayüz alt kapsamını doğrular. Tam kabul açık.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -433,3 +443,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.9 | 2026-12-15 | Analiz saklama, sağlayıcı portu ve RAG test izleri eklendi. | DEV-010–DEV-012 |
 | 0.10 | 2026-12-16 | Türkçe açıklama, güvenlik ve çekirdek kapsam kanıtları eklendi. | DEV-013–DEV-015 |
 | 0.11 | 2026-12-16 | Panel ve form uygulama izleri eklendi. | UI-001–UI-003 |
+| 0.12 | 2026-12-16 | Özet, bağımlılık ve politika arayüz izleri eklendi. | UI-004–UI-006 |

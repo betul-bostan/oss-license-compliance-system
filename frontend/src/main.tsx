@@ -1,3 +1,4 @@
+import { AnalysisDetail } from './AnalysisDetail'
 import { createRoot } from 'react-dom/client'
 import { useEffect, useState } from 'react'
 import { Dashboard } from './Dashboard'
@@ -32,14 +33,15 @@ function ServiceStatus() {
 
 function App() {
   const uploading = location.pathname === '/analiz/yeni'
-  const title = uploading ? 'Yeni Analiz' : 'Kontrol Paneli'
+  const id = !uploading && location.pathname.match(/^\/analiz\/([^/]+)\/?$/)?.[1]
+  const title = uploading ? 'Yeni Analiz' : id ? 'Analiz ayrıntıları' : 'Kontrol Paneli'
   document.title = title + ' · Lisans Analizi'
   return <>
     <header>
       <div className="wrap flex flex-wrap items-center">
         <a className="brand" href="/"><span><Icon name="shield" size={24} /></span>Lisans Analizi</a>
         <nav aria-label="Ana menü">
-          <a href="/" aria-current={!uploading ? 'page' : undefined}><Icon name="grid" size={17} />Kontrol Paneli</a>
+          <a href="/" aria-current={!uploading && !id ? 'page' : undefined}><Icon name="grid" size={17} />Kontrol Paneli</a>
           <a href="/analiz/yeni" aria-current={uploading ? 'page' : undefined}><Icon name="plus" />Yeni Analiz</a>
         </nav>
         <ServiceStatus />
@@ -47,7 +49,7 @@ function App() {
     </header>
     <main className="wrap">
       <h1>{title}</h1>
-      {uploading ? <AnalysisForm /> : <Dashboard />}
+      {uploading ? <AnalysisForm /> : id ? <AnalysisDetail id={id} /> : <Dashboard />}
     </main>
   </>
 }

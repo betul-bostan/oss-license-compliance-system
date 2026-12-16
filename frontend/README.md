@@ -1,6 +1,6 @@
 # Lisans Analizi web istemcisi
 
-UI-GDE-001 · 0.1 · 16 Aralık 2026
+UI-GDE-001 · 0.2 · 16 Aralık 2026
 
 ## Yerel çalıştırma
 
@@ -21,9 +21,9 @@ npm run dev
 
 ## Bileşenler ve veri akışı
 
-- UI-001 ortak başlık, sayfa bağlantıları, bağlantı durumu, simgeler ve metinli kapsam etiketlerini sağlar. İki yol tarayıcının yerleşik gezinmesini kullanır. Dar ekranda alanlar alt alta görünür.
+- UI-001 ortak başlık, sayfa bağlantıları, bağlantı durumu, simgeler ve metinli kapsam etiketlerini sağlar. Sayfalar tarayıcının yerleşik gezinmesini kullanır. Dar ekranda alanlar alt alta görünür.
 - UI-002 API-202 ile en yakın beş kaydı ister. Yenileme, yükleniyor, boş ve hata durumları ayrıdır. Proje adı, kimlik, yerel tarih ve veri kapsamı gösterilir.
-- UI-003 dosya alanları adı ve boş içeriği denetler. Manifest veya kilit dosyası tek başına gönderilebilir. Bilinmeyen bağlam değerleri null kalır. Registry erişimi isteğe bağlıdır. İzinli alanlar FormData üzerinden API-201’e gider. JSON ve SPDX geçerliliğini backend denetler. Gönderim sırasında form kilitlenir. Başarıda kimlik, kapsam ve dosya durumları gösterilir. Hata halinde alan odağı veya genel uyarı sağlanır.
+- UI-003 dosya alanları adı ve boş içeriği denetler. Manifest veya kilit dosyası tek başına gönderilebilir. Bilinmeyen bağlam değerleri null kalır. Registry erişimi isteğe bağlıdır. İzinli alanlar FormData üzerinden API-201’e gider. JSON ve SPDX geçerliliğini backend denetler. Gönderim sırasında form kilitlenir. Başarıda kaydedilen analiz kimliğiyle özet açılır. Hata halinde alan odağı veya genel uyarı sağlanır.
 
 [Uygulama planı](../docs/00-project-management/progress-log.md#aşama-07-uygulama-planı) ve [REST sözleşmesi](../docs/05-design/api-design.md).
 
@@ -50,3 +50,11 @@ npm run build
 16 Aralık 2026’da Node test çalıştırıcısıyla altı test geçti. Dosya alanları, eksik değerler, izinli istek alanları, sürüm ve bağlantı hataları sınandı. Tip kontrolü ve üretim derlemesi geçti. npm kurulum taraması bilinen açık bildirmedi.
 
 Yerel tarayıcıda boş panel ve yeni analiz bağlantısı denendi. Enter ile boş gönderimde odak ilk dosya alanına geçti. Bu istemcinin gerçek manifesti önce kilit dosyasıyla, sonra tek başına Registry kapalıyken gönderildi. İki kısmi kayıt panel yenilendiğinde ayrı kimliklerle göründü. 390 piksel genişlikte iki ekranın da yatay taşma yapmadığı doğrulandı. Fiziksel mobil cihaz, ekran okuyucu ve canlı Registry zenginleştirmesi sınanmadı.
+
+## Analiz ayrıntıları
+
+Panelde **Aç** bağlantısı veya başarılı yükleme `/analiz/{analysisId}` görünümüne götürür. API-203 kayıtlı dosya durumlarını, kullanım bağlamını ve sürümleri sağlar. Kısmi kayıtların tanıları kodlarına göre tekilleştirilir. Bilinmeyen kodun API mesajı korunur. Analiz içi bağlantılar tarayıcı geçmişiyle çalışır.
+
+**Bağımlılıklar ve Lisanslar** bölümünde paketi Enter ile açın. API-204 üzerinden gelen beyanlar, kilitli sürüm, kanıt, yükümlülük ve ifa bilgileri ayrı gösterilir. **Kurum Politikası** API-205 kararlarını API-204 paketleriyle bağımlılık kimliği üzerinden eşleştirir. İki listenin sırası bağımlılık kimliğine dayanır. Her uç kendi imlecini kullanır. Eşleşme yoksa hata gösterilir. Kaynak bağlantıları kayıtlı HTTPS adreslerinden gelir.
+
+16 Aralık 2026’da 218 backend ve 15 frontend testi, TypeScript kontrolü ve üretim derlemesi geçti. Tarayıcıda istemcinin gerçek npm dosyalarıyla GPL-3.0-only hedefli birleşik dağıtım senaryosu denendi. Yükleme sonrası yönlendirme, OPTIONAL_PEER_ABSENT gerekçesi, ikinci sayfa, klavye odağı, MIT ve GPL maddeleri, koşullu teknik sonuç ve REVIEW kararı doğrulandı. Sayfa başında 320, 390 ve 1280 pikselde üst menüde kırpılma gözlenmedi. ALLOW ve DENY etiketleri birim testinde doğrulandı. Tarayıcıda bu iki karar ve çelişkili kanıt örneği görülmedi. Canlı AI çağrısı yapılmadı.

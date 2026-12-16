@@ -55,6 +55,7 @@ export function errorMessage(status: number) {
 export type SavedAnalysis = RecordItem & {
   fileStatuses: {
     file: 'MANIFEST' | 'LOCKFILE'
+    reasonCode: string | null
     status: 'VALID' | 'INVALID' | 'UNSUPPORTED' | 'NOT_PROVIDED'
   }[]
 }

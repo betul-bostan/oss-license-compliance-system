@@ -1,3 +1,4 @@
+import { analysisPath } from './analysis'
 import { useEffect, useState } from 'react'
 import { Scope } from './Scope'
 import { recent, type RecordItem } from './api'
@@ -37,6 +38,7 @@ function RecentAnalyses() {
           <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString('tr-TR', {
             dateStyle: 'medium', timeStyle: 'short',
           })}</time>
+          <a className="open-link" href={analysisPath(item.analysisId)} aria-label={`Analizi aç ${item.analysisId}`}>Aç <Icon name="arrow" size={16} /></a>
         </li>)}</ul>}
     </div>
   </section>

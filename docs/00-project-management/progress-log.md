@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.28 |
+| Sürüm | 0.2.29 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-16 |
 
@@ -345,12 +345,25 @@ Kullanıcının onayladığı ilk grup dağılımı [DES-012](../05-design/web-u
 | UI-001 | React, TypeScript, Vite ve Tailwind CSS altyapısı, klasör yapısı, ortak bileşenler ve navigasyon | İncelemeye hazır |
 | UI-002 | Kontrol paneli, yeni analiz eylemi ve yakın analiz geçmişi görünümü | İncelemeye hazır |
 | UI-003 | Yeni analiz formu, manifest ve lockfile yükleme, kullanım bağlamı, Registry seçeneği ve form doğrulaması | İncelemeye hazır |
+| UI-004 | Analiz özeti ve analiz içi gezinme | İncelemeye hazır |
+| UI-005 | Bağımlılıklar ve lisanslar | İncelemeye hazır |
+| UI-006 | Kurum politikası ve riskler | İncelemeye hazır |
+| UI-007 | AI açıklaması | Planlandı |
+| UI-008 | Rapor | Planlandı |
+| UI-009 | Analiz geçmişi | Planlandı |
+| UI-010 | Frontend testleri ve kapanış | Planlandı |
 
 Başlangıçta 218 backend testi geçti. Altı frontend testi, tip kontrolü ve üretim derlemesi başarılı. Tarayıcıda boş panel, klavye odağı, iki gerçek analiz, yenileme ve 390 piksel genişlik denetlendi. [Çalıştırma, bağımlılıklar ve doğrulama sınırları](../../frontend/README.md).
 
+## Arayüz Grup 2
+
+UI-001–UI-003 teslimi paylaşılan sonuç raporu üzerinden incelendi. Kullanıcının kontrol paneli ve yeni analiz ekran görüntüleri incelendi. Kullanıcıya ait ek işlevsel test sonucu bildirilmedi.
+
+UI-004–UI-006 incelemeye hazır. API-203–205 ile özet, bağımlılık kanıtı ve ayrı kurum kararı gösteriliyor. 218 backend ve 15 frontend testi geçti. Üst menü 320, 390 ve 1280 pikselde kontrol edildi. [Tarayıcı kanıtları ve sınırlılıklar](../../frontend/README.md#analiz-ayrıntıları).
+
 ## Sonraki görev
 
-UI-001–UI-003 incelemesini ve sonraki görev talimatını beklemek.
+UI-004–UI-006 incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -386,3 +399,4 @@ UI-001–UI-003 incelemesini ve sonraki görev talimatını beklemek.
 | 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |
 | 0.2.27 | 2026-12-16 | Grup 4 incelemesi, DEV-013–DEV-015 testleri ve açık kabul koşulları kaydedildi. |
 | 0.2.28 | 2026-12-16 | Aşama 06 koşullu geliştirme kabulü, Aşama 07 başlangıcı ve UI-001–UI-003 teslimi kaydedildi. |
+| 0.2.29 | 2026-12-16 | İlk arayüz grubu incelemesi, UI-004–UI-010 planı ve UI-004–UI-006 teslimi kaydedildi. |
