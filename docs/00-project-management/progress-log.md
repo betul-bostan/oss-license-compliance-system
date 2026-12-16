@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.27 |
+| Sürüm | 0.2.28 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-16 |
 
@@ -334,9 +334,23 @@ DEV-010–DEV-012 teslimi 16 Aralık 2026’da paylaşılan sonuç raporu ve kul
 
 DEV-013 sürümlü Türkçe açıklama üretimi, DEV-014 Pydantic doğrulaması ve kaynak güvenliği, DEV-015 yerel backend doğrulaması incelemeye hazır. 202 regresyon ile 16 yeni test geçti. 162 çekirdek testi %94,66 satır kapsamı sağladı. ADR-003 koşullu. Canlı AI kabulü, bağımsız kalite ölçümleri ve tam kabul koşusu açık. Aşama 06 kesin kabul bekliyor. [Test ve kapanış kaydı](../06-testing/README.md).
 
+## Aşama 07 uygulama planı
+
+16 Aralık 2026’da DEV-013–DEV-015 teslimi paylaşılan sonuç raporu üzerinden incelendi. Kullanıcı Aşama 06 için koşullu geliştirme kabulü verdi ve Aşama 07’ye geçişi onayladı. ADR-003 koşullu. Canlı AI, hesap ve bütçe doğrulaması, bağımsız kalite ölçümleri, RES-014 deneyi ve tam kabul koşusu açık.
+
+Kullanıcının onayladığı ilk grup dağılımı [DES-012](../05-design/web-ui-prototype-design.md) ve [ADR-002](../adr/ADR-002-software-technology-stack.md) temelinde uygulanır.
+
+| Görev | Onaylı iş | Durum |
+|---|---|---|
+| UI-001 | React, TypeScript, Vite ve Tailwind CSS altyapısı, klasör yapısı, ortak bileşenler ve navigasyon | İncelemeye hazır |
+| UI-002 | Kontrol paneli, yeni analiz eylemi ve yakın analiz geçmişi görünümü | İncelemeye hazır |
+| UI-003 | Yeni analiz formu, manifest ve lockfile yükleme, kullanım bağlamı, Registry seçeneği ve form doğrulaması | İncelemeye hazır |
+
+Başlangıçta 218 backend testi geçti. Altı frontend testi, tip kontrolü ve üretim derlemesi başarılı. Tarayıcıda boş panel, klavye odağı, iki gerçek analiz, yenileme ve 390 piksel genişlik denetlendi. [Çalıştırma, bağımlılıklar ve doğrulama sınırları](../../frontend/README.md).
+
 ## Sonraki görev
 
-Grup 5 incelemesini, canlı erişim ve bütçe kararını beklemek.
+UI-001–UI-003 incelemesini ve sonraki görev talimatını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -371,3 +385,4 @@ Grup 5 incelemesini, canlı erişim ve bütçe kararını beklemek.
 | 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
 | 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |
 | 0.2.27 | 2026-12-16 | Grup 4 incelemesi, DEV-013–DEV-015 testleri ve açık kabul koşulları kaydedildi. |
+| 0.2.28 | 2026-12-16 | Aşama 06 koşullu geliştirme kabulü, Aşama 07 başlangıcı ve UI-001–UI-003 teslimi kaydedildi. |

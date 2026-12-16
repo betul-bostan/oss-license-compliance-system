@@ -1,0 +1,52 @@
+# Lisans Analizi web istemcisi
+
+UI-GDE-001 · 0.1 · 16 Aralık 2026
+
+## Yerel çalıştırma
+
+[Backend ortamını](../backend/README.md) hazırlayın. Depo kökünden iki terminal kullanın.
+
+```sh
+cd backend
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+[Kontrol paneli](http://127.0.0.1:5173/) ve [yeni analiz](http://127.0.0.1:5173/analiz/yeni) Vite üzerinden açılır. Geliştirme sunucusu API ve sağlık isteklerini 127.0.0.1:8000 adresine iletir. Sağlayıcı anahtarları sunucuda kalır.
+
+## Bileşenler ve veri akışı
+
+- UI-001 ortak başlık, sayfa bağlantıları, bağlantı durumu, simgeler ve metinli kapsam etiketlerini sağlar. İki yol tarayıcının yerleşik gezinmesini kullanır. Dar ekranda alanlar alt alta görünür.
+- UI-002 API-202 ile en yakın beş kaydı ister. Yenileme, yükleniyor, boş ve hata durumları ayrıdır. Proje adı, kimlik, yerel tarih ve veri kapsamı gösterilir.
+- UI-003 dosya alanları adı ve boş içeriği denetler. Manifest veya kilit dosyası tek başına gönderilebilir. Bilinmeyen bağlam değerleri null kalır. Registry erişimi isteğe bağlıdır. İzinli alanlar FormData üzerinden API-201’e gider. JSON ve SPDX geçerliliğini backend denetler. Gönderim sırasında form kilitlenir. Başarıda kimlik, kapsam ve dosya durumları gösterilir. Hata halinde alan odağı veya genel uyarı sağlanır.
+
+[Uygulama planı](../docs/00-project-management/progress-log.md#aşama-07-uygulama-planı) ve [REST sözleşmesi](../docs/05-design/api-design.md).
+
+## Araçlar ve lisanslar
+
+Kurulu Node.js 26.4.0 ve npm 11.17.0 ile sınandı. Vite ve React eklentisinin Node alt sınırı karşılandı. Yerel Node yaması LTS işareti taşımıyor. ADR-002 kapsamındaki LTS ortam doğrulaması açık. Doğrudan sürümler ve geçişli bağımlılıkların bütünlük kayıtları [kilit dosyasında](package-lock.json).
+
+| Paket | Sürüm | Lisans | Gerekçe |
+|---|---|---|---|
+| react, react-dom | 19.2.9 | MIT | Bileşen durumu ve tarayıcı görünümü |
+| @types/react, @types/react-dom | 19.3.4, 19.3.0 | MIT | JSX ve DOM tipleri |
+| typescript | 5.9.3 | Apache-2.0 | API alanlarının ve formun statik denetimi |
+| vite, @vitejs/plugin-react | 8.4.4, 6.3.1 | MIT | Geliştirme sunucusu, React yenileme ve üretim derlemesi |
+| tailwindcss, @tailwindcss/vite | 4.3.5 | MIT | Yerleşim, odak ve durum stillerinin derlenmesi |
+
+## Doğrulama
+
+```sh
+npm test
+npm run typecheck
+npm run build
+```
+
+16 Aralık 2026’da Node test çalıştırıcısıyla altı test geçti. Dosya alanları, eksik değerler, izinli istek alanları, sürüm ve bağlantı hataları sınandı. Tip kontrolü ve üretim derlemesi geçti. npm kurulum taraması bilinen açık bildirmedi.
+
+Yerel tarayıcıda boş panel ve yeni analiz bağlantısı denendi. Enter ile boş gönderimde odak ilk dosya alanına geçti. Bu istemcinin gerçek manifesti önce kilit dosyasıyla, sonra tek başına Registry kapalıyken gönderildi. İki kısmi kayıt panel yenilendiğinde ayrı kimliklerle göründü. 390 piksel genişlikte iki ekranın da yatay taşma yapmadığı doğrulandı. Fiziksel mobil cihaz, ekran okuyucu ve canlı Registry zenginleştirmesi sınanmadı.

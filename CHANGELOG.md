@@ -6,6 +6,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- UI-001–UI-003 ile Türkçe kontrol paneli, son analizler, npm dosya ve kullanım bağlamı formu, REST bağlantısı ve frontend testleri eklendi.
+
 - DEV-013–DEV-015 kapsamında Türkçe açıklama seçenekleri, Pydantic ve madde denetimleri, yerel HTTP güvenlik testleri ve çekirdek kapsam ölçümü eklendi.
 
 - DEV-010–DEV-012 kapsamında atomik SQLite analiz ve rapor kaydı, sekiz REST ucu, bütçe kontrollü LLM portu ve sürümlü metadata erişimi eklendi.

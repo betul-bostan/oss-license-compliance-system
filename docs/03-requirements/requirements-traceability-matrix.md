@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.10 |
+| Sürüm | 0.11 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-16 |
@@ -368,6 +368,16 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 | DEV-014 | AI-R-008–014, SEC-01–04, AC-025–031 | [Aday doğrulaması](../../backend/app/application/rag_context.py), [yayın ve geri alma](../../backend/tests/test_ai_publication.py), [kesinti ve rezervasyon](../../backend/tests/test_explanations.py). AC-031 bağımsız ölçüm bekliyor. |
 | DEV-015 | TP-01–08, NFR-009, AC-037/038, API-201–208 | [Koşu ve kapsam](../06-testing/README.md). NRM-001–026 ve CMP-001–013 test kimlikleri doğrulandı. AC-038 yerel ölçümü hedefi geçti. AC-037 tam kabul açık. |
 
+### Web arayüzü uygulama izleri — UI-001–UI-003
+
+| Görev | Tasarım ve gereksinim | Doğrulanan alt kapsam |
+|---|---|---|
+| UI-001 | ADR-002, MOD-001, DES-012, NFR-005, AC-032 | [Uygulama kabuğu](../../frontend/src/main.tsx), Türkçe gezinme, klavye odağı, mobil genişlik ve derleme |
+| UI-002 | API-202, FR-038, UC-008, AC-034 | [Panel](../../frontend/src/Dashboard.tsx), boş durum ve iki ayrı gerçek kaydın kimlik, zaman ve kapsamı |
+| UI-003 | API-201, FR-001–006, FR-034, AC-001–006, AC-032 | [Form](../../frontend/src/AnalysisForm.tsx), iki dosya ve yalnız manifest gönderimi, [alan ve istek testleri](../../frontend/tests/api.test.ts) |
+
+[Tarayıcı ve test kaydı](../../frontend/README.md). Tam kabul ve diğer ekranlar açık.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -422,3 +432,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.8 | 2026-12-15 | Bilgi tabanı, CMP vakaları ve kurum politikası test izleri eklendi. | DEV-007–DEV-009 |
 | 0.9 | 2026-12-15 | Analiz saklama, sağlayıcı portu ve RAG test izleri eklendi. | DEV-010–DEV-012 |
 | 0.10 | 2026-12-16 | Türkçe açıklama, güvenlik ve çekirdek kapsam kanıtları eklendi. | DEV-013–DEV-015 |
+| 0.11 | 2026-12-16 | Panel ve form uygulama izleri eklendi. | UI-001–UI-003 |
