@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.26 |
+| Sürüm | 0.2.27 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-16 |
 
 Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle desteklenen sonuçları kaydeder.
 
@@ -328,9 +328,15 @@ Başlangıçta 175 regresyon testi geçti. Grup sonunda uyarılar hata sayılara
 
 GPT-6 Luna model kimliği, Responses API desteği ve yayımlanan Standard tarife 15 Aralık 2026’da doğrulandı. Hesap erişimi, onaylı bütçe ve gerçek yanıt açık. ADR-003 koşullu ve canlı sağlayıcı kapalı. Tam kabul koşusu ve AI kalite ölçümleri bekliyor. [Çalıştırma ve tarife](../../backend/README.md#sağlayıcı-ve-kaynaklı-açıklama), [RTM](../03-requirements/requirements-traceability-matrix.md#uygulama-ve-birim-test-izleri--dev-010dev-012).
 
+## Geliştirme Grup 5
+
+DEV-010–DEV-012 teslimi 16 Aralık 2026’da paylaşılan sonuç raporu ve kullanıcının Swagger UI, sağlık kontrolü ve boş analiz geçmişi ekran görüntüleri üzerinden incelendi.
+
+DEV-013 sürümlü Türkçe açıklama üretimi, DEV-014 Pydantic doğrulaması ve kaynak güvenliği, DEV-015 yerel backend doğrulaması incelemeye hazır. 202 regresyon ile 16 yeni test geçti. 162 çekirdek testi %94,66 satır kapsamı sağladı. ADR-003 koşullu. Canlı AI kabulü, bağımsız kalite ölçümleri ve tam kabul koşusu açık. Aşama 06 kesin kabul bekliyor. [Test ve kapanış kaydı](../06-testing/README.md).
+
 ## Sonraki görev
 
-Geliştirme Grup 4 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Grup 5 incelemesini, canlı erişim ve bütçe kararını beklemek.
 
 ## Değişiklik geçmişi
 
@@ -364,3 +370,4 @@ Geliştirme Grup 4 kullanıcı incelemesini ve sonraki görev talimatını bekle
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
 | 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
 | 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |
+| 0.2.27 | 2026-12-16 | Grup 4 incelemesi, DEV-013–DEV-015 testleri ve açık kabul koşulları kaydedildi. |

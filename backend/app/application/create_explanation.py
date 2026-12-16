@@ -15,6 +15,8 @@ class ExplanationSnapshot:
     knowledge_version: str
     section_ids: tuple[str, ...]
     technical_counts: dict[str, int]
+    policy_counts: dict[str, int]
+    duties: tuple[tuple[str, str, str], ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +46,7 @@ def request_explanation(store: ExplanationStore, analysis_id: str, profile: Expl
         with store.snapshot(analysis_id) as (snapshot, reader):
             passages = retrieve_passages(reader, snapshot.knowledge_version, snapshot.section_ids)
             context, input_upper = prepare_request(
-                passages, snapshot.technical_counts, context_limit=profile.context_limit,
+                passages, snapshot.duties, snapshot.technical_counts, context_limit=profile.context_limit,
                 output_tokens=profile.output_tokens,
             )
     except ExplanationGate as error:
@@ -60,7 +62,17 @@ def request_explanation(store: ExplanationStore, analysis_id: str, profile: Expl
     citations = ()
     try:
         answer = profile.provider.explain(context)
-        payload, citations = validated_explanation(answer.candidate, passages)
+        # A provider call runs outside SQLite transactions. Recheck the pinned evidence before publishing.
+        with store.snapshot(analysis_id) as (current, reader):
+            try:
+                refreshed = retrieve_passages(reader, current.knowledge_version, current.section_ids)
+            except ExplanationGate as error:
+                raise ExplanationGate("SOURCE_INTEGRITY_FAILURE") from error
+            if current != snapshot or refreshed != passages:
+                raise ExplanationGate("SOURCE_INTEGRITY_FAILURE")
+        payload, citations = validated_explanation(
+            answer.candidate, passages, snapshot.duties, snapshot.technical_counts, snapshot.policy_counts,
+        )
         status, reason, actual = "SUCCEEDED", None, answer.actual_cost_micros
     except ProviderError as error:
         status = "REJECTED" if error.rejected else "UNAVAILABLE"

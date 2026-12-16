@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.26 |
+| Sürüm | 0.2.27 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-16 |
 
 ## Projenin tanımı ve amacı
 
@@ -121,6 +121,12 @@ DEV-007–DEV-009 teslimi 15 Aralık 2026’da paylaşılan sonuç raporu ve kod
 
 DEV-010–DEV-012 incelemeye hazır. Sekiz REST ucu, atomik SQLite kayıtları ve sürümlü geçmiş, bütçe rezervasyonlu sağlayıcı portu ve metadata tabanlı erişim eklendi. 27 yeni ve 175 önceki test geçti. Yeni analizler `kb-1.1.0` ve `compatibility-1.0.1` ile kaydedilir. Tarihî analizler kendi sürümlerine bağlıdır. Yapılandırılmış açıklama yalnız eksiksiz ve doğrulanmış kaynak pasajlarını yayımlar. Hesap erişimi, onaylı bütçe, canlı model yanıtı, nihai sınırlar ve geniş AI kalite ölçümü açık. ADR-003 koşullu. [Teslim ve doğrulama](progress-log.md#geliştirme-grup-4-teslimi).
 
+## Geliştirme Grup 5
+
+DEV-010–DEV-012 teslimi 16 Aralık 2026’da paylaşılan sonuç raporu ve kullanıcının Swagger UI, sağlık kontrolü ve boş analiz geçmişi ekran görüntüleri üzerinden incelendi.
+
+DEV-013 sürümlü Türkçe açıklama üretimi, DEV-014 Pydantic doğrulaması ve kaynak güvenliği, DEV-015 yerel backend doğrulaması incelemeye hazır. 202 regresyon ile 16 yeni test geçti. 162 çekirdek testi %94,66 satır kapsamı sağladı. ADR-003 koşullu. Canlı AI kabulü, bağımsız kalite ölçümleri ve tam kabul koşusu açık. Aşama 06 kesin kabul bekliyor. [Test ve kapanış kaydı](../06-testing/README.md).
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -144,7 +150,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-Geliştirme Grup 4 kullanıcı incelemesini ve sonraki görev talimatını beklemek.
+Grup 5 incelemesini, canlı erişim ve bütçe kararını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -188,3 +194,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.24 | 2026-12-15 | Geliştirme Grup 1 incelemesi, DEV-004–DEV-006 teslimi ve regresyon kanıtları kaydedildi. |
 | 0.2.25 | 2026-12-15 | Grup 2 rapor ve kod incelemesi, DEV-007–DEV-009 teslimi ve test kanıtları kaydedildi. |
 | 0.2.26 | 2026-12-15 | Grup 3 rapor ve kod incelemesi, DEV-010–DEV-012 teslimi ve test kanıtları kaydedildi. |
+| 0.2.27 | 2026-12-16 | Grup 4 incelemesi, DEV-013–DEV-015 testleri ve açık kabul koşulları kaydedildi. |

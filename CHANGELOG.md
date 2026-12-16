@@ -6,6 +6,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- DEV-013–DEV-015 kapsamında Türkçe açıklama seçenekleri, Pydantic ve madde denetimleri, yerel HTTP güvenlik testleri ve çekirdek kapsam ölçümü eklendi.
+
 - DEV-010–DEV-012 kapsamında atomik SQLite analiz ve rapor kaydı, sekiz REST ucu, bütçe kontrollü LLM portu ve sürümlü metadata erişimi eklendi.
 - DEV-007–DEV-009 için kaynaklı lisans bilgi tabanı, sürümlü teknik uyumluluk ve ayrı kurum politikası değerlendiricisi eklendi.
 - DEV-004–DEV-006 kapsamında tam sürüm npm Registry erişimi, SPDX v3.29.0 kataloğu ve SPDX 3.0.1 ayrıştırıcısı eklendi.

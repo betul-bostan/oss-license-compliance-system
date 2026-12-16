@@ -72,10 +72,18 @@ Oluşturma yanıtı HTTP 201 ve `Location` başlığı döndürür. Başlıktaki
 
 - `POST /api/v1/analyses/{analysisId}/explanations` gövdesiz açıklama denemesi açar. `GET /api/v1/analyses/{analysisId}/explanations/latest` son durumu döndürür. Sağlayıcı, anahtar ve bütçe yalnız sunucudan yapılandırılır. İsteğe yalnız doğrulanmış açık lisans pasajları ve teknik durum sayıları eklenir. [Yapılandırma alanları](.env.example).
 - Yeni analizlerde `kb-1.1.0` ve `compatibility-1.0.1` kullanılır. Yeni kural sürümünde birleşik ve dağıtılan MIT/Apache → GPLv3 örneklerinde dağıtım biçimi eksikse kaynak ve nesne kodu yolları koşullu kalır. Kurum değerlendirmesi bağımsızdır. Önceki bilgi tabanı sürümü tarihî kayıtlar için korunur.
-- 50 pasajın SPDX yayım kopyasındaki satır aralıkları ve SHA-256 değerleri doğrulandı. SPDX kimliği, belge sürümü ve madde anahtarı kullanılır. Gerekli çapraz referanslar eklenir. Kararlı madde kimliği ve metnin SHA-256 özeti denetlenir. Atıf kimliği geçerli olsa bile pasaj iddiayı desteklemiyorsa açıklama reddedilir. İlk uygulama tam kaynak alıntılarını doğrular. Genel serbest yorum ve Türkçe açıklama kalitesi için ölçüm bekliyor. [Güncel lisans verisi](app/infrastructure/knowledge_data/seed-rag.json), [önceki sürüm](app/infrastructure/knowledge_data/seed.json).
+- 50 pasajın SPDX yayım kopyasındaki satır aralıkları ve SHA-256 değerleri doğrulandı. SPDX kimliği, belge sürümü ve madde anahtarı kullanılır. Gerekli çapraz referanslar eklenir. Kararlı madde kimliği ve metnin SHA-256 özeti denetlenir. Atıf kimliği geçerli olsa bile pasaj iddiayı desteklemiyorsa açıklama reddedilir. Türkçe açıklamalar kaynak maddelerine bağlı kontrollü ifadelerle sınırlıdır. Bağımsız kalite ölçümü açık. [Güncel lisans verisi](app/infrastructure/knowledge_data/seed-rag.json), [önceki sürüm](app/infrastructure/knowledge_data/seed.json).
 - Geçerli bağlam ve bütçe olduğunda istekten önce rezervasyon alınır. Kesinti veya doğrulama hatasında temel rapor korunur. Yarım kalan deneme, ilgili çalışan sürecin durduğu doğrulandıktan sonra `retire_abandoned` ile sonlandırılabilir. Kesinleşmemiş masraf bütçe hesabında tutulur. Bağlam ve çıktı varsayılanları sırasıyla 24.000 ve 4.096 tokendır. Nihai kabul eşikleri açıktır. [Rezervasyon işlemleri](app/infrastructure/explanation_attempts.py).
 
 ```sh
 .venv/bin/python -m pytest -q -W error tests/test_analysis_api.py tests/test_explanations.py
 .venv/bin/python -m pytest -q -W error
 ```
+
+## Türkçe açıklama ve yayın doğrulaması
+
+`tr-1.0` istemi teknik durum sayılarını, doğrulanmış resmî pasajları ve her maddeye özel Türkçe ifade seçeneklerini taşır. Model sıralamayı ve ifadeyi seçer. Sunucu yükümlülük kodunu maddeyle karşılaştırır, ifa durumunu korur ve kurum kararını yerel kayıttan özetler. Teknik ve politika sayıları analiz genelindedir. Bilinmeyen kayıtlar için madde yorumu üretilmez. [İstem](app/application/llm_port.py), [doğrulayıcı](app/application/rag_context.py).
+
+Pydantic 2 kapalı şemayı denetler. Her kaynak tam bir kez işlenir. Önceki sağlayıcı biçimindeki eksiksiz alıntı aynı maddeye bağlı Türkçe ifadeye dönüştürülür. Kaynak sürümü, pasaj özeti ve karar verileri model çağrısından sonra yeniden okunur. Eksik veya ilgisiz atıf, ek talimat, desteklenmeyen iddia ve özet uyuşmazlığı yayını durdurur. Deneme, açıklama ve atıflar birlikte sonuçlandırılır. Yerel sınır 16 maddedir.
+
+Çekirdek ölçümü için yalnız geliştirme ortamına Apache-2.0 lisanslı coverage.py 7.10.7 eklendi. ARM64 wheel özeti geliştirme kilidindedir. Yerel HTTP testi geçici bir geri döngü portu ve geçici SQLite dosyası kullanır. [Ölçüm komutları ve sonuçlar](../docs/06-testing/README.md).

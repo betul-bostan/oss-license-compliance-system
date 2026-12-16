@@ -22,15 +22,23 @@ class SqliteExplanationStore:
     @contextmanager
     def snapshot(self, analysis_id: str) -> Iterator[tuple[ExplanationSnapshot, RagReader]]:
         with self.database.connect() as connection:
+            connection.execute("BEGIN")
             analysis = core_row(connection, analysis_id)
             rows = connection.execute(
-                """SELECT status,source_section_ids FROM compatibility_results JOIN dependencies
-                   ON dependencies.id=dependency_id WHERE analysis_id=? ORDER BY dependency_id""", (analysis_id,),
+                """SELECT c.status,c.source_section_ids,c.obligations,p.status AS policy
+                   FROM compatibility_results c JOIN policy_decisions p ON p.compatibility_result_id=c.id
+                   JOIN dependencies
+                   ON dependencies.id=dependency_id WHERE analysis_id=? ORDER BY node_key""", (analysis_id,),
             ).fetchall()
             ids = tuple(section_id for row in rows if row["status"] != "UNKNOWN"
                         for section_id in json.loads(row["source_section_ids"]))
             counts = dict(Counter(row["status"] for row in rows))
-            yield ExplanationSnapshot(analysis["knowledge_version"], ids, counts), SqliteKnowledgeReader(connection)
+            policies = dict(Counter(row["policy"] for row in rows))
+            duties = tuple(
+                (item["sectionId"], item["action"], item["fulfillmentStatus"])
+                for row in rows if row["status"] != "UNKNOWN" for item in json.loads(row["obligations"])
+            )
+            yield ExplanationSnapshot(analysis["knowledge_version"], ids, counts, policies, duties), SqliteKnowledgeReader(connection)
 
     def blocked(self, analysis_id: str, reason: str) -> dict:
         with self.database.connect() as connection:

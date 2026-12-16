@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.9 |
+| Sürüm | 0.10 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
-| Güncellenme tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-16 |
 
 ## Amaç
 
@@ -360,12 +360,20 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 175 regresyon ve 27 yeni test geçti. Kabul, canlı kullanım ve AI kalite ölçümleri bekliyor. [Koşu kaydı](../00-project-management/progress-log.md#geliştirme-grup-4-teslimi).
 
+### Uygulama ve test izleri — DEV-013–DEV-015
+
+| Görev | Kapsam | Kanıt |
+|---|---|---|
+| DEV-013 | FR-029–033, AI-R-001–007, API-206–208, AC-020–024 | [Türkçe açıklama akışı](../../backend/app/application/create_explanation.py) ve [yerel HTTP testi](../../backend/tests/test_ai_publication.py). AC-021 canlı doğrulama bekliyor. |
+| DEV-014 | AI-R-008–014, SEC-01–04, AC-025–031 | [Aday doğrulaması](../../backend/app/application/rag_context.py), [yayın ve geri alma](../../backend/tests/test_ai_publication.py), [kesinti ve rezervasyon](../../backend/tests/test_explanations.py). AC-031 bağımsız ölçüm bekliyor. |
+| DEV-015 | TP-01–08, NFR-009, AC-037/038, API-201–208 | [Koşu ve kapsam](../06-testing/README.md). NRM-001–026 ve CMP-001–013 test kimlikleri doğrulandı. AC-038 yerel ölçümü hedefi geçti. AC-037 tam kabul açık. |
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
 |---|---|---|
 | Gereksinim ve AC → tasarım bileşeni, arayüz, karar ve sürüm | Tasarım | DES-001–DES-013 mimari, veri/API, algoritma, AI güvenliği, arayüz ve test planı ilişkileri işlendi. Taban çizgisi kullanıcı incelemesine hazır. |
-| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-012 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
+| Gereksinim ve AC → uygulama modülü, değişiklik ve commit | Uygulama | DEV-001–DEV-015 için yukarıdaki alt kapsam kayıtlı. Diğer uygulama izleri beklemede. |
 | AC → test vakası, veri/ortam sürümü ve koşu kimliği | Test hazırlığı ve yürütüm | Test aileleri ve kritik vaka taslakları DES-013’te. Ayrıntılı vakalar, veri/ortam sürümü ve koşu kimliği beklemede. |
 | AC → geçme/kalma/engelli durumu, kanıt, tarih ve inceleyen | Test ve kabul | Beklemede |
 
@@ -413,3 +421,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.7 | 2026-12-15 | Registry erişimi, SPDX normalizasyonu, ayrıştırıcı ve regresyon izleri eklendi. | DEV-004–DEV-006 |
 | 0.8 | 2026-12-15 | Bilgi tabanı, CMP vakaları ve kurum politikası test izleri eklendi. | DEV-007–DEV-009 |
 | 0.9 | 2026-12-15 | Analiz saklama, sağlayıcı portu ve RAG test izleri eklendi. | DEV-010–DEV-012 |
+| 0.10 | 2026-12-16 | Türkçe açıklama, güvenlik ve çekirdek kapsam kanıtları eklendi. | DEV-013–DEV-015 |

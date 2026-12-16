@@ -4,11 +4,12 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from hashlib import sha256
 import json
-import re
 from typing import Protocol
 from uuid import UUID
 
-from app.application.llm_port import INSTRUCTIONS, OUTPUT_SCHEMA, ExplanationRequest
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from app.application.llm_port import PROMPT_VERSION, INSTRUCTIONS, OUTPUT_SCHEMA, ExplanationRequest
 from app.domain.knowledge import KnowledgeError, Section, SectionKey
 from app.domain.input_limits import InputLimits
 from app.domain.npm_inputs import InputError, read_json_object
@@ -67,14 +68,77 @@ def retrieve_passages(reader: RagReader, version: str, ids: Iterable[str]) -> tu
     return tuple(found.values())
 
 
-def prepare_request(passages: tuple[Passage, ...], counts: Mapping[str, int], *,
+DutyFacts = tuple[tuple[str, str, str], ...]
+ACTIONS = {
+    "KEEP_MIT_NOTICE": "MIT telif ve izin bildirimlerini koruma",
+    "KEEP_APACHE_TERMS": "Apache lisans metnini ve gerekli bildirimleri sağlama",
+    "KEEP_APACHE_NOTICE": "varsa ilgili NOTICE atıflarını koruma",
+    "KEEP_GPL_TERMS": "birleşik çalışmada GPL koşullarını koruma",
+    "KEEP_GPL_NOTICES": "GPL bildirimlerini koruma",
+    "PROVIDE_GPL_SOURCE": "nesne kodu dağıtımında karşılık gelen kaynak kodunu sağlama",
+    "KEEP_LGPL_NOTICES": "LGPL bildirimlerini koruma",
+    "PROVIDE_RELINK_MATERIAL": "yeniden bağlama için gereken malzemeleri sağlama",
+    "PRESERVE_REPLACEABLE_LIBRARY": "kütüphanenin değiştirilebilirliğini koruma",
+    "PROVIDE_INSTALLATION_INFORMATION": "gerektiğinde kurulum bilgilerini sağlama",
+    "KEEP_MPL_SOURCE": "kapsanan kaynak dosyalarında MPL koşullarını koruma",
+    "PROVIDE_MPL_SOURCE_ACCESS": "MPL kapsamındaki kaynak koduna erişim sağlama",
+    "PRESERVE_MPL_RECIPIENT_CHOICE": "alıcının lisans seçimini koruma",
+    "OFFER_AGPL_NETWORK_SOURCE": "ağ üzerinden etkileşenlere kaynak kodunu sunma",
+}
+FULFILLMENT = {"UNVERIFIED": "ifa doğrulanmadı", "VERIFIED": "ifa doğrulandı",
+               "NOT_FULFILLED": "ifa eksik"}
+
+
+def claim_choices(passages: tuple[Passage, ...], duties: DutyFacts) -> dict[str, list[str]]:
+    sections = {part.section.section_id: part for part in passages}
+    notes = {key: [] for key in sections}
+    for key, action, state in dict.fromkeys(duties):
+        if (key not in sections or action not in sections[key].section.obligations
+                or action not in ACTIONS or state not in FULFILLMENT):
+            raise ExplanationGate("UNSUPPORTED_CLAIM")
+        notes[key].append(f"{ACTIONS[action]} koşulu için {FULFILLMENT[state]}.")
+    choices = {}
+    for key, part in sections.items():
+        label = f"{part.key.spdx_id} ({part.key.section_key})"
+        detail = " ".join(notes[key])
+        if not detail:
+            detail = "kapsam ve koşullar değerlendirmeye alındı."
+        choices[key] = [f"{label} için {detail}", f"{label} kapsamında {detail}"]
+    return choices
+
+
+def decision_summary(technical: Mapping[str, int], policies: Mapping[str, int]) -> str:
+    labels = {"CONDITIONAL": "koşullu", "COMPATIBLE": "uyumlu", "INCOMPATIBLE": "uyumsuz", "UNKNOWN": "belirsiz",
+              "ALLOW": "izin", "DENY": "ret", "REVIEW": "inceleme"}
+    def describe(counts: Mapping[str, int]) -> str:
+        return ", ".join(f"{counts[key]} {label} ({key})" for key, label in labels.items() if counts.get(key))
+    parts = [f"Teknik değerlendirmede {describe(technical)} sonucu kaydedildi.",
+             f"Kurum politikası {describe(policies)} kararı verdi."]
+    if technical.get("CONDITIONAL"):
+        parts.append("Geçerli koşullar karşılanmadan uyumluluk kesinleşmez.")
+    if technical.get("INCOMPATIBLE"):
+        parts.append("İncelenen kullanımda lisans koşulları birlikte karşılanamıyor.")
+    if policies.get("REVIEW"):
+        parts.append("İnceleme gereken kayıtlar için koşulları ve yerine getirme kanıtlarını kontrol edin.")
+    if policies.get("DENY"):
+        parts.append("Kurumun engellediği kayıtlar için rapordaki politika gerekçesini inceleyin.")
+    if technical.get("UNKNOWN"):
+        parts.append("Belirsiz kayıtlarda kesin bir lisans sonucu çıkarılamadı.")
+    return " ".join(parts)
+
+
+def prepare_request(passages: tuple[Passage, ...], duties: DutyFacts, counts: Mapping[str, int], *,
                     context_limit: int, output_tokens: int) -> tuple[ExplanationRequest, int]:
+    if len(passages) > 16:
+        raise ExplanationGate("CONTEXT_LIMIT")
+    choices = claim_choices(passages, duties)
     data = json.dumps({
+        "promptVersion": PROMPT_VERSION,
         "technicalCounts": {status: counts.get(status, 0) for status in TECHNICAL_STATES},
         "sources": [
             {"sectionId": part.section.section_id, "spdxId": part.key.spdx_id,
              "documentVersion": part.key.document_version, "sectionKey": part.key.section_key,
-             "passage": part.section.passage} for part in passages
+             "passage": part.section.passage, "choices": choices[part.section.section_id]} for part in passages
         ],
     }, ensure_ascii=False, separators=(",", ":"))
     # UTF-8 bytes are a conservative bound for the text tokens, with room for the protocol envelope.
@@ -84,48 +148,58 @@ def prepare_request(passages: tuple[Passage, ...], counts: Mapping[str, int], *,
     return ExplanationRequest(data, output_tokens), upper
 
 
-def validated_explanation(candidate: str, passages: tuple[Passage, ...]) -> tuple[dict, tuple[tuple[int, str], ...]]:
+class Claim(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
+    text: str = Field(min_length=1)
+    sectionIds: list[str] = Field(min_length=1, max_length=16)
+
+
+class Candidate(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
+    text: str = Field(min_length=1)
+    claims: list[Claim] = Field(min_length=1, max_length=16)
+
+
+def validated_explanation(candidate: str, passages: tuple[Passage, ...], duties: DutyFacts,
+                          technical: Mapping[str, int], policies: Mapping[str, int]) -> tuple[dict, tuple[tuple[int, str], ...]]:
     try:
-        body = read_json_object(candidate.encode(), InputLimits(max_bytes=MAX_CANDIDATE_BYTES, max_depth=8))
-    except (InputError, UnicodeError) as error:
+        raw = read_json_object(candidate.encode(), InputLimits(max_bytes=MAX_CANDIDATE_BYTES, max_depth=8))
+        body = Candidate.model_validate(raw)
+    except (InputError, UnicodeError, ValidationError) as error:
         raise ExplanationGate("INVALID_OUTPUT_SCHEMA") from error
-    claims = body.get("claims")
-    if set(body) != {"text", "claims"} or not isinstance(body["text"], str) or not isinstance(claims, list) or not 1 <= len(claims) <= 16:
-        raise ExplanationGate("INVALID_OUTPUT_SCHEMA")
+
     allowed = {item.section.section_id: item for item in passages}
+    choices = claim_choices(passages, duties)
     validated = []
     rows = []
-    for index, claim in enumerate(claims):
-        if not isinstance(claim, dict) or set(claim) != {"text", "sectionIds"}:
-            raise ExplanationGate("INVALID_OUTPUT_SCHEMA")
-        text, ids = claim["text"], claim["sectionIds"]
-        if not isinstance(text, str) or not text.strip() or not isinstance(ids, list) or not ids:
-            raise ExplanationGate("INVALID_OUTPUT_SCHEMA")
-        if not all(isinstance(value, str) for value in ids) or len(set(ids)) != len(ids):
-            raise ExplanationGate("INVALID_OUTPUT_SCHEMA")
-        citations = []
-        for section_id in ids:
+    seen = set()
+    for index, claim in enumerate(body.claims):
+        for key in claim.sectionIds:
             try:
-                if str(UUID(section_id)) != section_id:
+                if str(UUID(key)) != key or key not in allowed:
                     raise ValueError
             except ValueError as error:
                 raise ExplanationGate("INVALID_CITATION") from error
-            part = allowed.get(section_id)
-            if part is None:
-                raise ExplanationGate("INVALID_CITATION")
-            # Only complete, reviewed source extracts qualify. A cited ID alone is not support.
-            if re.sub(r"\s+", " ", text.strip()) != re.sub(r"\s+", " ", part.section.passage.strip()):
-                raise ExplanationGate("UNSUPPORTED_CLAIM")
-            citations.append({
-                "sectionId": section_id, "spdxId": part.key.spdx_id, "documentVersion": part.key.document_version,
-                "sectionKey": part.key.section_key, "officialUrl": part.section.official_url,
-            })
-            rows.append((index, section_id))
-        validated.append({"text": allowed[ids[0]].section.passage, "citations": citations})
-    quoted_ids = {section_id for _, section_id in rows}
-    if any(target not in quoted_ids for section_id in quoted_ids
-           for _, target in allowed[section_id].section.cross_refs):
+        if len(claim.sectionIds) != 1 or claim.sectionIds[0] in seen:
+            raise ExplanationGate("UNSUPPORTED_CLAIM")
+        key = claim.sectionIds[0]
+        part = allowed[key]
+        seen.add(key)
+        if claim.text in choices[key]:
+            text = claim.text
+        elif claim.text == part.section.passage.strip():
+            # Map verified verbatim responses from the original port to the same Turkish rendering.
+            text = choices[key][0]
+        else:
+            raise ExplanationGate("UNSUPPORTED_CLAIM")
+        citation = {
+            "sectionId": key, "spdxId": part.key.spdx_id, "documentVersion": part.key.document_version,
+            "sectionKey": part.key.section_key, "officialUrl": part.section.official_url,
+        }
+        validated.append({"text": text, "citations": [citation]})
+        rows.append((index, key))
+    if seen != allowed.keys():
         raise ExplanationGate("UNSUPPORTED_CLAIM")
-    if body["text"] != "\n".join(claim["text"] for claim in claims):
+    if body.text != "\n".join(claim.text for claim in body.claims):
         raise ExplanationGate("DECISION_MISMATCH")
-    return {"text": "Doğrulanmış lisans maddelerinden alıntılar.", "claims": validated}, tuple(rows)
+    return {"text": decision_summary(technical, policies), "claims": validated}, tuple(rows)
