@@ -15,12 +15,20 @@ export type RecordItem = {
   completeness: 'AVAILABLE' | 'PARTIAL' | 'CONFLICT'
 }
 
-export async function recent(signal: AbortSignal): Promise<RecordItem[]> {
-  const response = await fetch(analyses + '?limit=5', { signal })
+export type HistoryPage = {items: RecordItem[], nextCursor: string | null}
+
+export async function historyPage(signal: AbortSignal, cursor?: string, limit = 10): Promise<HistoryPage> {
+  const query = new URLSearchParams({limit: String(limit)})
+  if (cursor) query.set('cursor', cursor)
+  const response = await fetch(analyses + '?' + query, { signal })
   if (!response.ok) throw new Error()
   const page = await response.json()
   if (!Array.isArray(page.items)) throw new Error()
-  return page.items
+  return page
+}
+
+export async function recent(signal: AbortSignal): Promise<RecordItem[]> {
+  return (await historyPage(signal, undefined, 5)).items
 }
 
 export function createPayload(form: FormData) {

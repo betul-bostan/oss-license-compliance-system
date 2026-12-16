@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.12 |
+| Sürüm | 0.13 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-16 |
@@ -388,6 +388,16 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 [Dokuz yeni test](../../frontend/tests/analysis.test.ts) ve [tarayıcı kapsamı](../../frontend/README.md#analiz-ayrıntıları) arayüz alt kapsamını doğrular. Tam kabul açık.
 
+### Web arayüzü uygulama izleri — UI-007–UI-009
+
+| Görev | İlişki | Arayüz kanıtı |
+|---|---|---|
+| UI-007 | UC-005/006, FR-029–033/035, AC-020/024/030/032, API-206/207 | [Son deneme ve atıflar](../../frontend/src/Explanation.tsx), [yayın denetimi](../../frontend/src/explanationApi.ts). AC-021 canlı kabulü açık. |
+| UI-008 | UC-007, FR-036, AC-033, API-208 | [Kayıtlı rapor](../../frontend/src/Report.tsx), kesintide erişim |
+| UI-009 | UC-008, FR-037–039, AC-034/035, API-202/203 | [Geçmiş](../../frontend/src/History.tsx), imleç ve kayıt açma |
+
+[İstemci testleri](../../frontend/tests/screens.test.ts) ve [tarayıcı kontrolleri](../../frontend/README.md#açıklama-rapor-ve-geçmiş) kısmi doğrulama sağlar. Tam kabul koşusu açıktır.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -444,3 +454,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.10 | 2026-12-16 | Türkçe açıklama, güvenlik ve çekirdek kapsam kanıtları eklendi. | DEV-013–DEV-015 |
 | 0.11 | 2026-12-16 | Panel ve form uygulama izleri eklendi. | UI-001–UI-003 |
 | 0.12 | 2026-12-16 | Özet, bağımlılık ve politika arayüz izleri eklendi. | UI-004–UI-006 |
+| 0.13 | 2026-12-16 | Açıklama, rapor ve geçmiş izleri eklendi. | UI-007–UI-009 |

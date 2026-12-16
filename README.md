@@ -22,7 +22,7 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 
 ## Mevcut aşama
 
-Aşama 05 tasarım taban çizgisi v0.1 belge düzeyinde onaylandı. Aşama 06’da SQLite geçmişi ve raporlar, sürümlü lisans kararları ve Türkçe açıklama akışı yerel sahte sağlayıcıyla doğrulandı. Aşama 06 koşullu geliştirme kabulü aldı. Aşama 07 [kontrol paneli, yükleme ve analiz ayrıntıları](frontend/README.md) incelemeye hazır. Canlı AI kabulü açık. [Tasarım](docs/05-design/system-design-baseline.md), [çalıştırma rehberi](backend/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#aşama-07-uygulama-planı).
+Aşama 05 tasarım taban çizgisi v0.1 belge düzeyinde onaylandı. Aşama 06’da SQLite geçmişi ve raporlar, sürümlü lisans kararları ve Türkçe açıklama akışı yerel sahte sağlayıcıyla doğrulandı. Aşama 06 koşullu geliştirme kabulü aldı. Aşama 07 [kontrol paneli, yükleme, analiz ayrıntıları, AI açıklaması, rapor ve geçmiş](frontend/README.md) incelemeye hazır. Canlı AI kabulü açık. [Tasarım](docs/05-design/system-design-baseline.md), [çalıştırma rehberi](backend/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#aşama-07-uygulama-planı).
 
 Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 

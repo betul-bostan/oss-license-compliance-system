@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.29 |
+| Sürüm | 0.2.30 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-16 |
 
@@ -139,6 +139,12 @@ UI-001–UI-003 teslimi paylaşılan sonuç raporu üzerinden incelendi. Kullan�
 
 UI-004–UI-006 incelemeye hazır. API-203–205 ile özet, bağımlılık kanıtı ve ayrı kurum kararı gösteriliyor. 218 backend ve 15 frontend testi geçti. Üst menü 320, 390 ve 1280 pikselde kontrol edildi. [Tarayıcı kanıtları ve sınırlılıklar](../../frontend/README.md#analiz-ayrıntıları).
 
+## Arayüz Grup 3
+
+UI-004–UI-006 teslimi paylaşılan sonuç raporu üzerinden incelendi. Bu gruba ait yeni kullanıcı ekran görüntüsü veya manuel test sonucu iletilmedi.
+
+UI-007–UI-009 incelemeye hazır. 218 backend ve 25 frontend testi, tip kontrolü ve üretim derlemesi geçti. Sağlayıcı kapalıyken rapor erişimi sürdü. [Doğrulama ve sınırlar](../../frontend/README.md#açıklama-rapor-ve-geçmiş). ADR-003 koşullu, canlı AI kabulü açık. UI-010 başlatılmadı.
+
 ## Henüz kesinleşmemiş kararlar
 
 - Desteklenecek ilk lisans ve kural kümesi ile ayrıntılı kabul ölçütleri
@@ -162,7 +168,7 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 
 ## Sonraki görev
 
-UI-004–UI-006 incelemesini ve sonraki görev talimatını beklemek.
+UI-007–UI-009 incelemesini ve sonraki görev talimatını beklemek.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -209,3 +215,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.27 | 2026-12-16 | Grup 4 incelemesi, DEV-013–DEV-015 testleri ve açık kabul koşulları kaydedildi. |
 | 0.2.28 | 2026-12-16 | Aşama 06 koşullu geliştirme kabulü, Aşama 07 başlangıcı ve UI-001–UI-003 teslimi kaydedildi. |
 | 0.2.29 | 2026-12-16 | İlk arayüz grubu incelemesi, UI-004–UI-010 planı ve UI-004–UI-006 teslimi kaydedildi. |
+| 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |

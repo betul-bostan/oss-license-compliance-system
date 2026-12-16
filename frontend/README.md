@@ -1,6 +1,6 @@
 # Lisans Analizi web istemcisi
 
-UI-GDE-001 · 0.2 · 16 Aralık 2026
+UI-GDE-001 · 0.3 · 16 Aralık 2026
 
 ## Yerel çalıştırma
 
@@ -58,3 +58,11 @@ Panelde **Aç** bağlantısı veya başarılı yükleme `/analiz/{analysisId}` g
 **Bağımlılıklar ve Lisanslar** bölümünde paketi Enter ile açın. API-204 üzerinden gelen beyanlar, kilitli sürüm, kanıt, yükümlülük ve ifa bilgileri ayrı gösterilir. **Kurum Politikası** API-205 kararlarını API-204 paketleriyle bağımlılık kimliği üzerinden eşleştirir. İki listenin sırası bağımlılık kimliğine dayanır. Her uç kendi imlecini kullanır. Eşleşme yoksa hata gösterilir. Kaynak bağlantıları kayıtlı HTTPS adreslerinden gelir.
 
 16 Aralık 2026’da 218 backend ve 15 frontend testi, TypeScript kontrolü ve üretim derlemesi geçti. Tarayıcıda istemcinin gerçek npm dosyalarıyla GPL-3.0-only hedefli birleşik dağıtım senaryosu denendi. Yükleme sonrası yönlendirme, OPTIONAL_PEER_ABSENT gerekçesi, ikinci sayfa, klavye odağı, MIT ve GPL maddeleri, koşullu teknik sonuç ve REVIEW kararı doğrulandı. Sayfa başında 320, 390 ve 1280 pikselde üst menüde kırpılma gözlenmedi. ALLOW ve DENY etiketleri birim testinde doğrulandı. Tarayıcıda bu iki karar ve çelişkili kanıt örneği görülmedi. Canlı AI çağrısı yapılmadı.
+
+## Açıklama, rapor ve geçmiş
+
+1. [Analiz geçmişinde](http://127.0.0.1:5173/gecmis) proje, tarih, kimlik ve kapsamı kontrol edin. UI-009, API-202’den onar kayıt ister. Sonraki sayfa sunucunun imlecini kullanır. Önceki sayfa için imleçler bellekte tutulur. Boş liste, bağlantı hatası ve açılan kaydın bulunamaması ayrı gösterilir.
+2. **Aç** ile bir kayda girin. UI-007, **AI Açıklaması** açıldığında API-207’den son denemeyi okur. Yalnız kullanıcı isteği API-206’ya gövdesiz POST gönderir. Bekleyen denemede üç saniyede bir durum okunur. Çakışma veya bağlantı kaybında POST tekrarlanmaz. Önceki deneme yeni sonuç sayılmaz. Sunucunun doğruladığı başarılı açıklama için analiz kimliği, iddia ve atıf alanları ile izinli HTTPS kaynak adresleri denetlenir. İddianın maddeyle uyumunu backend doğrular.
+3. **Rapora git** ile UI-008’i açın. API-208 kayıtlı kapsamı, eksikleri, sürümleri ve AI durumunu sağlar. Lisans kanıtları, teknik uyumluluk ve kurum kararları ayrı başlıklarda Enter ile açılır. Rapor yeni bir AI isteği oluşturmaz.
+
+16 Aralık 2026’da 218 backend ve 25 frontend testi geçti. [On yeni test](tests/screens.test.ts) yayın denetimini, kesinti sırasında rapor okumayı, istek tekrarını, imleci ve hata ayrımını kapsar. Tip kontrolü ve üretim derlemesi geçti. Yerel tarayıcıda üç kayıtla geçmiş, klavye ile açma, sağlayıcı kapalıyken NOT_REQUESTED → BLOCKED geçişi, rapor ve 404 sonrası dönüş doğrulandı. 390 pikselde üç rapor bölümü açıldığında yatay taşma görülmedi. Geçmiş imlecinin iletimi ve UNAVAILABLE durumu test yanıtlarıyla sınandı. Canlı model, fiziksel mobil cihaz ve ekran okuyucu sınanmadı.

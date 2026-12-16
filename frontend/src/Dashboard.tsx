@@ -1,6 +1,5 @@
-import { analysisPath } from './analysis'
+import { AnalysisList } from './History'
 import { useEffect, useState } from 'react'
-import { Scope } from './Scope'
 import { recent, type RecordItem } from './api'
 import { Icon } from './Icon'
 
@@ -30,16 +29,7 @@ function RecentAnalyses() {
           <b>Henüz analiz yok</b>
           <p>İlk analizinizi başlattığınızda sonuçlar burada görünecek.</p>
         </div> :
-        <ul>{items.map(item => <li className="row" key={item.analysisId}>
-          <Icon name="file" />
-          <div className="min-w-0 wrap-anywhere"><strong>{item.rootName || 'İsimsiz proje'}</strong>
-            <div className="font-mono text-xs text-slate-500">{item.analysisId}</div></div>
-          <Scope item={item} />
-          <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString('tr-TR', {
-            dateStyle: 'medium', timeStyle: 'short',
-          })}</time>
-          <a className="open-link" href={analysisPath(item.analysisId)} aria-label={`Analizi aç ${item.analysisId}`}>Aç <Icon name="arrow" size={16} /></a>
-        </li>)}</ul>}
+        <AnalysisList items={items} />}
     </div>
   </section>
 }

@@ -82,7 +82,7 @@ export function analysisPath(id: string) {
   return '/analiz/' + encodeURIComponent(id)
 }
 
-async function read<T>(id: string, suffix: string, signal: AbortSignal): Promise<T> {
+export async function read<T>(id: string, suffix: string, signal: AbortSignal): Promise<T> {
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)) throw new Error('Analiz kimliği geçersiz.')
   const response = await fetch('/api/v1/analyses/' + id + suffix, {signal})
   if (response.status === 404) throw new Error('Analiz bulunamadı.')

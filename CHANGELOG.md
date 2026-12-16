@@ -6,6 +6,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- UI-007–UI-009 ile doğrulanmış AI açıklaması ve kaynakları, sağlayıcıdan bağımsız rapor görünümü ve imleçli analiz geçmişi eklendi.
+
 - UI-004–UI-006 kapsamında analiz özeti, kısmi kayıt nedenleri, bağımlılık ve lisans kanıtları ile kurum politikası görünümü eklendi.
 
 - UI-001–UI-003 ile Türkçe kontrol paneli, son analizler, npm dosya ve kullanım bağlamı formu, REST bağlantısı ve frontend testleri eklendi.

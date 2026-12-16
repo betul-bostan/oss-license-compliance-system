@@ -48,7 +48,6 @@ function Sources({dependency, policy}: {dependency: Dependency, policy?: Policy}
 }
 
 function Evidence({item}: {item: Dependency}) {
-  const result = item.technicalResult
   return <>
     <h3>Lisans kanıtı</h3>
     {!item.evidence.length && <p>Lisans kanıtı eksik.</p>}
@@ -57,6 +56,12 @@ function Evidence({item}: {item: Dependency}) {
       <p>Beyan · {entry.rawDeclaration ?? 'Mevcut değil'} — SPDX · {entry.normalizedExpression ?? 'Doğrulanmadı'}</p>
       <p>{evidenceLabels[entry.status]} {entry.reasonCode}</p>
     </div>)}
+  </>
+}
+
+function Technical({item}: {item: Dependency}) {
+  const result = item.technicalResult
+  return <>
     <h3>Teknik uyumluluk · {technicalLabels[result.status]}</h3>
     <p>{result.rationale}</p>
     <p>Kural kümesi · {result.ruleSetVersion}</p>
@@ -72,7 +77,9 @@ function Evidence({item}: {item: Dependency}) {
   </>
 }
 
-function PackageRow({item, policy, conflict}: {item: Dependency, policy?: Policy, conflict: boolean}) {
+export function PackageRow({item, policy, conflict, view}: {
+  item: Dependency, policy?: Policy, conflict: boolean, view?: 'evidence' | 'technical'
+}) {
   const tech = item.technicalResult.status
   return <details className="package">
     <summary>
@@ -80,7 +87,7 @@ function PackageRow({item, policy, conflict}: {item: Dependency, policy?: Policy
       <span>{roles[item.role]}<small>Kilitli · {item.resolvedVersion ?? 'Doğrulanmadı'}</small></span>
       {!policy && <span>Beyan · {declaredVersions(item)}<small>{item.evidence.map(e =>
         e.normalizedExpression ?? evidenceLabels[e.status]).join(' / ') || 'Lisans kanıtı eksik'}</small></span>}
-      <span>Teknik uyumluluk{conflict && <small className="scope CONFLICT">Çelişkili kanıt</small>}<small className={'scope ' + tech}>{technicalLabels[tech]}</small></span>
+      {view !== 'evidence' && <span>Teknik uyumluluk{conflict && <small className="scope CONFLICT">Çelişkili kanıt</small>}<small className={'scope ' + tech}>{technicalLabels[tech]}</small></span>}
       {policy && <span>Kurum kararı<small className={'scope ' + policy.status}>{policyLabels[policy.status]}</small></span>}
     </summary>
     <div className="package-body">
@@ -91,7 +98,10 @@ function PackageRow({item, policy, conflict}: {item: Dependency, policy?: Policy
         <p>Politika sürümü · {policy.policyVersion}</p>
         <p>Kurallar · {policy.ruleIds.join(', ') || 'Kural kimliği bildirilmedi'}</p>
         <Sources dependency={item} policy={policy} />
-      </> : <Evidence item={item} />}
+      </> : <>
+        {view !== 'technical' && <Evidence item={item} />}
+        {view !== 'evidence' && <Technical item={item} />}
+      </>}
     </div>
   </details>
 }
