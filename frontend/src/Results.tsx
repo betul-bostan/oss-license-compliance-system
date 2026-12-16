@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   declaredVersions, evidenceLabels, getRows, policyLabels, technicalLabels,
   type Analysis, type Cursors, type Dependency, type Policy,
@@ -107,6 +107,7 @@ export function PackageRow({item, policy, conflict, view}: {
 }
 
 export function Results({analysis, withPolicy}: {analysis: Analysis, withPolicy: boolean}) {
+  const heading = useRef<HTMLHeadingElement>(null)
   const [pages, setPages] = useState<Cursors[]>([{}])
   const [result, setResult] = useState<Awaited<ReturnType<typeof getRows>>>()
   const [error, setError] = useState('')
@@ -119,6 +120,7 @@ export function Results({analysis, withPolicy}: {analysis: Analysis, withPolicy:
   }, [analysis.analysisId, pages, withPolicy])
 
   function changePage(next: Cursors[]) {
+    heading.current?.focus()
     setError('')
     setResult(undefined)
     setPages(next)
@@ -127,7 +129,7 @@ export function Results({analysis, withPolicy}: {analysis: Analysis, withPolicy:
   const conflicts = new Set(analysis.diagnostics.filter(row => row.code === 'LICENSE_EVIDENCE_CONFLICT')
     .map(row => row.dependencyId))
   return <section className="panel">
-    <h2 className="section-title">{withPolicy ? 'Kurum politikası ve riskler' : 'Bağımlılıklar ve lisanslar'}</h2>
+    <h2 ref={heading} tabIndex={-1} className="section-title">{withPolicy ? 'Kurum politikası ve riskler' : 'Bağımlılıklar ve lisanslar'}</h2>
     {error ? <div className="empty" role="alert">{error}
       <button className="source" onClick={() => changePage([...pages])}>Yeniden dene</button></div> :
       !result ? <p className="empty" role="status">Kayıtlar yükleniyor…</p> :

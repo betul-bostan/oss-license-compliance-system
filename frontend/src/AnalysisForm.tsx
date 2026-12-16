@@ -20,8 +20,11 @@ function FileField({ name, issue }: {name: keyof typeof fileNames, issue?: Issue
     </label>
     {file && <button type="button" className="mt-2 text-blue-700" onClick={event => {
       const input = event.currentTarget.form?.elements.namedItem(name)
-      if (input instanceof HTMLInputElement) input.value = ''
-      setFile('')
+      if (input instanceof HTMLInputElement) {
+        input.value = ''
+        input.dispatchEvent(new Event('change', { bubbles: true }))
+        input.focus()
+      }
     }}>Seçimi kaldır</button>}
     {error && <p className="error" role="alert" id="issue">{issue.message}</p>}
   </div>

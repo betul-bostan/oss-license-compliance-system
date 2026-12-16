@@ -63,3 +63,13 @@ test('transport failures are distinct from empty history and successful submissi
   assert.equal((await submit(new FormData())).record, undefined)
   assert.equal(new Set([400, 413, 415, 422, 500].map(errorMessage)).size, 5)
 })
+
+test('invalid manifest response directs focus to the file without opening an analysis', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    error: {files: [{file: 'MANIFEST', status: 'INVALID'}]},
+  }, {status: 422}))
+  const result = await submit(new FormData())
+  assert.equal(result.field, 'manifest')
+  assert.match(result.message!, /package\.json içeriği geçersiz/)
+  assert.equal(result.record, undefined)
+})

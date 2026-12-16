@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { historyPage, type HistoryPage, type RecordItem } from './api'
 import { analysisPath } from './analysis'
 import { Icon } from './Icon'
@@ -18,6 +18,7 @@ export function AnalysisList({items}: {items: RecordItem[]}) {
 }
 
 export function History() {
+  const heading = useRef<HTMLHeadingElement>(null)
   const [trail, setTrail] = useState<string[]>([])
   const [page, setPage] = useState<HistoryPage | null>()
   useEffect(() => {
@@ -31,12 +32,13 @@ export function History() {
   }, [trail])
 
   function load(next: string[]) {
+    heading.current?.focus()
     setPage(undefined)
     setTrail(next)
   }
 
   return <section className="panel">
-    <div className="section-title"><Icon name="clock" /><h2>Kayıtlı analizler</h2>
+    <div className="section-title"><Icon name="clock" /><h2 ref={heading} tabIndex={-1}>Kayıtlı analizler</h2>
       <a className="refresh" href="/analiz/yeni"><Icon name="plus" size={16} />Yeni analiz</a>
     </div>
     {page === undefined ? <p className="empty" role="status">Geçmiş yükleniyor…</p> :

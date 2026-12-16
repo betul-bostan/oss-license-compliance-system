@@ -92,3 +92,29 @@ test('a failed request cannot claim a previous success or a missing attempt', as
   last = {...verified, status:'NOT_REQUESTED', attemptId:null, explanation:null}
   await assert.rejects(requestExplanation(id, signal))
 })
+
+test('history advances with the returned cursor and reopens the first page without it', async t => {
+  const ids = Array.from({length: 12}, (_, i) => ({analysisId: String(i)}))
+  const cursor = 'next+/='
+  const calls: (string | null)[] = []
+  t.mock.method(globalThis, 'fetch', async path => {
+    const params = new URL(path, 'http://localhost').searchParams
+    assert.equal(params.get('limit'), '10')
+    calls.push(params.get('cursor'))
+    return Response.json(params.get('cursor') === cursor
+      ? {items: ids.slice(10), nextCursor: null}
+      : {items: ids.slice(0, 10), nextCursor: cursor})
+  })
+  const first = await historyPage(signal)
+  const second = await historyPage(signal, first.nextCursor!)
+  assert.deepEqual([...first.items, ...second.items], ids)
+  assert.equal(second.nextCursor, null)
+  assert.deepEqual(await historyPage(signal), first)
+  assert.deepEqual(calls, [null, cursor, null])
+})
+
+test('an absent analysis produces a distinct error without fetching another record', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, {status:404}))
+  await assert.rejects(read(id, '', signal), /Analiz bulunamadı/)
+  assert.equal(fetch.mock.callCount(), 1)
+})

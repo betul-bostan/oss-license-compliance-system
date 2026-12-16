@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.30 |
+| Sürüm | 0.2.31 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-16 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.30 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.31 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.30 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.31 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.30 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.30 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.31 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.31 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.30 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.31 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -73,8 +73,8 @@
 | REQ-005 | `docs/03-requirements/ai-requirements.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-006 | `docs/03-requirements/use-cases.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-US-006 | `docs/03-requirements/user-stories.md` | 0.1 | İncelemeye hazır | 04 |
-| REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.1 | İncelemeye hazır | 04 |
-| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.13 | Aktif | 04–07 |
+| REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.2 | İncelemeye hazır | 04–07 |
+| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.14 | Aktif | 04–07 |
 | REQ-009 | `docs/03-requirements/software-requirements-specification.md` | 0.2 | Belge düzeyinde kabul edildi | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
@@ -116,13 +116,13 @@
 | DES-007 | `docs/05-design/spdx-normalization-and-parser-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-008 | `docs/05-design/license-knowledge-base-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-009 | `docs/05-design/rule-based-policy-engine-design.md` | 0.1 | İncelemeye hazır | 05 |
-| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.0 | Aktif | 05, 06, 09 |
+| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.1 | Aktif | 05, 06, 07, 09 |
 | DES-010 | `docs/05-design/llm-and-rag-architecture-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-011 | `docs/05-design/ai-output-validation-and-security-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-012 | `docs/05-design/web-ui-prototype-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-013-TEST | `docs/06-testing/test-strategy.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-013 | `docs/05-design/system-design-baseline.md` | 0.1 | Belge düzeyinde onaylandı | 05 |
-| UI-GDE-001 | `frontend/README.md` | 0.3 | Aktif | 07 |
+| UI-GDE-001 | `frontend/README.md` | 0.4 | Aktif | 07 |
 | DEV-GDE-001 | `backend/README.md` | 0.5 | Aktif | 06 |
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
@@ -174,3 +174,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.28 | 2026-12-16 | Aşama 06 koşullu geliştirme kabulü, Aşama 07 başlangıcı ve UI-001–UI-003 teslimi kaydedildi. |
 | 0.2.29 | 2026-12-16 | İlk arayüz grubu incelemesi, UI-004–UI-010 planı ve UI-004–UI-006 teslimi kaydedildi. |
 | 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |
+| 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |

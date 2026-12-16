@@ -26,3 +26,19 @@ mkdir -p .tools
 DEV-001–DEV-015 backend teslimi incelemeye hazır. Kesin kabul açık. AC-021 için hesap erişimi, doğrulanmış bütçe ve canlı Türkçe yanıt gerekiyor. ADR-003 koşullu. RES-014 üç kollu deney, bağımsız kaynak doğruluğu ve kaynağa dayalılık ölçümü, tüm zorunlu kabul vakaları, performans ve temiz ortam kabulü bekliyor. Yerel test oranı bu ölçümlerin sonucunu göstermez.
 
 [Test stratejisi](test-strategy.md), [tasarım taban çizgisi](../05-design/system-design-baseline.md) ve [kabul kriterleri](../03-requirements/acceptance-criteria.md).
+
+## UI-010 — 16 Aralık 2026
+
+**Ortam.** macOS, Node.js 26.4.0, npm 11.17.0. Başlangıçta 218 backend ve 25 frontend testi geçti. Ayrı dizinde aynı kilitle `npm ci --offline --no-audit --no-fund` 40 paket kurdu. npm, fsevents 2.3.3 kurulum betiği için izin uyarısı verdi. İzin değiştirilmedi. Son kaynaklarla temiz dizinde ve çalışma kopyasında 28 frontend testi, TypeScript ve üretim derlemesi geçti. [Form testi](../../frontend/tests/api.test.ts) ile [imleç ve 404 testleri](../../frontend/tests/screens.test.ts) eklendi.
+
+**Tekrar düzeni.** Geçici SQLite ile gerçek FastAPI ve Vite kullanıldı. Registry kapalıydı. [Test sağlayıcısı ve v3 kilidi](../../backend/tests/test_explanations.py) kullanıldı. Boş geçmiş görüldükten sonra API-201 üzerinden test-0…test-10 adlı 11 manifest oluşturuldu. Her birinde pkg-0…pkg-20 için ^1.0.0 beyanı vardı. Tarayıcıda on ikinci kayıt için kilidin kök bağımlılıklarıyla aynı manifest, v3 kilidi, GPL-3.0-only, birleşik çalışma ve dağıtım seçildi. Canlı çağrı yapılmadı.
+
+| İz | Gerçek tarayıcı gözlemi | Kapsam |
+|---|---|---|
+| UI-001–003 | Panel ve geçmişte yükleniyor ve boş durumları görüldü. Boş gönderim ve bozuk JSON ilk dosya alanına odaklandı. Hatalı dosya kaldırıldığında kalan uyarı ve odak kaybı düzeltildi, tekrar denendi. Geçerli çift özeti açtı. | AC-001, AC-032 |
+| UI-004–006 | Kısmi nedenler, sürümler, MIT ve GPL maddeleri açıldı. Yalnız manifestte kilitli sürüm doğrulanmadı, teknik sonuç belirsiz ve politika inceleme gerektiriyor. Paketler ve politika 20+1 satırla ileri ve geri gezildi. | AC-006/019 için örnek, AC-032 |
+| UI-007–008 | İlk istekte yükleniyor ve PROVIDER_TIMEOUT görüldü. Raporda kesinti, kapsam, sürümler ve karar bölümleri erişilebildi. Sonraki iki sahte yanıt sırasıyla kaynaklı metin ve INVALID_CITATION üretti. Ret sonrasında yayımlanan madde bağlantısı sayısı sıfırdı. Kısmi raporda MANIFEST_SCOPE_ONLY ve ayrı kararlar görüldü. | AC-025/030/032/033, TP-06/07 |
+| UI-009 | Panelde beş kayıt, geçmişte 10+2 benzersiz kimlik. Önceki sayfa aynı sırayla döndü. İkinci sayfadan kayıt açıldı. Olmayan UUID için 404 ve geçmişe dönüş doğrulandı. | AC-034, AC-035 kısmi |
+| UI-010 | 320, 390 ve 1280 CSS piksel genişliklerinde örnek görünümlerde sayfa genişliği ekranı aşmadı. Mobil panel ve masaüstü geçmiş görsel olarak okundu. Enter ile eylemler ve açılır bölümler çalıştı. Sayfa değişiminde geçmiş, bağımlılık ve politika başlıklarına odak dönüşü doğrulandı. | TV-009 arayüz bölümü |
+
+**Kapanış değerlendirmesi.** UI-001–UI-010 geliştirme ve yerel doğrulama teslimi incelemeye hazır. Tam kabul açık. AC-003 ve AC-006 tüm varyantları, AC-019 bağımsız yanlış izin ölçümü, AC-030 tüm hata türleri ve AC-035 politika değişimi tarayıcıda tamamlanmadı. AC-021 canlı erişim, ADR-003, AC-031 bağımsız kalite, AC-036 performans, LTS ortam koşusu, fiziksel cihaz ve ekran okuyucu doğrulaması açık. Aşama 08 başlatılmadı.

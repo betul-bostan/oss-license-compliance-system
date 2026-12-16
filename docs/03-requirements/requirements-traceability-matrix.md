@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.13 |
+| Sürüm | 0.14 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-16 |
@@ -398,6 +398,10 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 [İstemci testleri](../../frontend/tests/screens.test.ts) ve [tarayıcı kontrolleri](../../frontend/README.md#açıklama-rapor-ve-geçmiş) kısmi doğrulama sağlar. Tam kabul koşusu açıktır.
 
+### UI-010 arayüz doğrulaması
+
+[TP-07 ve TV-009 gözlemleri](../06-testing/README.md#ui-010--16-aralık-2026) yukarıdaki UI-001–009 izlerini UC-001–008 ile ilişkilendirir. FR-034–039 ve NFR-005 için AC-032–035, FR-033 için AC-030 izlendi. Canlı ve bağımsız kalite kabulü açıktır.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -455,3 +459,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.11 | 2026-12-16 | Panel ve form uygulama izleri eklendi. | UI-001–UI-003 |
 | 0.12 | 2026-12-16 | Özet, bağımlılık ve politika arayüz izleri eklendi. | UI-004–UI-006 |
 | 0.13 | 2026-12-16 | Açıklama, rapor ve geçmiş izleri eklendi. | UI-007–UI-009 |
+| 0.14 | 2026-12-16 | Tarayıcı ve regresyon kanıtları bağlandı. | UI-010 |

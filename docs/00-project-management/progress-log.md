@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.30 |
+| Sürüm | 0.2.31 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-16 |
 
@@ -351,7 +351,7 @@ Kullanıcının onayladığı ilk grup dağılımı [DES-012](../05-design/web-u
 | UI-007 | AI açıklaması | İncelemeye hazır |
 | UI-008 | Rapor | İncelemeye hazır |
 | UI-009 | Analiz geçmişi | İncelemeye hazır |
-| UI-010 | Frontend testleri ve kapanış | Planlandı |
+| UI-010 | Frontend testleri ve kapanış | İncelemeye hazır |
 
 Başlangıçta 218 backend testi geçti. Altı frontend testi, tip kontrolü ve üretim derlemesi başarılı. Tarayıcıda boş panel, klavye odağı, iki gerçek analiz, yenileme ve 390 piksel genişlik denetlendi. [Çalıştırma, bağımlılıklar ve doğrulama sınırları](../../frontend/README.md).
 
@@ -363,13 +363,19 @@ UI-004–UI-006 incelemeye hazır. API-203–205 ile özet, bağımlılık kanı
 
 ## Arayüz Grup 3
 
-UI-004–UI-006 teslimi paylaşılan sonuç raporu üzerinden incelendi. Bu gruba ait yeni kullanıcı ekran görüntüsü veya manuel test sonucu iletilmedi.
+UI-004–UI-006 teslimi paylaşılan sonuç raporu üzerinden incelendi. Kullanıcı UI-004–UI-006 ekran görüntülerini de paylaştığını teyit etti. Önceki paylaşım kaydı düzeltildi.
 
-UI-007–UI-009 incelemeye hazır. 218 backend ve 25 frontend testi, tip kontrolü ve üretim derlemesi geçti. Sağlayıcı kapalıyken rapor erişimi sürdü. [Doğrulama ve sınırlar](../../frontend/README.md#açıklama-rapor-ve-geçmiş). ADR-003 koşullu, canlı AI kabulü açık. UI-010 başlatılmadı.
+UI-007–UI-009 incelemeye hazır. 218 backend ve 25 frontend testi, tip kontrolü ve üretim derlemesi geçti. Sağlayıcı kapalıyken rapor erişimi sürdü. [Doğrulama ve sınırlar](../../frontend/README.md#açıklama-rapor-ve-geçmiş). ADR-003 koşullu, canlı AI kabulü açık.
+
+## Aşama 07 kapanış değerlendirmesi
+
+UI-007–UI-009 sonuç raporu incelendi. Önceki kullanıcı görüntüleri bu oturumda yeniden açılamadı. Görsel kontroller yerel uygulamada gerçekleştirildi.
+
+UI-010 incelemeye hazır. 218 backend ve 28 frontend testi geçti. Dosya kaldırma ve sayfalama odağı düzeltildi. [Kabul kanıtları ve sınırlar](../06-testing/README.md#ui-010--16-aralık-2026). ADR-003 koşullu, canlı AI ve bağımsız kalite ölçümleri açık. Kesin kabul verilmedi.
 
 ## Sonraki görev
 
-UI-007–UI-009 incelemesini ve sonraki görev talimatını beklemek.
+Aşama 07 kapanış incelemesi ve kullanıcı talimatını beklemek. Aşama 08 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -407,3 +413,4 @@ UI-007–UI-009 incelemesini ve sonraki görev talimatını beklemek.
 | 0.2.28 | 2026-12-16 | Aşama 06 koşullu geliştirme kabulü, Aşama 07 başlangıcı ve UI-001–UI-003 teslimi kaydedildi. |
 | 0.2.29 | 2026-12-16 | İlk arayüz grubu incelemesi, UI-004–UI-010 planı ve UI-004–UI-006 teslimi kaydedildi. |
 | 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |
+| 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |

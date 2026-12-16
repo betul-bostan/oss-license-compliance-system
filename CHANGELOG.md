@@ -4,6 +4,10 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ## [Unreleased]
 
+### Fixed
+
+- UI-010 ile dosya kaldırıldığında eski hata temizlenir ve odak dosya seçimine döner. Sayfa geçişlerinde odak yeni listenin başlığına taşınır. [Test kaydı](docs/06-testing/README.md#ui-010--16-aralık-2026).
+
 ### Added
 
 - UI-007–UI-009 ile doğrulanmış AI açıklaması ve kaynakları, sağlayıcıdan bağımsız rapor görünümü ve imleçli analiz geçmişi eklendi.

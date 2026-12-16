@@ -1,6 +1,6 @@
 # Lisans Analizi web istemcisi
 
-UI-GDE-001 · 0.3 · 16 Aralık 2026
+UI-GDE-001 · 0.4 · 16 Aralık 2026
 
 ## Yerel çalıştırma
 
@@ -66,3 +66,7 @@ Panelde **Aç** bağlantısı veya başarılı yükleme `/analiz/{analysisId}` g
 3. **Rapora git** ile UI-008’i açın. API-208 kayıtlı kapsamı, eksikleri, sürümleri ve AI durumunu sağlar. Lisans kanıtları, teknik uyumluluk ve kurum kararları ayrı başlıklarda Enter ile açılır. Rapor yeni bir AI isteği oluşturmaz.
 
 16 Aralık 2026’da 218 backend ve 25 frontend testi geçti. [On yeni test](tests/screens.test.ts) yayın denetimini, kesinti sırasında rapor okumayı, istek tekrarını, imleci ve hata ayrımını kapsar. Tip kontrolü ve üretim derlemesi geçti. Yerel tarayıcıda üç kayıtla geçmiş, klavye ile açma, sağlayıcı kapalıyken NOT_REQUESTED → BLOCKED geçişi, rapor ve 404 sonrası dönüş doğrulandı. 390 pikselde üç rapor bölümü açıldığında yatay taşma görülmedi. Geçmiş imlecinin iletimi ve UNAVAILABLE durumu test yanıtlarıyla sınandı. Canlı model, fiziksel mobil cihaz ve ekran okuyucu sınanmadı.
+
+## UI-010 kontrolü
+
+Temiz kopyada önce npm ci, ardından doğrulama komutlarını çalıştırın. Bozuk manifesti kaldırınca uyarının kalktığını ve odağın aynı seçiciye döndüğünü kontrol edin. On kaydı aşan geçmişte veya yirmi paketi aşan sonuçlarda Sonraki ve Önceki ile başlık odağını doğrulayın. [Test düzeni, sonuçlar ve açık konular](../docs/06-testing/README.md#ui-010--16-aralık-2026).

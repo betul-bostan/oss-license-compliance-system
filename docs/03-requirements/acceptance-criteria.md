@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | REQ-007 |
 | Başlık | Kabul kriterleri |
-| Sürüm | 0.1 |
+| Sürüm | 0.2 |
 | Durum | İncelemeye hazır |
 | Oluşturulma tarihi | 2026-12-15 |
-| Güncellenme tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-16 |
 
 ## Amaç
 
@@ -111,7 +111,9 @@ AC kimlikleri benzersiz olmalı, her gereksinime en az bir AC bağlanmalı ve ba
 
 ## Sınırlılıklar
 
-Gereksinim ve kabul belgeleri kontrol edildi. Uygulama testi, sahte servis koşusu, güvenlik testi, model değerlendirmesi ve gerçek API denemesi yapılmadı.
+[UI-010 test kaydı](../06-testing/README.md#ui-010--16-aralık-2026) AC-001/006/019/025/030 ve AC-032–035 gözlemlerini ve sınırlarını belirtir. Kriterler değişmedi.
+
+İlk belge incelemesinde gereksinim ve kabul belgeleri kontrol edildi. Uygulama testi, sahte servis koşusu, güvenlik testi, model değerlendirmesi ve gerçek API denemesi yapılmadı.
 
 ## Kaynakça
 
@@ -129,3 +131,4 @@ Gereksinim ve kabul belgeleri kontrol edildi. Uygulama testi, sahte servis koşu
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk belge incelemeye sunuldu. | REQ-007 |
+| 0.2 | 2026-12-16 | Arayüz test kanıtları bağlandı. | UI-010 |
