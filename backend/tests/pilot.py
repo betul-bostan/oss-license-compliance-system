@@ -1,0 +1,191 @@
+"""Single-step academic pilot. No scheduled jobs, retries or production database access."""
+import argparse
+from contextlib import closing
+from datetime import datetime
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sqlite3
+from time import perf_counter, time
+from zoneinfo import ZoneInfo
+
+from app.application.llm_port import ExplanationRequest, ProviderError
+from app.application.rag_context import ExplanationGate
+from app.domain.spdx_normalization import SENSITIVE
+from app.infrastructure.gemini_provider import GEMINI_MODEL
+from app.infrastructure.provider_configuration import gemini_profile
+from test_explanations import MockProvider
+from pilot_arms import PilotGemini, decide, evaluate, frozen, inputs, prepare, reader
+
+REFERENCE_PIN = "38cc28daf03305f877573607af9ab9a67338f43bb1fe4b5e01a84295f8b8c129"
+LEDGER = Path(__file__).resolve().parents[1] / ".data/academic-v1.sqlite3"
+SETTINGS = {"model": GEMINI_MODEL, "temperature": 0, "output_limit": 4096, "protocol": "pilot-v1"}
+
+
+
+def plan(kb):
+    frozen("reference", REFERENCE_PIN)
+    rows = inputs()
+    for repeat, order in enumerate(("ABC", "BCA", "CAB"), 1):
+        for key, row in rows.items():
+            for arm in order:
+                rec = dict(id=key, arm=arm, repeat=repeat, state="WAITING", sent=False)
+                if arm != "B":
+                    start = perf_counter()
+                    result = decide(row, kb)
+                    rec.update(technical=result.technical.status, policy=result.policy.status,
+                               rule_ms=round((perf_counter() - start) * 1000, 3))
+                    if arm == "A":
+                        rec["state"] = "RULE"
+                    elif not result.technical.source_section_ids:
+                        rec["state"] = "NO_SOURCE"
+                if arm != "A" and row["perturbation"] == "provider timeout":
+                    try:
+                        MockProvider("outage").explain(ExplanationRequest("{}", 4096))
+                    except ProviderError as error:
+                        if error.code != "PROVIDER_TIMEOUT":
+                            raise
+                        rec["state"] = "SIMULATED_TIMEOUT"
+                    else:
+                        raise ValueError("EXPECTED_TIMEOUT")
+                yield rec
+
+
+def authorize(env):
+    if any(env.get(k) != "1" for k in ("PILOT_ENABLED", "PILOT_EXECUTION_APPROVED",
+                                      "PILOT_REFERENCES_REVIEWED", "PILOT_PROJECT_EXCLUSIVE")):
+        raise ValueError("NOT_APPROVED")
+    profile = gemini_profile()
+    if not env.get("PILOT_PROJECT") or profile.output_tokens != 4096 or profile.context_limit != 24000:
+        raise ValueError("PROFILE")
+    rpm, tpm, rpd = [int(env.get("PILOT_REMAINING_" + k, "0")) for k in ("RPM", "TPM", "RPD")]
+    if min(rpm, rpd) < 1 or tpm < 19904:
+        raise ValueError("QUOTA")
+    return sha256(env["PILOT_PROJECT"].encode()).hexdigest(), rpd
+
+
+def init(db):
+    db.execute("CREATE TABLE IF NOT EXISTS attempts(slot TEXT PRIMARY KEY, project TEXT NOT NULL, "
+               "started REAL NOT NULL, ended REAL, result TEXT NOT NULL)")
+
+
+def reserve(db, slot, project, rpd, upper, now):
+    if not 0 < upper <= 19904:
+        raise ValueError("CONTEXT")
+    day = datetime.fromtimestamp(now, ZoneInfo("America/Los_Angeles")).replace(
+        hour=0, minute=0, second=0, microsecond=0).timestamp()
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        rows = db.execute("SELECT slot,project,started,ended,result FROM attempts").fetchall()
+        if any(p != project or end is None or now - end < 60 or s == slot for s, p, _, end, _ in rows):
+            raise ValueError("LOCKED")
+        if any(json.loads(r)["state"] == "UNCERTAIN" for *_, r in rows):
+            raise ValueError("RECONCILE_FIRST")
+        today = [json.loads(r) for _, _, start, _, r in rows if start >= day]
+        cap = min([rpd + len(today)] + [r["daily_cap"] for r in today])
+        if len(rows) >= 42 or len(today) >= cap:
+            raise ValueError("LIMIT")
+        record = dict(SETTINGS, started=now, daily_cap=cap, state="RESERVED", input_bound=upper, sent=None)
+        db.execute("INSERT INTO attempts VALUES (?,?,?,NULL,?)", (slot, project, now, json.dumps(record)))
+        return record
+
+
+def slot_of(item):
+    return f"{item['id']}-{item['arm']}-{item['repeat']}"
+
+
+def observations(db, kb):
+    results = {slot: json.loads(data) for slot, data in db.execute("SELECT slot,result FROM attempts")}
+    for item in plan(kb):
+        item.update(results.get(slot_of(item), {}))
+        yield item
+
+
+def send_one(db, kb, provider, project, rpd):
+    items = list(observations(db, kb))
+    item = next((x for x in items if x["state"] == "WAITING"), None)
+    if not item:
+        return "DONE"
+    row = inputs()[item["id"]]
+    req, context = prepare(row, kb, item["arm"])
+    upper = len(json.dumps(provider._payload(req), ensure_ascii=False).encode()) + 1024
+    slot = slot_of(item)
+    record = reserve(db, slot, project, rpd, upper, time())
+    start = perf_counter()
+    try:
+        answer = provider.explain(req)
+        record["model_ms"] = round((perf_counter() - start) * 1000, 3)
+        record.update(sent=True, revision=answer.model_revision, input_tokens=answer.input_tokens,
+                      output_tokens=answer.output_tokens)
+        if (answer.actual_cost_micros not in (0, None) or answer.input_tokens is None or
+                answer.output_tokens is None or answer.input_tokens > 19904 or answer.output_tokens > 4096
+                or not answer.model_revision):
+            raise ProviderError("USAGE_UNCERTAIN")
+        previous = {entry["revision"] for entry in items if entry.get("revision")}
+        if previous and previous != {answer.model_revision}:
+            raise ProviderError("REVISION_CHANGED")
+        record["state"] = "REJECTED"
+        try:
+            if (SENSITIVE.search(answer.candidate) or "REDACT-ME" in answer.candidate
+                    or provider.contains_secret(answer.candidate)):
+                raise ValueError("PRIVATE")
+            evaluate(answer.candidate, context, row, kb, record)
+            record["state"] = "VALIDATED"
+        except (KeyError, TypeError, ValueError, IndexError, ExplanationGate, RuntimeError, RecursionError):
+            pass
+    except ProviderError as exc:
+        record.update(state="UNCERTAIN", sent=False if exc.not_sent else record["sent"], error=exc.code)
+    finally:
+        record["elapsed_ms"] = round((perf_counter() - start) * 1000, 3)
+    with db:
+        updated = db.execute("UPDATE attempts SET result=?,ended=? WHERE slot=? AND ended IS NULL",
+                             (json.dumps(record), time(), slot))
+        if updated.rowcount != 1:
+            raise ValueError("LATE_RESPONSE")
+    return record["state"]
+
+
+def reconcile(db, project):
+    # Count an interrupted reservation permanently. Never dispatch it again.
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT slot,result,started FROM attempts WHERE project=? AND "
+                         "json_extract(result,'$.state') IN ('UNCERTAIN','RESERVED')", (project,)).fetchone()
+        if not row or time() - row[2] < 120:
+            raise ValueError("NOT_READY")
+        record = json.loads(row[1])
+        record["state"] = "CLOSED_UNKNOWN"
+        db.execute("UPDATE attempts SET ended=?,result=? WHERE slot=?", (time(), json.dumps(record), row[0]))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("offline", "next", "export", "reconcile"))
+    mode = parser.parse_args().command
+    os.umask(0o077)
+    if mode in ("next", "reconcile"):
+        project, rpd = authorize(os.environ)
+    LEDGER.parent.mkdir(exist_ok=True)
+    with closing(sqlite3.connect(LEDGER)) as db, closing(sqlite3.connect(":memory:")) as memory:
+        init(db)
+        kb = reader(memory)
+        if mode == "reconcile":
+            if input("Old process stopped and quota reconciled [CLOSE]: ") == "CLOSE":
+                reconcile(db, project)
+        elif mode == "next":
+            if input("Free tier, current quota and one approved submission [SEND]: ") != "SEND":
+                raise ValueError("CANCELLED")
+            provider = PilotGemini(os.environ["GEMINI_API_KEY"].strip())
+            print(send_one(db, kb, provider, project, rpd))
+        else:
+            from pilot_report import export
+            items = list(plan(kb) if mode == "offline" else observations(db, kb))
+            export(items, LEDGER.parent / ("pilot-" + mode))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, ProviderError, sqlite3.Error, OSError, EOFError, ExplanationGate):
+        raise SystemExit("Stopped. Check approvals, limits and ledger. Do not retry the same slot.") from None

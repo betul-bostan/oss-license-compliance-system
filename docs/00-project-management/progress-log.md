@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.36 |
+| Sürüm | 0.2.37 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
@@ -435,9 +435,23 @@ PLAN-001 ve yol haritası aşama düzeyinde kaldı. Kullanıcının Grup 2 dağ�
 
 [Grup 2 test raporu](../06-testing/group-two-evaluation.md). 259 backend ve 28 frontend testi geçti. SUC-001 ve SUC-004–006 açık. ADR-003 koşullu. Kalan proje kotası doğrulanmadı. Üç tekrar ve yedi pilot korundu. 24 saatlik çağrı koruması değişmedi. Yeni canlı çağrı yapılmadı.
 
+## Aşama 09 Grup 2 kabulü ve Grup 3
+
+Kullanıcı TST-004–006 teslimini 17 Aralık 2026 tarihinde paylaşılan rapora dayanarak kabul etti. Akademik modun geliştirilmesine izin verdi. Canlı yürütüm onayı verilmedi.
+
+Grup 2 kaydı `6d620b1edede2e41c12a87494f977b277c22a24c` için 259/259 backend ve 28/28 frontend (287/287), çekirdek %95,14, zorunlu kurallar 15/15, yanlış ALLOW 0/14. 480 istekte HTTP hatası yok. 82 bağımlılıkta oluşturma p50 115,14 ms ve p95 265,03 ms.
+
+| Görev | Uygulama planı | Durum |
+|---|---|---|
+| TST-007 | Sabit pilot girdileri ve sınırlı deney altyapısı | Çevrimdışı doğrulandı. |
+| TST-008 | Üç kol ve üç tekrarla karşılaştırma | Kısmi. 63 satırın 21’i kural, 6’sı sentetik kesinti, 6’sı kaynak engeli, 30’u bekliyor. |
+| TST-009 | Bağımsız kalite değerlendirmesi ve bulgular | Kısmi. Geçmiş yayın şeması 1/1. İki insan incelemesi ve gerekirse üçüncü hakem bekleniyor. |
+
+[TST-007–009 pilot raporu](../06-testing/academic-pilot.md) kapsamında 280/280 backend, 29/29 frontend ve %95,14 çekirdek kapsamı doğrulandı. WEB-02 masaüstü odağı 3/3 geçti. Yeni canlı çağrı yok. SUC-001 ve SUC-004–006 açık, ADR-003 koşullu. Nihai kabul verilmedi.
+
 ## Sonraki görev
 
-Grup 2 kullanıcı incelemesi ve deney önerisi için karar bekleniyor. TST-007 ve Aşama 10 başlatılmadı.
+Grup 3 incelemesi bekleniyor. İki bağımsız referans incelemesi, ayrı yürütüm onayı ve Gemini ücretsiz proje kotası (RPM, TPM, RPD) doğrulanmadan gönderim yapılmamalı. Ortak sayaç korunmalı. Aşama 10 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -481,3 +495,4 @@ Grup 2 kullanıcı incelemesi ve deney önerisi için karar bekleniyor. TST-007 
 | 0.2.34 | 2026-12-17 | INT-006 kullanıcı kanıtı ve INT-007–009 kapanış değerlendirmesi işlendi. |
 | 0.2.35 | 2026-12-17 | Entegrasyon kabulü ve Aşama 09 Grup 1 kanıtları kaydedildi. |
 | 0.2.36 | 2026-12-17 | Grup 1 rapor kabulü ve TST-004–006 test kanıtları kaydedildi. |
+| 0.2.37 | 2026-12-17 | Grup 2 rapor kabulü, odak düzeltmesi ve Grup 3 kısmi deney kanıtları kaydedildi. |

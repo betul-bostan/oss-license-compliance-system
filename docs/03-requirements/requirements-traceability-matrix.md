@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.19 |
+| Sürüm | 0.20 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-17 |
@@ -478,6 +478,17 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 | TST-005 | AC-020–030 | SEC09-01–04. Çapraz referans, istisna, olumsuz yanıt ve rezervasyon regresyonları geçti. AC-021 için yalnız önceki kullanıcı kanıtı var. AC-025 için bağımsız yöntem hazır. Tam yayın kümesi ölçülmedi. |
 | TST-006 | AC-031, 036–039 | Dört veri kümesinde 30'ar seri ölçüm. Gecikme eşiği açık. RES-014 yürütülmedi. Tam kabul ve temiz ortam açık. AC-038 için Grup 1 ölçümü korunur. |
 
+### Aşama 09 Grup 3 test izleri
+
+[Pilot sonuçları ve koşullar](../06-testing/academic-pilot.md) önceki grup kanıtlarını tamamlar.
+
+| İz | İlgili AC | Yeni kanıt ve sınır |
+|---|---|---|
+| WEB-02 | AC-001, AC-032 | [422 odak regresyonu](../../frontend/tests/api.test.ts) ve 1280 piksel tarayıcıda 3/3 doğru odak. Fiziksel cihaz ve ekran okuyucu açık. |
+| TST-007 | AC-020–030 | [Sahte sağlayıcı ve rezervasyon](../../backend/tests/test_pilot.py) deney modunu sınar. Üretim 24 saat koruması sürer. AC-021 için yeni canlı kanıt yok. |
+| TST-008 | AC-016, AC-019, AC-031 | A ve C çekirdeği yedi ayrı aday referansla eşleşti. B ölçülmedi. Model gecikmesi ve kalite karşılaştırması açık. |
+| TST-009 | AC-025, AC-037, AC-038 | Geçmiş yayımlanan şema 1/1, ilk ham yanıt yok. İnsan puanlaması bekleniyor. Çekirdek kapsamı %95,14. Tüm kabul koşulları kapanmadı. |
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -541,3 +552,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.17 | 2026-12-17 | Canlı örnek ve entegrasyon testleri bağlandı. | INT-006–009 |
 | 0.18 | 2026-12-17 | 39 kabul kriterinin test izi ve açık gözlemleri eklendi. | TST-001–003 |
 | 0.19 | 2026-12-17 | Tarayıcı, güvenlik ve gecikme kanıtları ilişkilendirildi. | TST-004–006 |
+| 0.20 | 2026-12-17 | Pilot ölçümü ve odak regresyonu bağlandı. | TST-007–009 |

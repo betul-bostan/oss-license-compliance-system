@@ -135,3 +135,9 @@ SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0
 ## Aşama 09 Grup 2
 
 [Tarayıcı kanıtları, AI denetimi, performans tablosu ve deney koşulları](group-two-evaluation.md). Grup 1 rapor üzerinden kabul edildi. 259 backend ve 28 frontend testi geçti. Tarayıcı ve ölçüm tekrarları bu toplama dahil değildir. Nihai kabul açık.
+
+## Aşama 09 Grup 3
+
+[TST-007–009 pilot raporu ve yürütüm rehberi](academic-pilot.md) · [63 gözlem](observations.csv) · [ölçümler](metrics.csv)
+
+17 Aralık 2026 koşusunda 280 backend ve 29 frontend testi geçti. WEB-02 masaüstü odağı 3/3 doğrulandı. Çekirdek satır kapsamı 1.193/1.254 (%95,14). Sahte sağlayıcı güvenlik testleri ve geçmiş tek canlı kayıt ayrı incelendi. Yeni model gönderimi yapılmadı. Bağımsız insan puanlaması ve nihai kabul açık.

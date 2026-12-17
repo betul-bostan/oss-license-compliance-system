@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { createPayload, errorMessage, fileNames, submit, validateFiles } from './api'
 import { analysisPath } from './analysis'
+import { focusIssue } from './focusIssue'
 import { Icon } from './Icon'
 
 type Issue = {field?: string, message: string}
@@ -76,13 +77,12 @@ export function AnalysisForm() {
   const [busy, setBusy] = useState(false)
   const [issue, setIssue] = useState<Issue>()
 
-  function showIssue(error: Issue, form: HTMLFormElement) {
-    setIssue(error)
-    requestAnimationFrame(() => {
-      const field = form.elements.namedItem(error.field ?? '')
-      if (field instanceof HTMLElement) field.focus()
-    })
-  }
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // React must commit the enabled fieldset before the browser can move focus.
+  useLayoutEffect(() => {
+    focusIssue(formRef.current, busy, issue?.field)
+  }, [busy, issue])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -90,21 +90,21 @@ export function AnalysisForm() {
     const form = event.currentTarget
     const payload = createPayload(new FormData(form))
     const error = validateFiles(payload)
-    if (error) return showIssue(error, form)
+    if (error) return setIssue(error)
     setIssue(undefined)
     setBusy(true)
     try {
       const result = await submit(payload)
       if (result.record) location.assign(analysisPath(result.record.analysisId))
-      else showIssue({ message: result.message, field: result.field }, form)
+      else setIssue({ message: result.message, field: result.field })
     } catch {
-      showIssue({ message: errorMessage(500) }, form)
+      setIssue({ message: errorMessage(500) })
     } finally {
       setBusy(false)
     }
   }
 
-  return <form onSubmit={handleSubmit} onChange={() => setIssue(undefined)}>
+  return <form ref={formRef} onSubmit={handleSubmit} onChange={() => setIssue(undefined)}>
     <fieldset disabled={busy}>
       <section className="panel form-section">
         <h2>Proje dosyaları</h2>

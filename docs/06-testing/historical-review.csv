@@ -1,0 +1,5 @@
+code,claim,spdxId,documentVersion,sectionKey,officialUrl,citation_correct,claim_supported,rationale,reviewer
+cadf4cd17644,GPL-3.0-only (5) için birleşik çalışmada GPL koşullarını koruma koşulu için ifa doğrulanmadı.,GPL-3.0-only,3.0,5,https://opensource.org/license/gpl-3.0,,,,
+7f26a9ff8d82,MIT (permission-notice) için MIT telif ve izin bildirimlerini koruma koşulu için ifa doğrulanmadı.,MIT,unversioned-v3.29.0,permission-notice,https://opensource.org/license/mit,,,,
+9adc6c6e6780,GPL-3.0-only (6) için nesne kodu dağıtımında karşılık gelen kaynak kodunu sağlama koşulu için ifa doğrulanmadı.,GPL-3.0-only,3.0,6,https://opensource.org/license/gpl-3.0,,,,
+84ac32f54846,GPL-3.0-only (4) için kapsam ve koşullar değerlendirmeye alındı.,GPL-3.0-only,3.0,4,https://opensource.org/license/gpl-3.0,,,,

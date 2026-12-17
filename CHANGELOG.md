@@ -6,9 +6,13 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Fixed
 
+- Bozuk JSON gönderiminden sonra form yeniden etkinleştiğinde odak hatalı dosya alanına dönüyor.
+
 - UI-010 ile dosya kaldırıldığında eski hata temizlenir ve odak dosya seçimine döner. Sayfa geçişlerinde odak yeni listenin başlığına taşınır. [Test kaydı](docs/06-testing/README.md#ui-010--16-aralık-2026).
 
 ### Added
+
+- [Akademik pilot](docs/06-testing/academic-pilot.md) için çevrimdışı deney, ortak rezervasyon sayacı, ölçüm tabloları ve bağımsız inceleme formları eklendi. Canlı mod varsayılan olarak kapalı.
 
 - TST-004–006 ile geçici tarayıcı ortamı, bağımsız şema denetimi, sürümlü RAG testi, yerel gecikme ölçümleri ve RES-014 önerisi eklendi. Canlı çağrı koruması değişmedi.
 

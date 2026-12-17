@@ -73,3 +73,22 @@ test('invalid manifest response directs focus to the file without opening an ana
   assert.match(result.message!, /package\.json içeriği geçersiz/)
   assert.equal(result.record, undefined)
 })
+
+test('422 malformed JSON focuses the manifest only after the disabled fieldset is enabled', async t => {
+  const { focusIssue } = await import('../src/focusIssue.ts')
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    error: {files: [{file: 'MANIFEST', status: 'INVALID'}]},
+  }, {status: 422}))
+  const {field} = await submit(new FormData())
+  let disabled = true
+  const focused: string[] = []
+  const form = {elements: {namedItem: (name: string) => ({
+    matches: () => disabled, focus: () => focused.push(name),
+  })}} as unknown as HTMLFormElement
+  focusIssue(form, true, field)
+  focusIssue(form, false, field)
+  assert.deepEqual(focused, [])
+  disabled = false
+  focusIssue(form, false, field)
+  assert.deepEqual(focused, ['manifest'])
+})

@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.36 |
+| Sürüm | 0.2.37 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.36 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.37 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.36 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.37 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.36 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.36 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.37 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.37 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.36 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.37 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -74,7 +74,7 @@
 | REQ-006 | `docs/03-requirements/use-cases.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-US-006 | `docs/03-requirements/user-stories.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.2 | İncelemeye hazır | 04–07 |
-| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.19 | Aktif | 04–09 |
+| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.20 | Aktif | 04–09 |
 | REQ-009 | `docs/03-requirements/software-requirements-specification.md` | 0.2 | Belge düzeyinde kabul edildi | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
@@ -116,9 +116,10 @@
 | DES-007 | `docs/05-design/spdx-normalization-and-parser-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-008 | `docs/05-design/license-knowledge-base-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-009 | `docs/05-design/rule-based-policy-engine-design.md` | 0.1 | İncelemeye hazır | 05 |
-| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.6 | Aktif | 05–09 |
+| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.7 | Aktif | 05–09 |
 | TST-001 | `docs/06-testing/group-one-test-plan.md` | 0.1 | Rapor üzerinden kabul edildi | 09 |
-| TST-RPT-002 | `docs/06-testing/group-two-evaluation.md` | 0.1 | İncelemeye hazır | 09 |
+| TST-RPT-002 | `docs/06-testing/group-two-evaluation.md` | 0.1 | Rapor üzerinden kabul edildi | 09 |
+| TST-RPT-003 | `docs/06-testing/academic-pilot.md` | 0.1 | Kısmi sonuçlar incelemeye hazır | 09 |
 | DES-010 | `docs/05-design/llm-and-rag-architecture-design.md` | 0.2 | İncelemeye hazır | 05 |
 | DES-011 | `docs/05-design/ai-output-validation-and-security-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-012 | `docs/05-design/web-ui-prototype-design.md` | 0.1 | İncelemeye hazır | 05 |
@@ -141,6 +142,8 @@
 GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması oldukları için doküman kimliği envanterine dahil edilmemiştir.
 
 TST-001 veri ekleri [pilot girdiler](../06-testing/evaluation-inputs-v1.csv), [aday referanslar](../06-testing/evaluation-reference-v1.csv) ve [zorunlu kural referansıdır](../../backend/tests/fixtures/rule-reference-v1.csv).
+
+TST-RPT-003 ekleri [gözlemler](../06-testing/observations.csv), [ölçümler](../06-testing/metrics.csv), [referans](../06-testing/reference-review.csv), [kör inceleme](../06-testing/blind-review.csv) ve [geçmiş kayıt](../06-testing/historical-review.csv) formlarıdır.
 
 ## Değişiklik geçmişi
 
@@ -184,3 +187,4 @@ TST-001 veri ekleri [pilot girdiler](../06-testing/evaluation-inputs-v1.csv), [a
 | 0.2.34 | 2026-12-17 | INT-006 kullanıcı kanıtı ve INT-007–009 kapanış değerlendirmesi işlendi. |
 | 0.2.35 | 2026-12-17 | Entegrasyon kabulü ve Aşama 09 Grup 1 kanıtları kaydedildi. |
 | 0.2.36 | 2026-12-17 | Grup 1 rapor kabulü ve TST-004–006 test kanıtları kaydedildi. |
+| 0.2.37 | 2026-12-17 | Grup 2 rapor kabulü, odak düzeltmesi ve Grup 3 kısmi deney kanıtları kaydedildi. |

@@ -51,10 +51,8 @@ class GeminiProvider:
         self._timeout = timeout
         self._transport = transport
 
-    def explain(self, request: ExplanationRequest) -> ProviderAnswer:
-        if not self._key or not all(33 <= ord(char) <= 126 for char in self._key):
-            raise ProviderError("PROVIDER_ACCESS_UNAVAILABLE", not_sent=True)
-        payload = {
+    def _payload(self, request: ExplanationRequest) -> dict:
+        return {
             "systemInstruction": {"parts": [{"text": INSTRUCTIONS}]},
             "contents": [{"role": "user", "parts": [{"text": request.data}]}],
             "generationConfig": {
@@ -62,6 +60,11 @@ class GeminiProvider:
                 "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": OUTPUT_SCHEMA}},
             },
         }
+
+    def explain(self, request: ExplanationRequest) -> ProviderAnswer:
+        if not self._key or not all(33 <= ord(char) <= 126 for char in self._key):
+            raise ProviderError("PROVIDER_ACCESS_UNAVAILABLE", not_sent=True)
+        payload = self._payload(request)
         deadline = monotonic() + self._timeout
         try:
             with httpx.Client(transport=self._transport, timeout=self._timeout, trust_env=False,
