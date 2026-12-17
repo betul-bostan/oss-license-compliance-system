@@ -85,9 +85,15 @@ def export(items, folder: Path):
             metric("citation_accuracy", ())
             metric("groundedness", ())
             metric("rejection", (x["state"] == "REJECTED" for x in group if x["state"] in ("VALIDATED", "REJECTED")))
+    # Model text is private local evidence, not a validated publication.
+    with (folder / "model-candidates.jsonl").open("w", encoding="utf-8") as stream:
+        for item in items:
+            if "model_candidate" in item:
+                print(json.dumps({"slot": slot_of(item), "candidate": item["model_candidate"]},
+                                 ensure_ascii=False), file=stream)
     write(folder / "observations.csv",
           "id arm repeat state technical policy sent started model revision protocol temperature input_bound "
-          "input_tokens output_tokens model_ms elapsed_ms rule_ms error cost_usd candidate_schema schema", items)
+          "input_tokens output_tokens model_ms elapsed_ms rule_ms error cost_usd candidate_schema schema mode quota_basis", items)
     write(folder / "metrics.csv", "arm metric numerator denominator percent", metrics)
     write(folder / "reference-review.csv", "id license target integration distribution facts perturbation "
           "technical_label policy_label rationale sources reviewer disagreement", cases.values())

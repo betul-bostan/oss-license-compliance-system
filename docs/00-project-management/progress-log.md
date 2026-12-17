@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.39 |
+| Sürüm | 0.2.40 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-18 |
 
@@ -457,9 +457,13 @@ Kullanıcı paylaşılan rapora dayanarak TST-007 geliştirme teslimini ve TST-0
 
 Kullanıcının terminalinde çevrimdışı v1 sonucu `{"integrity":"ok","reservations":0,"waiting":30,"limit":42,"quota":"NOT_CHECKED","live_authorized":false}` olarak doğrulandı. Kullanıcı kaynak düzeltmelerini ve keşifsel yöntemi kabul etti. İki insan değerlendirmesi yapılamadı. [v2 protokolü](../06-testing/academic-pilot.md) ilk canlı pilot sonucu öncesinde sabitlendi. Aynı sayaçta 0/30 rezervasyon, 30 bekleyen gönderim var. 296 backend testi geçti. Yeni canlı çağrı yok.
 
+## 18 Aralık 2026 — Tek onaylı akademik koşu
+
+Kullanıcının v2 terminal kanıtı bütünlük ok, 0 rezervasyon, 30 bekleyen, sınır 30, NOT_CHECKED ve live_authorized=false. OSS License Compliance projesinde Gemini 3.5 Flash-Lite için 28 günlük Usage gözlemi 1 istek, 2.547 girdi ve 488 çıktı tokenı, %100 gösterge başarısı. Katman daha önce Free Tier olarak doğrulandı. Bunlar geçmiş gözlemdir. [Protokol 0.4](../06-testing/academic-pilot.md) kesin bakiye beyanı ile ihtiyatlı yerel tahmini ayırır. 316 backend testi geçti. Hazırlık sırasında gerçek istek gönderilmedi.
+
 ## Sonraki görev
 
-TST-008 ve TST-009 kısmen tamamlandı. Ücretsiz katman ve güncel kullanılabilir kota her defasında doğrulanırsa kullanıcı terminalinden en fazla 30 gönderime izin verildi. [Yürütüm adımları](../06-testing/academic-pilot.md#terminalde-güvenli-yürütüm) izlenmeli. SUC-001 ve SUC-004–006 açık. Nihai kabul, bağımsız kalite ölçümü ve ADR-003 koşulları korunur. TST-010 ve Aşama 10 başlatılmadı.
+TST-008 ve TST-009 kısmen tamamlandı. Doğru proje, model, Free Tier, tek kullanıcı ve güvenli bütçe teyidiyle akademik auto kipinde oturum başına tek açık onay alınır. Toplam sınır 30’dur. Bağımsız insan puanlaması yoktur. [Yürütüm adımları](../06-testing/academic-pilot.md#terminalde-güvenli-yürütüm) izlenmeli. SUC-001 ve SUC-004–006 açık. Nihai kabul, bağımsız kalite ölçümü ve ADR-003 koşulları korunur. TST-010 ve Aşama 10 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -506,3 +510,4 @@ TST-008 ve TST-009 kısmen tamamlandı. Ücretsiz katman ve güncel kullanılabi
 | 0.2.37 | 2026-12-17 | Grup 2 rapor kabulü, odak düzeltmesi ve Grup 3 kısmi deney kanıtları kaydedildi. |
 | 0.2.38 | 2026-12-18 | Çevrimdışı teslim kabulü ve canlı deney öncesi denetim kaydedildi. |
 | 0.2.39 | 2026-12-18 | Kullanıcı ön kontrolü, keşifsel v2 ve koşullu yürütüm kaydedildi. |
+| 0.2.40 | 2026-12-18 | Kullanıcı v2 ve Usage kanıtları, otomatik pilot ve sahte sağlayıcı testleri işlendi. |

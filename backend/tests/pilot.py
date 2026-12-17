@@ -1,6 +1,7 @@
-"""Single-step academic pilot. No scheduled jobs, retries or production database access."""
+"""Single-step and bounded academic pilot. No scheduled jobs, retries or production database access."""
 import argparse
-from contextlib import closing
+import fcntl
+from contextlib import ExitStack, closing
 from datetime import datetime
 from hashlib import sha256
 import json
@@ -16,7 +17,8 @@ from app.domain.spdx_normalization import SENSITIVE
 from app.infrastructure.gemini_provider import GEMINI_MODEL
 from app.infrastructure.provider_configuration import gemini_profile
 from test_explanations import MockProvider
-from pilot_arms import PilotGemini, decide, evaluate, frozen, inputs, prepare, reader
+from pilot_batch import Budget, authorize_batch, run_batch
+from pilot_arms import PilotGemini, decide, evaluate, frozen, inputs, prepare, reader, unique
 
 REFERENCE_PIN = "c3b7aa9eb624ca0670d7792bdac52b8a23afaefbf8b04ab666066061e78ace7f"
 LEDGER = Path(__file__).resolve().parents[1] / ".data/academic-v1.sqlite3"
@@ -102,7 +104,7 @@ def init(db):
                "started REAL NOT NULL, ended REAL, result TEXT NOT NULL)")
 
 
-def reserve(db, slot, project, rpd, upper, now):
+def reserve(db, slot, project, rpd, upper, now, budget: Budget | None = None):
     if not 0 < upper <= 19904:
         raise ValueError("CONTEXT")
     day = datetime.fromtimestamp(now, ZoneInfo("America/Los_Angeles")).replace(
@@ -119,6 +121,8 @@ def reserve(db, slot, project, rpd, upper, now):
         if len(rows) >= 30 or len(today) >= cap:
             raise ValueError("LIMIT")
         record = dict(SETTINGS, started=now, daily_cap=cap, state="RESERVED", input_bound=upper, sent=None)
+        if budget:
+            record.update(quota_basis=budget.basis, quota_snapshot=budget.snapshot, mode="auto")
         db.execute("INSERT INTO attempts VALUES (?,?,?,NULL,?)", (slot, project, now, json.dumps(record)))
         return record
 
@@ -134,7 +138,7 @@ def observations(db, kb):
         yield item
 
 
-def send_one(db, kb, provider, project, rpd):
+def send_one(db, kb, provider, project, rpd, budget=None):
     items = list(observations(db, kb))
     item = next((x for x in items if x["state"] == "WAITING"), None)
     if not item:
@@ -143,15 +147,27 @@ def send_one(db, kb, provider, project, rpd):
     req, context = prepare(row, kb, item["arm"])
     upper = len(json.dumps(provider._payload(req), ensure_ascii=False).encode()) + 1024
     slot = slot_of(item)
-    record = reserve(db, slot, project, rpd, upper, time())
+    record = reserve(db, slot, project, rpd, upper, time(), budget)
     start = perf_counter()
     try:
         answer = provider.explain(req)
         record["model_ms"] = round((perf_counter() - start) * 1000, 3)
         record.update(sent=True, revision=answer.model_revision, input_tokens=answer.input_tokens,
                       output_tokens=answer.output_tokens)
+        # Capture the candidate before any test perturbation, never the HTTP envelope.
+        try:
+            decoded = json.dumps(json.loads(answer.candidate, object_pairs_hook=unique), ensure_ascii=False)
+            private = (provider.contains_secret(answer.candidate)
+                       or any(SENSITIVE.search(x.replace(chr(34), "")) or "REDACT-ME" in x for x in (answer.candidate, decoded)))
+            if not private:
+                record["model_candidate"] = answer.candidate
+            else:
+                record["error"] = "PRIVATE"
+        except (ValueError, RecursionError):
+            record["error"] = "INVALID_JSON"
         if (answer.actual_cost_micros not in (0, None) or answer.input_tokens is None or
-                answer.output_tokens is None or answer.input_tokens > 19904 or answer.output_tokens > 4096
+                answer.output_tokens is None or not 0 < answer.input_tokens <= 19904
+                or not 0 < answer.output_tokens <= 4096
                 or not answer.model_revision):
             raise ProviderError("USAGE_UNCERTAIN")
         previous = {entry["revision"] for entry in items if entry.get("revision")}
@@ -159,13 +175,12 @@ def send_one(db, kb, provider, project, rpd):
             raise ProviderError("REVISION_CHANGED")
         record["state"] = "REJECTED"
         try:
-            if (SENSITIVE.search(answer.candidate) or "REDACT-ME" in answer.candidate
-                    or provider.contains_secret(answer.candidate)):
-                raise ValueError("PRIVATE")
+            if "model_candidate" not in record:
+                raise ValueError("WITHHELD")
             evaluate(answer.candidate, context, row, kb, record)
             record["state"] = "VALIDATED"
         except (KeyError, TypeError, ValueError, IndexError, ExplanationGate, RuntimeError, RecursionError):
-            pass
+            record.setdefault("error", "LOCAL_VALIDATION")
     except ProviderError as exc:
         record.update(state="UNCERTAIN", sent=False if exc.not_sent else record["sent"], error=exc.code)
     finally:
@@ -216,7 +231,7 @@ def preflight(path, kb):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("quota", "check", "offline", "next", "export", "reconcile"))
+    parser.add_argument("command", choices=("auto", "quota", "check", "offline", "next", "export", "reconcile"))
     mode = parser.parse_args().command
     os.umask(0o077)
     if mode in ("check", "quota"):
@@ -232,9 +247,32 @@ def main():
         raise ValueError("LEDGER_LINK")
     # The existing ledger must survive across sessions. Never recreate a lost counter.
     target = ":memory:" if mode == "offline" else LEDGER.as_uri() + "?mode=rw"
-    with closing(sqlite3.connect(target, uri=True)) as db, closing(sqlite3.connect(":memory:")) as memory:
+    with closing(sqlite3.connect(target, uri=True)) as db, closing(sqlite3.connect(":memory:")) as memory, ExitStack() as stack:
+        if mode in ("auto", "next", "reconcile"):
+            lock = stack.enter_context(LEDGER.with_suffix(".lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         kb = reader(memory)
-        if mode == "reconcile":
+        if mode == "auto":
+            from pilot_report import export
+            status = preflight(LEDGER, kb)
+            if not status["waiting"]:
+                export(list(observations(db, kb)), LEDGER.parent / "pilot-export")
+                print("DONE")
+                return
+            project = sha256(b"OSS License Compliance").hexdigest()
+            budget = authorize_batch(status["reservations"])
+            provider = PilotGemini(os.environ["GEMINI_API_KEY"].strip())
+            def dispatch(left):
+                return send_one(db, kb, provider, project, left, budget)
+
+            try:
+                result = run_batch(db, status["reservations"], budget, dispatch)
+            finally:
+                export(list(observations(db, kb)), LEDGER.parent / "pilot-export")
+            print(result)
+            if result == "UNCERTAIN":
+                raise SystemExit("Stopped. Inspect the local ledger and quota before reconciliation.")
+        elif mode == "reconcile":
             print("Only after the old process stopped and usage was reconciled.")
             project, _ = confirm("CLOSE")
             reconcile(db, project)
@@ -257,5 +295,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        raise SystemExit("Stopped. Run check before resuming. Never reset reservations.") from None
     except (ValueError, ProviderError, sqlite3.Error, OSError, EOFError, ExplanationGate):
         raise SystemExit("Stopped. Check approvals, limits and ledger. Do not retry the same slot.") from None

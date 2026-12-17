@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.21 |
+| Sürüm | 0.22 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-18 |
@@ -491,6 +491,8 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 18 Aralık [keşifsel v2](../06-testing/academic-pilot.md) güncellemesinde AC-016/019 için etiketler korundu. AC-025 ve AC-031 için otomatik şema ve madde kapsamı kontrolleri ayrıldı. Canlı pilot çıktısı ve bağımsız insan puanı yok. SUC-004–006 kapanmadı. AC-037 tam kabul açık.
 
+TST-008/009 [otomatik pilot testleri](../../backend/tests/test_pilot_batch.py) AC-020–030 kapsamındaki sağlayıcı, gizlilik, rezervasyon ve kesinti davranışlarına ek çevrimdışı kanıt sağlar. 30 sahte yanıt canlı AC-021 kanıtına katılmadı. AC-031 için bağımsız insan değerlendirmesi ve AC-037 için tam kabul açık.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -556,3 +558,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.19 | 2026-12-17 | Tarayıcı, güvenlik ve gecikme kanıtları ilişkilendirildi. | TST-004–006 |
 | 0.20 | 2026-12-17 | Pilot ölçümü ve odak regresyonu bağlandı. | TST-007–009 |
 | 0.21 | 2026-12-18 | Keşifsel pilot ile bağımsız kabul ayrıldı. | TST-008–009 |
+| 0.22 | 2026-12-18 | Otomatik akademik deney güvenlik kanıtları bağlandı. | TST-008–009 |

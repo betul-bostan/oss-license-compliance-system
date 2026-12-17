@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.39 |
+| Sürüm | 0.2.40 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-18 |
 
@@ -14,10 +14,10 @@
 | ROOT-CHG-001 | `CHANGELOG.md` | 0.1.37 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.39 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.39 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.40 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.40 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.39 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.40 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -74,7 +74,7 @@
 | REQ-006 | `docs/03-requirements/use-cases.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-US-006 | `docs/03-requirements/user-stories.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.2 | İncelemeye hazır | 04–07 |
-| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.21 | Aktif | 04–09 |
+| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.22 | Aktif | 04–09 |
 | REQ-009 | `docs/03-requirements/software-requirements-specification.md` | 0.2 | Belge düzeyinde kabul edildi | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
@@ -116,10 +116,10 @@
 | DES-007 | `docs/05-design/spdx-normalization-and-parser-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-008 | `docs/05-design/license-knowledge-base-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-009 | `docs/05-design/rule-based-policy-engine-design.md` | 0.1 | İncelemeye hazır | 05 |
-| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.8 | Aktif | 05–09 |
+| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.9 | Aktif | 05–09 |
 | TST-001 | `docs/06-testing/group-one-test-plan.md` | 0.1 | Rapor üzerinden kabul edildi | 09 |
 | TST-RPT-002 | `docs/06-testing/group-two-evaluation.md` | 0.1 | Rapor üzerinden kabul edildi | 09 |
-| TST-RPT-003 | `docs/06-testing/academic-pilot.md` | 0.3 | Kısmi sonuçlar incelemeye hazır | 09 |
+| TST-RPT-003 | `docs/06-testing/academic-pilot.md` | 0.4 | Kısmi sonuçlar incelemeye hazır | 09 |
 | DES-010 | `docs/05-design/llm-and-rag-architecture-design.md` | 0.2 | İncelemeye hazır | 05 |
 | DES-011 | `docs/05-design/ai-output-validation-and-security-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-012 | `docs/05-design/web-ui-prototype-design.md` | 0.1 | İncelemeye hazır | 05 |
@@ -190,3 +190,4 @@ TST-RPT-003 ekleri [v2 girdi](../06-testing/evaluation-inputs-v2.csv), [v2 refer
 | 0.2.37 | 2026-12-17 | Grup 2 rapor kabulü, odak düzeltmesi ve Grup 3 kısmi deney kanıtları kaydedildi. |
 | 0.2.38 | 2026-12-18 | Çevrimdışı teslim kabulü ve canlı deney öncesi denetim kaydedildi. |
 | 0.2.39 | 2026-12-18 | Kullanıcı ön kontrolü, keşifsel v2 ve koşullu yürütüm kaydedildi. |
+| 0.2.40 | 2026-12-18 | Kullanıcı v2 ve Usage kanıtları, otomatik pilot ve sahte sağlayıcı testleri işlendi. |

@@ -4,14 +4,14 @@
 |---|---|
 | Doküman kimliği | TST-RPT-003 |
 | Başlık | Aşama 09 Grup 3 |
-| Sürüm | 0.3 |
+| Sürüm | 0.4 |
 | Durum | Kısmi sonuçlar incelemeye hazır |
 | Oluşturulma tarihi | 2026-12-17 |
 | Güncellenme tarihi | 2026-12-18 |
 
 ## Amaç
 
-[RES-014](../01-domain-research/ai-evaluation-plan.md) kapsamında üç yöntemin aynı sentetik olgulara verdiği kararları ve uygun kollardaki açıklamaları karşılaştırmak. 18 Aralık 2026 tarihinde kullanıcı, teslim süresinde iki bağımsız değerlendiriciye erişilemediği için keşifsel yürütümü onayladı. Her seferinde ücretsiz katman ve kullanılabilir kota doğrulanırsa en çok 30 gerçek Gemini gönderimi yapılabilir. Bu yöntem değişikliği nihai kabul koşullarını değiştirmez.
+[RES-014](../01-domain-research/ai-evaluation-plan.md) kapsamında üç yöntemin aynı sentetik olgulara verdiği kararları ve uygun kollardaki açıklamaları karşılaştırmak. 18 Aralık 2026 tarihinde kullanıcı, teslim süresinde iki bağımsız değerlendiriciye erişilemediği için keşifsel yürütümü onayladı. Oturum başında ücretsiz katman, münhasır kullanım ve güvenli bütçe teyit edilirse en çok 30 gerçek Gemini gönderimi yapılabilir. Bu yöntem değişikliği nihai kabul koşullarını değiştirmez.
 
 ## Kapsam
 
@@ -76,7 +76,7 @@ Tek sabit sayaç `backend/.data/academic-v1.sqlite3` içindedir. SQLite BEGIN IM
 | B | 0/21 etiket mevcut, doğruluk ölçülmedi | Ölçülmedi | Ölçülmedi | 3 sentetik kesinti, 18 bekliyor |
 | C | Çekirdek 21/21 (%100) | Çekirdek 21/21 (%100) | 0/18 (%0) | 3 sentetik kesinti, 6 kaynak engeli, 12 bekliyor |
 
-Tekil kural desteği 7/7, yanlış izin 0/6. A ve C'nin aynı sonuçları ortak karar motorundan gelir. Referansların bağımsız geçerliliği sınanmadı. B ve C'de yalnız sonuçlanan yerel kontrollerde yayın sırasıyla 0/3 ve 0/9. 04 için yanlış sürüm yanıt sonrasında enjekte edilir. 06 için yerel zaman aşımı, 01 ve 07 için C'de yetersiz kanıt vardır. 42 olası B/C gözleminden altı kesinti ve altı kaynak engeli çıkarılınca en çok 30 gönderim kalır. Yeterli kota ve kısa yanıt varsayımıyla 29 dakika bekleme artı 30 yanıt süresi gerekir. Örneğin ortalama 10 saniyede yaklaşık 34 dakika. Kullanıcı teyitleri ve kota beklemeleri hariçtir.
+Tekil kural desteği 7/7, yanlış izin 0/6. A ve C'nin aynı sonuçları ortak karar motorundan gelir. Referansların bağımsız geçerliliği sınanmadı. B ve C'de yalnız sonuçlanan yerel kontrollerde yayın sırasıyla 0/3 ve 0/9. 04 için yanlış sürüm yanıt sonrasında enjekte edilir. 06 için yerel zaman aşımı, 01 ve 07 için C'de yetersiz kanıt vardır. 42 olası B/C gözleminden altı kesinti ve altı kaynak engeli çıkarılınca en çok 30 gönderim kalır. Yeterli kota ve kısa yanıt varsayımıyla otomatik kipte 30 dakika bekleme artı 30 yanıt süresi gerekir. Örneğin ortalama 10 saniyede yaklaşık 35 dakika. Kullanıcı teyitleri ve kota beklemeleri hariçtir.
 
 Yeni canlı gönderim 0. Canlı hata, ret, gecikme, token tüketimi ve doğrulanmış ücret ölçülmedi. Sahte çağrılar bu tabloya canlı gönderim olarak girmez. CSV'deki rule_ms yerel çekirdek süresidir. B kolunun başarısı ve hibrit üstünlük hipotezi hakkında çıkarım yapılamaz.
 
@@ -113,35 +113,73 @@ SUC-005 paydası yayımlanmış bütün iddia–atıf çiftleri, SUC-006 paydas�
 
 OSS License Compliance projesi için kullanıcının bildirdiği Free Tier tavanları 15 RPM, 250.000 TPM ve 500 RPD. 28 günlük 1 RPM, 2.550 TPM ve 1 RPD tepe değerlerinden kalan kapasite hesaplanamaz. v2 aynı dosyada 0 rezervasyon, 30 bekleyen gözlem ve **30** üst sınırı verdi. 296/296 backend testi geçti. 37 pilot testinde sahte 429 sonrası yeniden gönderim engeli, süresi geçen teyit, eksik ve geçersiz kota, v1 etiket eşliği ve madde kapsamı sınandı. Gerçek API çağrısı yok.
 
+### Kullanıcının v2 doğrulaması
+
+18 Aralık 2026 tarihinde kullanıcı kendi terminalinde aşağıdaki ağsız ön kontrolü gerçekleştirdi.
+
+```json
+{"integrity":"ok","reservations":0,"waiting":30,"limit":30,"quota":"NOT_CHECKED","live_authorized":false}
+```
+
+Kullanıcının Google AI Studio Usage gözlemi OSS License Compliance projesinde Gemini 3.5 Flash-Lite için son 28 günde 1 toplam istek, 2.547 girdi tokenı, 488 çıktı tokenı ve %100 görüntülenen başarı oranıdır. Daha önce doğrulanan katman Free Tier. Bildirilen tavanlar 15 RPM, 250.000 girdi TPM ve 500 RPD. Bu geçmiş veriler canlı pilot sonucu, anlık bakiye veya yeni katman doğrulaması sayılmaz. Önceki 2.550 TPM tepe göstergesi farklı bir ölçümdür.
+
 ### Terminalde güvenli yürütüm
 
-1. Aynı çalışma kopyasında, anahtarın önceden tanımlandığı terminalde başlayın. check ağsız ve salt okunurdur. Dosya eksikse yeniden oluşturmayın.
+Aynı çalışma kopyasında macOS terminalini kullanın. GEMINI_API_KEY önceden yalnız yerel ortamda tanımlanmış olmalı. Anahtarı komut satırına yazmayın, dosyaya kaydetmeyin. Aşağıdaki ilk iki komutu ayrı ayrı çalıştırın.
 
 ```sh
 cd ~/Desktop/oss-license-compliance-system/backend
 PYTHONPATH=. .venv/bin/python tests/pilot.py check
 ```
 
-2. [AI Studio proje ve anahtar eşleşmesini](https://aistudio.google.com/api-keys) anahtarı görüntülemeden kontrol edin. Proje OSS License Compliance, model gemini-3.5-flash-lite, kullanım katmanı Free Tier olmalı. [Standart fiyatlandırmada](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) ücretsiz giriş ve çıkışı, [proje kota ekranında](https://aistudio.google.com/rate-limit) güncel limitleri ve kullanımı doğrulayın. Bu sırada başka istemci aynı projeyi kullanmamalı. [Google kota tanımına](https://ai.google.dev/gemini-api/docs/rate-limits) göre günlük sınır Pasifik saatinde gece yarısında sıfırlanır. Anahtar değiştirmek proje kotasını yenilemez.
-3. Yalnız doğrulanmış kalan kapasiteyi kullanın. Güncel kalan değer verilmiyorsa aynı proje ve modelin ilgili dakika ve gün pencerelerindeki eksiksiz tüketimini geçerli tavandan çıkarın. Ölçüm gecikmesi, yalnız geçmiş tepe göstergesi, eksik tüketim veya katman belirsizliğinde **durun**. Bir gönderim için en az 1 RPM, 19.904 girdi TPM ve 1 RPD gerekir. Tüm planın aynı gün tamamlanması için en az 30 kullanılabilir günlük istek gerekir. Bu bir garanti değildir.
-4. Aşağıdaki ağsız komut kullanıcı beyanını sınar. Google’a bağlanmaz. İlk soruda yalnız proje, anahtar eşleşmesi, ücretsiz katman ve tek kullanıcı koşulu doğrulanmışsa FREE yazın. Ardından kalan RPM TPM RPD değerlerini bu sırayla boşlukla ayrılmış üç tam sayı olarak girin. Bilinmiyorsa boş bırakın. USER_REPORTED yerel kontroldür. daily_upper_bound günlük beyanla bekleyen vaka sayısının küçük olanıdır. Kalıcı korumalar daha azına izin verebilir. live_authorized alanı bu kontrolde hep false kalır.
+check salt okunurdur. integrity alanı ok olmalı. live_authorized=false ve quota=NOT_CHECKED bu kontrolde beklenir. Hata varsa otomatik komutu başlatmayın. Eksik sayaç yerine yenisini oluşturmayın.
+
+[AI Studio](https://aistudio.google.com/api-keys) üzerinden anahtarı göstermeden proje eşleşmesini ve Free Tier durumunu yeniden kontrol edin. [Model tarifesinde](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite) standart giriş/çıkış ücretsiz olmalı. [Kota ekranında](https://aistudio.google.com/rate-limit) doğru model ve yukarıdaki üç tavanı doğrulayın. Koşu boyunca aynı projeyi başka hiçbir süreç kullanmamalı. [Google sınırları](https://ai.google.dev/gemini-api/docs/rate-limits) proje düzeyindedir. Günlük sayaç Pasifik saatinde gece yarısında yenilenir. Katman, anahtar eşleşmesi, kullanım bütünlüğü veya eşzamanlılık belirsizse durun.
+
+Tek otomatik başlatma komutu, yalnız bu işlem için gerekli sağlayıcı, model ve sıfır bütçeyi tanımlar.
 
 ```sh
-PYTHONPATH=. .venv/bin/python tests/pilot.py quota
+OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_AI_BUDGET_MICROS=0 PYTHONPATH=. .venv/bin/python tests/pilot.py auto
 ```
 
-5. Her gönderimden hemen önce koşulları tekrar doğrulayın. Aşağıdaki komut yalnız bir gözlem içindir. FREE ve güncel kalan üç sayıyı yeniden girin. Yalnız bu tek isteği başlatmak istiyorsanız SEND yazın. Teyit 60 saniyede sona erer. İnsan incelemesi yapıldığına dair herhangi bir bayrak kullanılmaz. Anahtarı terminale yapıştırmayın.
+Terminal sorusuna **60 saniye içinde tek satır** girilir. Bu satır aynı zamanda koşulların sağlandığına dair kullanıcı beyanı ve kalan deney için yürütüm onayıdır. Boş Enter iptal eder. Shell komutu olarak çalıştırmayın.
+
+- Doğrulanabilen güncel bakiye varsa `RUN FREE EXACT <kalan RPM> <kalan TPM> <kalan RPD>` yazın. Değerler sırasıyla en az 1, 19.904, 1 olmalı. Üst sınırları aşamaz. Kayıt türü USER_REPORTED.
+- Anlık bakiye görünmüyorsa yalnız aynı proje ve model için güncel, eksiksiz, bugünü kapsayan 28 günlük toplamlar ve münhasır kullanım doğrulanabiliyorsa `RUN FREE ESTIMATE <toplam istek> <toplam girdi tokenı>` yazın. Kullanıcının ekranı halen aynı değerleri gösteriyorsa örnek `RUN FREE ESTIMATE 1 2547` olur. Çıktı tokenı, tepe değeri veya binlik ayırıcı girilmez. Kayıt türü LOCAL_ESTIMATE. Gecikmiş kullanım, eksik pencere, güvenilir olmayan sayaç veya yalnız tavan bilgisi yeterli değildir.
+
+### Yerel bütçe ve durma koşulları
+
+[Otomatik yürütücü](../../backend/tests/pilot_batch.py) sağlayıcı hesabını sorgulamaz. ESTIMATE kipinde proje tavanının yarısı beklenmeyen tüketim için ayrılır. Bu yerel ihtiyat payı Google garantisi değildir. Bilinen 28 günlük tüketimin tamamı günlük istek ve dakika girdi bütçesinden düşülür. Panel gecikmesine karşı önceki yerel rezervasyonlar günlük hesaba ayrıca eklenir. Çifte sayım gereğinden erken durdurabilir. Sıfır, eksik veya tutarsız kullanım beyanında başlamayın.
+
+- Günlük yerel pay = 250 − toplam istek − geçmiş yerel rezervasyon. Örnekte 249. Gönderim sayısı en çok bu pay, kalıcı günlük sınır ve kalan 30 yerden en küçüğüdür.
+- Dakikalık yerel girdi payı = 125.000 − toplam girdi. Örnekte 122.453. İstek için 19.904 girdi ve 4.096 çıktı üst sınırı korunur. Kullanılabilir dakika kapasitesi devam eden koşuda yalnız proje başka istemciye kapalıysa varsayılır.
+- Başta 60 saniye sessizlik, sonra her tamamlanan çağrıdan bir sonraki gönderime en az 60 saniye bekleme uygulanır. Terminal 1/30 gibi ilerleme ve durum gösterir. 30 çağrı için en az 30 dakika bekleme ve yanıt süreleri gerekir. Bir saatlik oturum sınırında veya saatler arasında belirgin sapmada yeni gönderim durur.
+- Yerel işlem kilidi auto, next ve reconcile komutlarının aynı sayaçta eşzamanlı çalışmasını önler. SQLite rezervasyonu istekten önce, sonuç ise doğrulamadan sonra kalıcılaşır. Üretimin 24 saatlik koruması değişmez. Ücret sinyali, eksik tüketim, 429, ağ veya sürüm belirsizliğinde otomatik tekrar ya da sağlayıcı değişimi yoktur.
+
+### Durdurma, devam ve dışa aktarım
+
+- Ctrl+C ile durdurun. Beklemede kesildiyse check sonrasında güncel koşulları doğrulayıp aynı auto komutunu yeni bir onayla çalıştırın. VALIDATED ve REJECTED kayıtları tekrar gönderilmez. BUDGET_STOP oturum için yerel payın bittiğini gösterir. DONE tüm gönderim yerlerinin işlendiğini gösterir. Bu durum başarı oranı değildir.
+- İstek sırasında kesinti RESERVED bırakabilir. UNCERTAIN veya RESERVED varken otomatik devam engellenir. Önce export ile durumu inceleyin. Eski işlem tamamen durmadan, tüketim, ücret ve kalan kota doğrulanmadan kapatmayın. Belirsizlik sürüyorsa bekleyin. En az 120 saniye sonra, yalnız teyit edilebiliyorsa aşağıdaki komutta FREE, kesin kalan RPM TPM RPD ve CLOSE girin. Bu işlem gönderim yapmaz. Rezervasyon CLOSED_UNKNOWN olarak sayılmaya devam eder. Sonra check ve auto adımlarını yineleyin.
 
 ```sh
-OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_AI_BUDGET_MICROS=0 PYTHONPATH=. .venv/bin/python tests/pilot.py next
+OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_AI_BUDGET_MICROS=0 PYTHONPATH=. .venv/bin/python tests/pilot.py reconcile
 ```
 
-6. VALIDATED deney çıktısının yerel kontrollerden geçtiğini, REJECTED açıklamanın elendiğini bildirir. Her ikisi de sayılır. Yanıt bittikten sonra en az 60 saniye bekleyin. Bir sonraki gözlem için koşulları yeniden denetleyin. Döngü veya otomatik tekrar kullanmayın. DONE durumunda durun. Kota tükenirse kalan gözlemleri erteleyin.
-7. UNCERTAIN, RESERVED veya belirsiz hatada gönderimi durdurun. Eski sürecin bittiği, kullanım, ücret ve güncel kota doğrulanamadıkça ilerlemeyin. En az 120 saniye sonra yalnız bu koşullar sağlanırsa tek gönderim komutunun sonunda next yerine reconcile kullanın. FREE ve kota adımından sonra CLOSE kaydı tüketilmiş sayarak kapatır. İade veya aynı gözlemi yeniden gönderme yoktur.
-8. Aşağıdaki komut ağsızdır. Sonuçlar .data/pilot-export altında observations.csv ve metrics.csv dosyalarına yazılır. Yerel sayaç, ham yanıt veya özel eşleme dosyalarını paylaşmayın. offline komutu ayrı .data/pilot-offline dizininde yalnız başlangıç planını üretir.
+Otomatik dışa aktarım koşu sonunda ve normal kesintide denenir. Aşağıdaki komut ağsız olarak aynı çıktıları yeniden üretir.
 
 ```sh
 PYTHONPATH=. .venv/bin/python tests/pilot.py export
+```
+
+Yerel .data/pilot-export dizininde observations.csv durumları, hata kodlarını, kota dayanağını ve yerel doğrulamayı, metrics.csv ölçümleri içerir. model-candidates.jsonl, yerel yanlış sürüm müdahalesi öncesindeki ayrıştırılabilir ve gizlilik süzgecini geçen model metinlerini gözlem anahtarıyla tutar. HTTP zarfı saklanmaz. Geçersiz JSON ve hassas metin yerine hata kaydedilir. SQLite, aday çıktıları ve operatör eşlemeleri özeldir. Paylaşmayın veya Git'e eklemeyin.
+
+### Tek gönderim seçeneği
+
+Mevcut komutlar ayrı seçenek olarak korunur. quota ağsız beyan kontrolüdür. next tek gönderim için FREE, kesin kalan üç değer ve SEND ister. Otomatik kip için bu komutlar gerekmez.
+
+```sh
+PYTHONPATH=. .venv/bin/python tests/pilot.py quota
+OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_AI_BUDGET_MICROS=0 PYTHONPATH=. .venv/bin/python tests/pilot.py next
 ```
 
 ## İlgili gereksinimler ve kararlar
@@ -150,7 +188,9 @@ PYTHONPATH=. .venv/bin/python tests/pilot.py export
 
 ## Doğrulama kriterleri
 
-280 backend ve 29 frontend testi geçti. Başarısız, atlanan ve engellenen otomatik test yok. İlk TypeScript denetimi alan türünü daraltamadı. Tür kontrolü düzeltildi ve üretim derlemesi geçti. [Form](../../frontend/src/AnalysisForm.tsx) önceden zamanlanan odak çağrısını React etkin alanı işledikten sonra useLayoutEffect ile yapıyor. [Regresyon testi](../../frontend/tests/api.test.ts) ve 1280 piksel tarayıcıda üç bozuk JSON gönderimiyle manifest odağı ve aria-invalid=true doğrulandı.
+18 Aralık otomatik kip tesliminde 316/316 backend testi geçti. 57 pilot testinin 20’si [otomatik koşuya](../../backend/tests/test_pilot_batch.py) ayrıldı. Sahte taşıma ve sanal saatte 30 benzersiz gönderim, 24 doğrulama ve 6 kasıtlı yanlış sürüm reddi gözlendi. Tek onay, zaman aralığı, devam, dosya kilidi, ücret sinyali, gizlilik, eksik tüketim, bozuk JSON, kesinti ve tamamlanınca dışa aktarım sınandı. Yeni gerçek model çağrısı yok. Gerçek süre ve ücret ölçülmedi. İki bağımsız insan değerlendirmesi bulunmuyor. SUC-005 ve SUC-006 nihai kabulü açık.
+
+İlk Grup 3 koşusunda 280 backend ve 29 frontend testi geçti. Başarısız, atlanan ve engellenen otomatik test yok. İlk TypeScript denetimi alan türünü daraltamadı. Tür kontrolü düzeltildi ve üretim derlemesi geçti. [Form](../../frontend/src/AnalysisForm.tsx) önceden zamanlanan odak çağrısını React etkin alanı işledikten sonra useLayoutEffect ile yapıyor. [Regresyon testi](../../frontend/tests/api.test.ts) ve 1280 piksel tarayıcıda üç bozuk JSON gönderimiyle manifest odağı ve aria-invalid=true doğrulandı.
 
 SUC-001 tam 39 vaka açık. SUC-002 15/15. SUC-003 yanlış izin 0/14. SUC-004 %100, SUC-005 ≥%95, SUC-006 ≥%90 hedefleri açık. SUC-007 çekirdek 1.193/1.254 (%95,14), geniş 1.329/1.397 (%95,13) ile %80 hedefini geçti.
 
@@ -169,3 +209,4 @@ Canlı yürütüm, insan değerlendirmesi, hesap ve maliyet teyidi, tam sistem k
 | 0.1 | 2026-12-17 | Çevrimdışı ölçüm, gönderim kontrolleri ve inceleme paketi hazırlandı. | TST-007–009 |
 | 0.2 | 2026-12-18 | Vaka önerileri, etiketsiz form, sayaç denetimi ve kullanıcı kota gözlemi eklendi. | TST-007–009 |
 | 0.3 | 2026-12-18 | Keşifsel v2, kullanıcı ön kontrolü, 30 gönderim sınırı ve ön ölçümler kaydedildi. | TST-008–009 |
+| 0.4 | 2026-12-18 | Tek onaylı otomatik kip, kullanıcı kullanım kanıtı ve yerel bütçe sınırları kaydedildi. | TST-008–009 |
