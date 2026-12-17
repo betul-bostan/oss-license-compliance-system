@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.35 |
+| Sürüm | 0.2.36 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
@@ -421,9 +421,23 @@ Yol haritası aşama düzeyinde olduğundan kullanıcı dağılımı PLAN-001 de
 
 [TST-001 planı](../06-testing/group-one-test-plan.md) · [Koşu ve ölçüm](../06-testing/README.md#aşama-09-grup-1). 257 backend ve 28 frontend testi geçti. Çekirdek %95,14 ve geniş ölçüm %95,13. Yeni canlı çağrı yok. SUC-001, SUC-004–006, bağımsız pilot incelemesi, RES-014 deneyi ve kesin performans/maliyet koşulları açık.
 
+## Aşama 09 Grup 1 kabulü ve Grup 2
+
+17 Aralık 2026’da kullanıcı TST-001–003 teslimini `8e8ed3e0e31dafd560db8b20e1868456d36b582e` sonuç raporuna dayanarak kabul etti. 257/257 backend, 28/28 frontend, toplam 285 başarılı test, %95,14 çekirdek kapsamı, 15/15 zorunlu kural, 0/14 yanlış ALLOW ve 8/8 REST işlemi kaydedildi. 68/68 gereksinim ve 39/39 kabul kriterinin test izi mevcut. Bu izler nihai kabul anlamına gelmez.
+
+PLAN-001 ve yol haritası aşama düzeyinde kaldı. Kullanıcının Grup 2 dağılımı uygulandı.
+
+| Görev | Çalışma | Sonuç |
+|---|---|---|
+| TST-004 | Frontend ve uçtan uca sistem testleri | WEB-01–09, masaüstünde bozuk JSON hata odağı tekrar kontrol edilmeli. |
+| TST-005 | AI, RAG ve güvenlik | SEC09-01–04 ve bağımsız şema yöntemi. Yeni canlı çağrı yok. |
+| TST-006 | Performans, güvenilirlik ve deney yapılabilirliği | 480 yerel API ölçümü, 0 HTTP hatası. Sınırlı deney modu öneri olarak kaldı. |
+
+[Grup 2 test raporu](../06-testing/group-two-evaluation.md). 259 backend ve 28 frontend testi geçti. SUC-001 ve SUC-004–006 açık. ADR-003 koşullu. Kalan proje kotası doğrulanmadı. Üç tekrar ve yedi pilot korundu. 24 saatlik çağrı koruması değişmedi. Yeni canlı çağrı yapılmadı.
+
 ## Sonraki görev
 
-Grup 1 kullanıcı incelemesi bekleniyor. TST-004 ve Aşama 10 başlatılmadı.
+Grup 2 kullanıcı incelemesi ve deney önerisi için karar bekleniyor. TST-007 ve Aşama 10 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -466,3 +480,4 @@ Grup 1 kullanıcı incelemesi bekleniyor. TST-004 ve Aşama 10 başlatılmadı.
 | 0.2.33 | 2026-12-17 | Gemini tercihi, bağlam iyileştirmesi ve bekleyen canlı deneme kaydedildi. |
 | 0.2.34 | 2026-12-17 | INT-006 kullanıcı kanıtı ve INT-007–009 kapanış değerlendirmesi işlendi. |
 | 0.2.35 | 2026-12-17 | Entegrasyon kabulü ve Aşama 09 Grup 1 kanıtları kaydedildi. |
+| 0.2.36 | 2026-12-17 | Grup 1 rapor kabulü ve TST-004–006 test kanıtları kaydedildi. |

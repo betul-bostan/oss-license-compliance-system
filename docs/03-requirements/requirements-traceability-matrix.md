@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.18 |
+| Sürüm | 0.19 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-17 |
@@ -467,6 +467,17 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 | AC-038 | SUC-007 | 174 çekirdek testinde %95,14. Geniş ölçüm %95,13. |
 | AC-039 | TP-08, INT-001 | Önceki kurulum kanıtı var. Temiz hedef ortam kabulü bu grupta tekrarlanmadı. |
 
+### Aşama 09 Grup 2 test izleri
+
+[Grup 2 test raporu](../06-testing/group-two-evaluation.md) · 68 gereksinim ve 39 AC için izleme kapsamı korunur. Son gözlemler Grup 1 satırlarını tamamlar. Nihai kabul için tüm alt koşullar birlikte sınanmalıdır.
+
+| Görev | İlgili AC | Kanıt ve kalan koşul |
+|---|---|---|
+| TST-004 | AC-001–006, 009, 013, 017–019 | WEB-01–06. Gerçek dosyalar ve örnek ek kanıtla üç politika etiketi görüldü. Masaüstü bozuk JSON odağı açık. |
+| TST-004 | AC-030, 032–035 | WEB-07–09. Kesintide rapor, 390/1280 piksel, geçmişte Enter, odak ve yeniden açma sınandı. Ekran okuyucu ve fiziksel cihaz sınanmadı. |
+| TST-005 | AC-020–030 | SEC09-01–04. Çapraz referans, istisna, olumsuz yanıt ve rezervasyon regresyonları geçti. AC-021 için yalnız önceki kullanıcı kanıtı var. AC-025 için bağımsız yöntem hazır. Tam yayın kümesi ölçülmedi. |
+| TST-006 | AC-031, 036–039 | Dört veri kümesinde 30'ar seri ölçüm. Gecikme eşiği açık. RES-014 yürütülmedi. Tam kabul ve temiz ortam açık. AC-038 için Grup 1 ölçümü korunur. |
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -529,3 +540,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.16 | 2026-12-17 | Gemini ve bağlam izleri eklendi. | INT-004–006 |
 | 0.17 | 2026-12-17 | Canlı örnek ve entegrasyon testleri bağlandı. | INT-006–009 |
 | 0.18 | 2026-12-17 | 39 kabul kriterinin test izi ve açık gözlemleri eklendi. | TST-001–003 |
+| 0.19 | 2026-12-17 | Tarayıcı, güvenlik ve gecikme kanıtları ilişkilendirildi. | TST-004–006 |

@@ -131,3 +131,7 @@ Depo kökünden çalıştırma. Gerçek yerel HTTP sınaması geri döngü portu
 | TV09-10 | İşlem ortasında politika yazma hatası ve başka analize FK | Geri alma, eski rapor korunur, çapraz bağ reddedilir | 500, önceki rapor aynı, foreign_key_check boş, integrity_check ok, engel kalkınca 201. Ayrı FK denemesi IntegrityError | Geçti | [SQLite](../../backend/tests/test_analysis_api.py) |
 
 SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0 ve compatibility-1.0.1 sürümlerinde madde kimlikleri tekrar okunarak kontrol edildi. Önceki kural testleri korundu. Sekiz işlemi aynı süreçteki FastAPI istemcisine ek olarak gerçek yerel HTTP ile sınayan test `test_all_eight_routes_on_loopback_with_sqlite_and_offline_provider` geçti. [INT-006 kullanıcı çağrısı](#aşama-08-grup-3) ayrı tarihî kanıttır. Bu grupta gerçek model çağrısı sıfırdır.
+
+## Aşama 09 Grup 2
+
+[Tarayıcı kanıtları, AI denetimi, performans tablosu ve deney koşulları](group-two-evaluation.md). Grup 1 rapor üzerinden kabul edildi. 259 backend ve 28 frontend testi geçti. Tarayıcı ve ölçüm tekrarları bu toplama dahil değildir. Nihai kabul açık.

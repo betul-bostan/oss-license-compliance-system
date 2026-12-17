@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.35 |
+| Sürüm | 0.2.36 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
@@ -43,7 +43,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-**Aşama 09 Grup 1 incelemeye hazır.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
+**Aşama 09 Grup 2 incelemeye hazır.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
 
 Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
 
@@ -204,9 +204,17 @@ TST-001–003 kapsamında 68 gereksinim ve 39 AC eşlendi, 15 zorunlu kural vaka
 
 [TST-001 planı](../06-testing/group-one-test-plan.md) · [Koşu ve ölçüm](../06-testing/README.md#aşama-09-grup-1). 257 backend ve 28 frontend testi geçti. Çekirdek %95,14 ve geniş ölçüm %95,13. Yeni canlı çağrı yok. SUC-001, SUC-004–006, bağımsız pilot incelemesi, RES-014 deneyi ve kesin performans/maliyet koşulları açık.
 
+## Aşama 09 Grup 1 kabulü ve Grup 2
+
+17 Aralık 2026’da kullanıcı TST-001–003 teslimini `8e8ed3e0e31dafd560db8b20e1868456d36b582e` sonuç raporuna dayanarak kabul etti. 257/257 backend, 28/28 frontend, toplam 285 başarılı test, %95,14 çekirdek kapsamı, 15/15 zorunlu kural, 0/14 yanlış ALLOW ve 8/8 REST işlemi kaydedildi. 68/68 gereksinim ve 39/39 kabul kriterinin test izi mevcut. Bu izler nihai kabul anlamına gelmez.
+
+TST-004 tarayıcı akışları, TST-005 AI güvenliği ve TST-006 gecikme ölçümleri tamamlandı. Bozuk JSON sonrası masaüstü odağı, fiziksel cihaz ve ekran okuyucu doğrulaması açık.
+
+[Grup 2 test raporu](../06-testing/group-two-evaluation.md). 259 backend ve 28 frontend testi geçti. SUC-001 ve SUC-004–006 açık. ADR-003 koşullu. Kalan proje kotası doğrulanmadı. Üç tekrar ve yedi pilot korundu. 24 saatlik çağrı koruması değişmedi. Yeni canlı çağrı yapılmadı.
+
 ## Sonraki görev
 
-Grup 1 kullanıcı incelemesi bekleniyor. TST-004 ve Aşama 10 başlatılmadı.
+Grup 2 kullanıcı incelemesi ve deney önerisi için karar bekleniyor. TST-007 ve Aşama 10 başlatılmadı.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -259,3 +267,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.33 | 2026-12-17 | Gemini tercihi, bağlam iyileştirmesi ve bekleyen canlı deneme kaydedildi. |
 | 0.2.34 | 2026-12-17 | INT-006 kullanıcı kanıtı ve INT-007–009 kapanış değerlendirmesi işlendi. |
 | 0.2.35 | 2026-12-17 | Entegrasyon kabulü ve Aşama 09 Grup 1 kanıtları kaydedildi. |
+| 0.2.36 | 2026-12-17 | Grup 1 rapor kabulü ve TST-004–006 test kanıtları kaydedildi. |
