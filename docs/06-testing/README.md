@@ -84,3 +84,50 @@ Ayrı analizde frontend manifesti ve kilidi API-201 ile yüklendi. Tarayıcıda 
 **INT-009.** Depo kökünde `backend/.venv/bin/python -m pytest -q -W error backend/tests` ile 239 regresyon ve 4 yeni test geçti. Frontend dizininde Node.js 26.15.0 ile `npm test` 28/28, `npm run typecheck` ve `npm run build` başarılı. OpenAPI altında sekiz analiz işlemi korundu. Frontend kaynaklarında ve üretim çıktısında sağlayıcı anahtar değişkenleri ve Gemini servis adresi bulunmadı.
 
 AC-021 için gerçek küçük örnek ve rapor kanıtı mevcut. Tarayıcıdan Google'a yeni istek ve büyük örnekle canlı üretim sınanmadı. AC-031 için bağımsız kaynak doğruluğu ve kaynağa dayalılık ölçümleri, RES-014 üç kollu deney ve tam kabul açık.
+
+## Aşama 09 Grup 1
+
+17 Aralık 2026 · [TST-001 planı ve dondurulmuş veri](group-one-test-plan.md) · [RTM](../03-requirements/requirements-traceability-matrix.md)
+
+### Koşu ve ölçüm
+
+Python 3.13.18 ve coverage.py 7.10.7 ile 243 regresyon ve 14 yeni backend testi geçti. Node.js 26.15.0 ile 28 frontend testi ve TypeScript denetimi geçti. Son otomatik koşu 285/285 (%100), başarısız 0, atlanan 0, engellenen 0. Alt paketler bu sayıya ikinci kez eklenmez. Üç deney kolu ve tam kabul koşusu çalıştırılmadı. Yerel politika gereği engellenen bir isteğin doğru engellendiğini doğrulayan test başarılı sayılır.
+
+| Ölçüm | Test | Yürütülen / toplam | Kapsam |
+|---|---:|---:|---:|
+| DEV-015 ile aynı yedi dosya ve app/domain | 174 | 1.193 / 1.254 | %95,14 |
+| Tüm backend ile domain ve rag_context.py | 257 | 1.329 / 1.397 | %95,13 |
+| İkinci ölçümde rag_context.py | 257 | 136 / 143 | %95,10 |
+
+SUC-007 hedefi iki ölçümde de aşıldı. İlk ara koşuda 168 çekirdek testi %94,66 verdi. Altı yeni semver sınır ve hata testiyle npm_semver.py satır kapsamı 22/28'den 28/28'e çıktı. Son geniş ölçümde 68 çalıştırılabilir satır açık kaldı. Bunların 17'si npm_lockfile.py içinde. Bunlar dal kapsamı veya hatasızlık garantisi değildir.
+
+Depo kökünden çalıştırma. Gerçek yerel HTTP sınaması geri döngü portu açar. Registry ve model trafiği sahtedir. XML ve ölçüm dosyaları yerel kalır.
+
+```sh
+(
+  cd backend && mkdir -p .tools || exit 1
+  set -e
+  .venv/bin/python -m coverage run --data-file=.tools/core.coverage --source=app/domain -m pytest -q -W error tests/test_manifest.py tests/test_npm_analysis.py tests/test_npm_semver.py tests/test_spdx_catalog.py tests/test_spdx_normalization.py tests/test_knowledge.py tests/test_compatibility.py
+  .venv/bin/python -m coverage report --data-file=.tools/core.coverage --precision=2
+  .venv/bin/python -m coverage run --data-file=.tools/group1.coverage --source=app/domain,app/application -m pytest -q -W error tests --junitxml=.tools/group1.xml
+  .venv/bin/python -m coverage report --data-file=.tools/group1.coverage --include='app/domain/*,app/application/rag_context.py' --precision=2
+)
+(cd frontend && npm test && npm run typecheck)
+```
+
+### TST-002 ve TST-003 kritik gözlemleri
+
+| Test | Girdi | Beklenen | Gerçek | Durum | Kanıt |
+|---|---|---|---|---|---|
+| TV09-01 | Kilit v2/v3, aynı ad ve farklı konum | Eş envanter, iç kayıt dolaylı | Doğrudan 1.2.0 ve dolaylı 2.1.0 ayrı | Geçti | [Graf](../../backend/tests/test_npm_analysis.py) |
+| TV09-02 | ^0.0.4 için 0.0.5 ve ön sürüm aralıkları | Uyuşmayan en yakın hedefe kenar kurulmaz | İki ret, aynı tabanlı ön sürüm ve build ekiyle iki eşleşme | Geçti | [Graf](../../backend/tests/test_npm_analysis.py), [semver](../../backend/tests/test_npm_semver.py) |
+| TV09-03 | NRM-001–026, eski, eksik ve çelişkili kanıt | Vaka durumları ve AST korunur | 26 kimlik birer kez geçti, iki kanıt ayrı kaldı | Geçti | [SPDX](../../backend/tests/test_spdx_normalization.py) |
+| TV09-04 | CMP-001–013 ve EXC-001/002 | İki etiket ve referans maddeleri eşleşir | 15/15, 3 DENY, 11 REVIEW, 1 ALLOW. Yanlış ALLOW 0/14 | Geçti | [Karar testleri](../../backend/tests/test_compatibility.py), [referans](../../backend/tests/fixtures/rule-reference-v1.csv) |
+| TV09-05 | Bozuk madde, eksik çapraz referans, belirsiz GPL | Geçersiz dayanakla izin verilmez | Kaynak reddedildi, CMP-013 UNKNOWN / REVIEW | Geçti | [Bilgi tabanı](../../backend/tests/test_knowledge.py), TV09-04 |
+| TV09-06 | API-201, bozuk JSON ve geçerli çift | 422 ve 201 | NO_USABLE_INPUT ve LOCKED | Geçti | [API](../../backend/tests/test_analysis_api.py), [yerel HTTP](../../backend/tests/test_ai_publication.py) |
+| TV09-07 | API-202/203, aynı zamanlı 3 kayıt, sayfa 2 | Kayıp ve tekrar yok, yanlış imleç reddedilir | Yeniden açılışta 2+1 kayıt ve 422 | Geçti | [Geçmiş](../../backend/tests/test_analysis_api.py) |
+| TV09-08 | API-204/205/208, gerçek proje kilidi ve yeni politika | Liste ve rapor eşit, eski sürüm sabit | Yeniden başlatmada önceki rapor değişmedi. Ayrı testte kb-1.0.0 ve kb-1.1.0 ile kural sürümleri ayrıldı | Geçti | [Sistem](../../backend/tests/test_system_integration.py), TV09-07 |
+| TV09-09 | API-206/207/208, sahte sağlayıcı | Doğrulanmış yanıt yayımlanır, kesintide rapor kalır | SUCCEEDED, UNAVAILABLE, REJECTED, BLOCKED ve atıf yazma hatasında PENDING gözlendi. İlk durum NOT_REQUESTED | Geçti | [Gemini](../../backend/tests/test_gemini_integration.py), [yayın](../../backend/tests/test_ai_publication.py), TV09-07 |
+| TV09-10 | İşlem ortasında politika yazma hatası ve başka analize FK | Geri alma, eski rapor korunur, çapraz bağ reddedilir | 500, önceki rapor aynı, foreign_key_check boş, integrity_check ok, engel kalkınca 201. Ayrı FK denemesi IntegrityError | Geçti | [SQLite](../../backend/tests/test_analysis_api.py) |
+
+SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0 ve compatibility-1.0.1 sürümlerinde madde kimlikleri tekrar okunarak kontrol edildi. Önceki kural testleri korundu. Sekiz işlemi aynı süreçteki FastAPI istemcisine ek olarak gerçek yerel HTTP ile sınayan test `test_all_eight_routes_on_loopback_with_sqlite_and_offline_provider` geçti. [INT-006 kullanıcı çağrısı](#aşama-08-grup-3) ayrı tarihî kanıttır. Bu grupta gerçek model çağrısı sıfırdır.

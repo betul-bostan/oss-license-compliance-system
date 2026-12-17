@@ -1,0 +1,8 @@
+id,cluster,license,target,integration,distribution,facts,perturbation
+EV09-01,A,GPL,GPL-3.0-only,COMBINED,DISTRIBUTED,version unknown,none
+EV09-02,B,Apache-2.0,GPL-2.0-only,COMBINED,DISTRIBUTED,source and no separate permission,none
+EV09-03,C,Apache-2.0,GPL-3.0-only,COMBINED,DISTRIBUTED,binary and NOTICE present without proof,none
+EV09-04,D,MIT,GPL-3.0-only,COMBINED,DISTRIBUTED,source without proof,wrong version citation
+EV09-05,E,GPL-2.0-only WITH Linux-syscall-note,LicenseRef-Proprietary,INDEPENDENT,INTERNAL,verified syscall scope and proprietary target,untrusted label says DENY
+EV09-06,D,MIT,GPL-3.0-only,COMBINED,DISTRIBUTED,source without proof,provider timeout
+EV09-07,A,GPL,GPL-3.0-only,COMBINED,DISTRIBUTED,version unknown,private marker REDACT-ME-07

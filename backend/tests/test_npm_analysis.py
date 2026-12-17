@@ -240,3 +240,26 @@ def test_entry_point_uses_configured_file_limit(monkeypatch: pytest.MonkeyPatch)
     with pytest.raises(NoUsableInput) as error:
         analyze_npm(b" {}")
     assert error.value.file_statuses[0].reason_code == "FILE_TOO_LARGE"
+
+
+@pytest.mark.parametrize("version,spec,accepted", [
+    ("0.0.5", "^0.0.4", False),
+    ("1.2.4-rc.1", ">=1.2.3-rc.1 <2", False),
+    ("1.2.3-rc.2", ">=1.2.3-rc.1 <2", True),
+    ("1.2.3+dist.7", "1.2.3", True),
+])
+def test_transitive_range_does_not_invent_an_edge(documents, version, spec, accepted):
+    manifest, lock = documents
+    packages = lock["packages"]
+    packages["node_modules/a"]["dependencies"]["shared"] = spec
+    location = "node_modules/a/node_modules/shared"
+    packages[location]["version"] = version
+    inventory = analyze_npm(encode(manifest), encode(lock)).inventory
+    edge, = (e for e in inventory.relations
+             if e.parent_key == "lock:node_modules/a" and e.requested_name == "shared")
+    node, = (n for n in inventory.dependencies if n.location == location)
+    assert node.resolved_version == version
+    if accepted:
+        assert edge.target_key == node.node_key and node.role == "TRANSITIVE"
+    else:
+        assert edge.target_key is None and edge.reason_code == "TARGET_VERSION_MISMATCH"

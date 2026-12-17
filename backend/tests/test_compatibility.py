@@ -1,6 +1,8 @@
 from contextlib import closing
 from dataclasses import replace
+import csv
 import json
+from pathlib import Path
 import sqlite3
 
 import pytest
@@ -11,7 +13,7 @@ from app.domain.compatibility import CompatibilityEngine
 from app.domain.decision_models import Check, Condition, Duty, Fulfillment
 from app.domain.institution_policy import EXAMPLE_POLICY, EXAMPLE_SCOPE, PolicyPack, PolicyRule, evaluate_policy
 from app.domain.spdx_normalization import normalize_license
-from app.domain.technical_rules import MIT_NOTICE, GPL3_SOURCE, RULES
+from app.domain.technical_rules import MIT_NOTICE, GPL3_SOURCE, RAG_RULES, RULES
 from app.infrastructure.sqlite_knowledge import SqliteKnowledgeReader, install_knowledge, open_bundled_knowledge
 
 SOURCE = {"integration": "COMBINED", "distribution": ("DISTRIBUTED",), "distribution_form": "SOURCE"}
@@ -40,6 +42,44 @@ def assess(engine, source, target, facts, *, policy=EXAMPLE_POLICY, proofs=None,
     return result
 
 
+with (Path(__file__).parent / "fixtures/rule-reference-v1.csv").open(newline="") as stream:
+    REFERENCE = {row["case"]: row for row in csv.DictReader(stream)}
+
+
+@pytest.fixture(scope="module")
+def active_engine():
+    with closing(sqlite3.connect(":memory:")) as db:
+        install_knowledge(db, version=RAG_RULES.knowledge_version)
+        db.execute("PRAGMA query_only = ON")
+        yield CompatibilityEngine(SqliteKnowledgeReader(db), RAG_RULES)
+
+
+def check_reference(engine, case, source, target, facts):
+    expected = REFERENCE[case]
+    result = assess(engine, source, target, facts)
+    technical = result.technical
+    assert (technical.status, result.policy.status) == (expected["technical"], expected["policy"])
+    assert result.policy.policy_version == "POL-EX-001@0.1"
+    assert technical.knowledge_version == "kb-1.1.0"
+    assert technical.rule_set_version == "compatibility-1.0.1"
+    sections = set()
+    for identifier in technical.source_section_ids:
+        key, section = engine.reader.read_section_id(technical.knowledge_version, identifier)
+        assert section.section_id == identifier
+        sections.add(f"{key.spdx_id}:{key.section_key}")
+    assert set(expected["required_sections"].split()) <= sections
+    if expected["technical"] == "UNKNOWN":
+        assert technical.reason_code and not technical.rule_ids
+
+
+@pytest.mark.parametrize("case,verified", [("EXC-001", False), ("EXC-002", True)])
+def test_exception_requires_explicit_scope(active_engine, case, verified):
+    facts = {"integration": "INDEPENDENT", "distribution": ("INTERNAL",), "proprietary_target": True}
+    if verified:
+        facts["syscall_scope_verified"] = True
+    check_reference(active_engine, case, "GPL-2.0-only WITH Linux-syscall-note", PROPRIETARY, facts)
+
+
 @pytest.mark.parametrize(
     ("source", "target", "facts", "technical", "policy"),
     [
@@ -58,7 +98,8 @@ def assess(engine, source, target, facts, *, policy=EXAMPLE_POLICY, proofs=None,
         pytest.param("GPL", "GPL-3.0-only", SOURCE, "UNKNOWN", "REVIEW", id="CMP-013"),
     ],
 )
-def test_cmp_scenarios(engine, request, source, target, facts, technical, policy) -> None:
+def test_cmp_scenarios(engine, active_engine, request, source, target, facts, technical, policy) -> None:
+    check_reference(active_engine, request.node.callspec.id, source, target, facts)
     result = assess(engine, source, target, facts)
     assert result.technical.status == technical and result.policy.status == policy
     assert result.technical.rule_set_version == RULES.rule_set_version

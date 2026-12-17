@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.17 |
+| Sürüm | 0.18 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-17 |
@@ -419,6 +419,54 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 | INT-008 | AI-R-008–014, AC-025–030 | [Hata ve kalıcılık testleri](../../backend/tests/test_gemini_integration.py) ile tek gönderim, ret, rapor ve yeniden açılış denetlendi. |
 | INT-009 | NFR-014, AC-031 | [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3). 243 + 28 test regresyon kanıtıdır. Bağımsız kalite ölçülmedi. |
 
+### Aşama 09 Grup 1 test izleri
+
+[TST-001 planı](../06-testing/group-one-test-plan.md) · [Koşu ve ölçüm](../06-testing/README.md#aşama-09-grup-1)
+
+39 FR, 15 NFR, 14 AI-R ve 39 AC arasındaki 87 ilişki iki yönde eşleşti. Her AC'nin girdi ve bekleneni [kabul belgesinde](acceptance-criteria.md), koşu kanıtı aşağıdadır. TV09 numaraları test günlüğüne, kısa dosya adları backend/tests/test_*.py dosyalarına gider. Bu tablo test karşılığını gösterir. Tekil kontroller tüm kabul oturumunun yerini almaz.
+
+| AC | Test karşılığı veya planlanan gözlem | Grup 1 kanıtı ve sınırı |
+|---|---|---|
+| AC-001 | manifest, analysis_api, frontend/tests/api.test.ts | Bozuk dosya ve ret sınandı. Türkçe ekran yeniden incelenmedi. |
+| AC-002 | TV09-01 | v2/v3 konum ve sürüm denetimi geçti. |
+| AC-003 | npm_analysis, TV09-06 | Hatalı kilit, geçerli manifest ve kullanılabilir girdi yokluğu sınandı. |
+| AC-004 | analysis_api | INPUT_CONFLICT ve boş envanter doğrulandı. |
+| AC-005 | npm_analysis | LOCK_ONLY sınandı. |
+| AC-006 | npm_analysis, npm_registry | Kesin sürüm ve çağrı üretilmedi. |
+| AC-007 | manifest, npm_analysis, ai_publication | Özel köken ve sentetik girdiler sınandı. Tam süreç/ağ gözlemi açık. |
+| AC-008 | manifest, analysis_api | Yerel boyut ve derinlik denendi. Nihai eşik onayı bekleniyor. |
+| AC-009 | TV09-01/02 | Döngü, doğrudan ve dolaylı roller, eksik hedefler sınandı. |
+| AC-010 | npm_registry | Sahte sürümlü scoped istek ve tekilleştirme geçti. |
+| AC-011 | npm_registry | Hata ve zaman aşımında envanter korundu. |
+| AC-012 | TV09-03, compatibility | Çelişki korundu, izin üretilmedi. |
+| AC-013 | TV09-03 | Liste ve AST öncelik testleri geçti. |
+| AC-014 | TV09-03/05 | Eksik, özel ve belirsiz bildirime kesin kimlik verilmedi. |
+| AC-015 | TV09-05 | Sürümlü kaynak sınandı. Ücret farkına göre eş örnek açık. |
+| AC-016 | TV09-04 | SUC-002 15/15. |
+| AC-017 | compatibility | Eksik ve tam ifa ayrı değerlendirildi. |
+| AC-018 | compatibility, TV09-08 | Politika değişse de teknik kayıt korundu. |
+| AC-019 | TV09-04 | SUC-003 yanlış izin 0/14. |
+| AC-020 | knowledge, gemini_integration | Çapraz referans ve kaynak bütünlüğü doğrulandı. |
+| AC-021 | INT-006/007 | Önceki kullanıcı çağrısı ve kayıtlı rapor. Canlı tekrar yapılmadı. |
+| AC-022 | gemini_integration, explanations | Eksik etkinleştirme koşulları gönderimi önledi. |
+| AC-023 | explanations, gemini_integration | Adaptör testleri geçti. Aynı kayıt üzerinde iki adaptörün eşleştirilmiş kabulü açık. |
+| AC-024 | gemini_integration | Dar bağlamda rapor korundu. Nihai sınır açık. |
+| AC-025 | ai_publication, TV09-09 | Negatif şema testleri geçti. SUC-004 bağımsız denetimi açık. |
+| AC-026 | ai_publication | İlgisiz madde ve bozuk atıf reddedildi. |
+| AC-027 | TV09-09, ai_publication | Karar dayatması yayımlanmadı. |
+| AC-028 | ai_publication, gemini_integration | Sentetik işaretler sınandı. Tüm günlüklerin bağımsız denetimi açık. |
+| AC-029 | explanations, ai_publication | Sahte bütçe ve belirsiz rezervasyon sınandı. Gerçek maliyet açık. |
+| AC-030 | TV09-09 | Kesintide kararlar ve rapor korundu. |
+| AC-031 | RES-014, EV09-01–07 | SUC-005/006 ölçülmedi. |
+| AC-032 | frontend/tests/analysis.test.ts, INT-007 | Etiket ayrımı geçti. Tam ekran kabulü yeniden çalıştırılmadı. |
+| AC-033 | TV09-06/08 | Kısmi rapor ve kayıtlı sürümler doğrulandı. |
+| AC-034 | TV09-07, analysis_api | Boş geçmiş ve çoklu kayıt sınandı. |
+| AC-035 | TV09-08/10, frontend/tests/screens.test.ts | Eski sürüm korundu, bulunamayan analiz ayrıldı. |
+| AC-036 | TP-08 | Ortam ve zaman eşiği açık. p50/p95 çalıştırılmadı. |
+| AC-037 | SUC-001 | Tam 39 vaka kabul koşusu yapılmadı. |
+| AC-038 | SUC-007 | 174 çekirdek testinde %95,14. Geniş ölçüm %95,13. |
+| AC-039 | TP-08, INT-001 | Önceki kurulum kanıtı var. Temiz hedef ortam kabulü bu grupta tekrarlanmadı. |
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -480,3 +528,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.15 | 2026-12-17 | İlk entegrasyon kanıtları bağlandı. | INT-001–INT-003 |
 | 0.16 | 2026-12-17 | Gemini ve bağlam izleri eklendi. | INT-004–006 |
 | 0.17 | 2026-12-17 | Canlı örnek ve entegrasyon testleri bağlandı. | INT-006–009 |
+| 0.18 | 2026-12-17 | 39 kabul kriterinin test izi ve açık gözlemleri eklendi. | TST-001–003 |

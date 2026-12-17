@@ -10,6 +10,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- TST-001–003 ile test planı, ayrı pilot veri ve referans kümesi, 14 yeni backend testi ve 39 kabul izi eklendi. Aşama 08 entegrasyon kabulü ve ADR-003 erişim düzeltmesi kaydedildi.
+
 - INT-004–006 ile koşullu Gemini adaptörü, ücretsiz deneme kontrolü ve 17 çevrimdışı test eklendi. RAG, bağlam daraldığında madde metinlerini koruyarak yinelenen ifade seçeneklerini azaltır. Kullanıcının küçük örnekle gerçekleştirdiği canlı bağlantı daha sonra doğrulandı.
 
 - INT-001–003 kapsamında Node 26 LTS yaması sabitlendi, SQLite yeniden başlatma ve gerçek npm entegrasyon testleri ile güvenli API hazırlık rehberi eklendi.

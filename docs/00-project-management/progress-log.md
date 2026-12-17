@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.34 |
+| Sürüm | 0.2.35 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
@@ -407,9 +407,23 @@ INT-001–003 ile yerel kurulum, sekiz REST işlemi, kalıcılık ve sağlayıc�
 
 INT-007–009 kapsamında kayıtlı gerçek açıklama tarayıcıda doğrulandı. 82 bağımlılıklı yeni analizde HTTP yanıtı simüle edildi. 243 backend ve 28 frontend testi geçti. [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3) ve [güvenli çalıştırma](../../backend/README.md#gemini-kaydını-web-arayüzünde-kontrol-etme). ADR-003 koşullu. Canlı web gönderimi, devam eden ücretsiz erişim, bağımsız ölçümler ve tam kabul açık.
 
+## Aşama 08 kabulü ve Aşama 09 Grup 1
+
+17 Aralık 2026’da kullanıcı, `1bc275ab3e99ee506d85bd2c933268967fc4379b` tesliminin paylaşılan raporuna dayanarak INT-001–009 geliştirme ve entegrasyonunu kabul etti. 243 backend ve 28 frontend testi, sekiz REST işlemi, SQLite kalıcılığı, hata yönetimi ve kullanıcının canlı Gemini çağrısındaki dört atfın Türkçe açıklamayla tarayıcıda görüntülenmesi bu kabulün dayanaklarıdır. Nihai sistem kabulü açık. ADR-003 v0.6 koşullu kalır.
+
+Yol haritası aşama düzeyinde olduğundan kullanıcı dağılımı PLAN-001 değiştirilmeden uygulandı.
+
+| Görev | Uygulama planı | Sonuç |
+|---|---|---|
+| TST-001 | Test planı ve değerlendirme veri kümesi | 68 gereksinim, 39 AC ve 87 bağ kontrol edildi. Yedi pilot hazır, bağımsız inceleme bekliyor. |
+| TST-002 | Birim testleri ve çekirdek doğruluk | NRM 26/26, CMP 13/13, EXC 2/2. Zorunlu kural kümesi 15/15, yanlış ALLOW 0/14. |
+| TST-003 | API ve veritabanı entegrasyon testleri | Sekiz yerel HTTP işlemi, geçmiş, sürüm, FK, geri alma ve sahte AI kesintisi sınandı. |
+
+[TST-001 planı](../06-testing/group-one-test-plan.md) · [Koşu ve ölçüm](../06-testing/README.md#aşama-09-grup-1). 257 backend ve 28 frontend testi geçti. Çekirdek %95,14 ve geniş ölçüm %95,13. Yeni canlı çağrı yok. SUC-001, SUC-004–006, bağımsız pilot incelemesi, RES-014 deneyi ve kesin performans/maliyet koşulları açık.
+
 ## Sonraki görev
 
-Aşama 08 kullanıcı incelemesine hazır. Onay bekleniyor. Aşama 09 başlatılmadı. RES-014 üç kollu deney ve AC-031 ölçümleri o aşamaya aittir.
+Grup 1 kullanıcı incelemesi bekleniyor. TST-004 ve Aşama 10 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -451,3 +465,4 @@ Aşama 08 kullanıcı incelemesine hazır. Onay bekleniyor. Aşama 09 başlatıl
 | 0.2.32 | 2026-12-17 | Aşama 07 yerel kabulü ve INT-001–003 teslimi işlendi. |
 | 0.2.33 | 2026-12-17 | Gemini tercihi, bağlam iyileştirmesi ve bekleyen canlı deneme kaydedildi. |
 | 0.2.34 | 2026-12-17 | INT-006 kullanıcı kanıtı ve INT-007–009 kapanış değerlendirmesi işlendi. |
+| 0.2.35 | 2026-12-17 | Entegrasyon kabulü ve Aşama 09 Grup 1 kanıtları kaydedildi. |

@@ -121,3 +121,46 @@ def test_history_preserves_pinned_versions_and_rejects_cross_analysis_edges(tmp_
                    VALUES ('invalid',?,?,'cross-analysis','RUNTIME','CONFIRMED')""",
                 (older.json()["analysisId"], foreign_dependency),
             )
+
+
+def test_history_ties_and_cursor_isolation_across_restart(tmp_path):
+    path = tmp_path / "history.sqlite"
+    app = create_app(path)
+    ids = [upload(app, lock=LOCK).json()["analysisId"] for _ in range(3)]
+    with app.state.database.connect() as db:
+        db.execute("UPDATE analyses SET created_at=(SELECT MAX(created_at) FROM analyses)")
+        db.commit()
+    first = request(BASE, app=app, params={"limit": 2}).json()
+    assert first["nextCursor"]
+    reopened = create_app(path)
+    last = request(BASE, app=reopened, params={"cursor": first["nextCursor"], "limit": 2}).json()
+    assert last["nextCursor"] is None
+    assert [row["analysisId"] for row in first["items"] + last["items"]] == sorted(ids, reverse=True)
+    left, right = (f"{BASE}/{key}/dependencies" for key in ids[:2])
+    cursor = request(left, app=reopened, params={"limit": 1}).json()["nextCursor"]
+    assert cursor
+    for url in (right, BASE):
+        assert request(url, app=reopened, params={"cursor": cursor}).status_code == 422
+    assert request(left, app=reopened, params={"cursor": first["nextCursor"]}).status_code == 422
+
+
+def test_failed_second_analysis_keeps_existing_snapshot_and_recovers(tmp_path):
+    path = tmp_path / "rollback.sqlite"
+    app = create_app(path)
+    url = upload(app, lock=LOCK).headers["location"]
+    before = request(url + "/report", app=app).json()
+    with app.state.database.connect() as db:
+        db.execute("""CREATE TRIGGER reject_policy BEFORE INSERT ON policy_decisions
+                      BEGIN SELECT RAISE(ABORT, 'synthetic failure'); END""")
+    assert upload(app, lock=LOCK).status_code == 500
+    reopened = create_app(path)
+    assert request(url + "/report", app=reopened).json() == before
+    history = request(BASE, app=reopened).json()
+    assert [item["analysisId"] for item in history["items"]] == [before["analysis"]["analysisId"]]
+    with reopened.state.database.connect() as db:
+        assert db.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+        assert not db.execute("PRAGMA foreign_key_check").fetchall()
+        assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+        db.execute("DROP TRIGGER reject_policy")
+    assert upload(reopened, lock=LOCK).status_code == 201
+    assert request(url + "/report", app=reopened).json() == before
