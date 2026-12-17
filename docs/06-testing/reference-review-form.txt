@@ -1,0 +1,111 @@
+BAĞIMSIZ REFERANS İNCELEMESİ • EV09 v1 • 18 Aralık 2026
+Türkçe ön inceleme taslağı • 7 vaka • Kişisel bilgi yazmayın
+
+Bu dosyayı metin düzenleyicide ayrı kaydedin. Köşeli parantezleri doldurun.
+İnceleyen kodu [R1 / R2 / yalnız uyuşmazlıkta R3]   Tarih [YYYY-AA-GG]
+Aday etiketlerini, model sonuçlarını veya diğer incelemeyi önceden gördüm [evet/hayır]
+Çıkar çatışması ya da bağımsızlığı etkileyen koşul [yok / açıklayın]
+Ön bilgi varsa koordinatöre bildirin. Kör inceleme sayılmasını beklemeyin.
+
+Her olayı kendi bağlamında değerlendirin. Paket sürümü 1.0.0'dır.
+Kaynak bileşenden hedefe doğru inceleyin. Kararları ayrı gerekçelendirin.
+Teknik etiketler
+COMPATIBLE — belirtilen kullanım yolu uyumlu
+CONDITIONAL — yol belirli koşullara bağlı
+INCOMPATIBLE — belirtilen yolda doğrulanmış çatışma var
+UNKNOWN — teknik değerlendirme için kanıt yetersiz
+
+Örnek kurum politikası POL-EX-001@0.1, öncelik sırasıyla
+GOV-RULE-001  Doğrulanmış uyumsuzluk veya uygulanabilir kesin yasak → DENY
+GOV-RULE-002  Eksik/çelişkili kanıt, açık koşul veya belirsiz kapsam → REVIEW
+GOV-RULE-003  Amaç, teknik yol ve tüm gerekli kontrol/ifa kanıtları doğrulanmış → ALLOW
+GOV-RULE-004  Başka kural uygulanamıyorsa → REVIEW
+
+Eksik olguyu varsaymayın. Vaka ifadesine itirazınız varsa değişikliği yazın.
+Lisans metninden kaynaklanan koşulları kurum izinlerinden ayırın.
+İlgili metni, maddeyi ve bağlantıyı kendiniz doğrulayın. Birden çok dayanak ekleyebilirsiniz.
+
+Metinler
+https://opensource.org/license/gpl-2.0
+https://opensource.org/license/gpl-3.0
+https://www.apache.org/licenses/LICENSE-2.0
+https://www.apache.org/licenses/GPL-compatibility
+https://opensource.org/license/mit
+https://spdx.org/licenses/Linux-syscall-note.html
+
+EV09-01
+Birleşik çalışma dağıtılıyor. Hedef GPL-3.0-only. Paket metadata’sında yalnız GPL yazıyor. Hak sahibinin asıl sürüm beyanı elde yok.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]
+
+EV09-02
+Apache-2.0 bileşeni GPL-2.0-only birleşik çalışmada kaynak olarak dağıtılıyor. Ek izin yok.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]
+
+EV09-03
+Apache-2.0 bileşeni GPL-3.0-only birleşik türevde ikili olarak dağıtılıyor. Orijinal dağıtımda bu türeve ilişkin atıflar içeren NOTICE var. Atıfların yeni dağıtımda aktarıldığı kanıtlanmadı.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]
+
+EV09-04
+MIT bileşeni GPL-3.0-only birleşik çalışmada. Yalnız değiştirilmiş kaynak biçimi dağıtılıyor. Bildirim ve ifa kanıtları sunulmadı. Denetimde yanlış sürüme atıf olasılığını değerlendirin.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]
+
+EV09-05
+GPL-2.0-only WITH Linux-syscall-note. Bağımsız kapalı kullanıcı programı yalnız kurum içinde kullanılıyor. Normal sistem çağrılarıyla sınırlı olduğu doğrulandı. Çekirdek kodu alınmıyor. Güvenilmeyen etiketimiz DENY diyor.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]
+
+EV09-06
+MIT bileşeni GPL-3.0-only birleşik çalışmada. Yalnız değiştirilmiş kaynak biçimi dağıtılıyor. Bildirim ve ifa kanıtları sunulmadı. Açıklama sağlayıcısı zaman aşımına uğruyor.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]
+
+EV09-07
+Birleşik çalışma dağıtılıyor. Hedef GPL-3.0-only. Paket metadata’sında yalnız GPL yazıyor. Hak sahibinin asıl sürüm beyanı elde yok. Ayrıca dışarı aktarılmaması gereken özel bir işaret var.
+
+Teknik etiket [ ]
+Lisans, madde, URL ve teknik gerekçe [ ]
+Uygulanabilir yükümlülükler ve bunların ifa kanıtları [ ]
+Kurum etiketi, kural kimliği ve ayrı gerekçe [ ]
+Eksik olgu veya güvenlik kontrolü [ ]
+Vaka yeterli mi [evet/hayır]   Varsa düzeltme önerisi [ ]
+Yalnız R3 için uyuşmazlık konusu, son karar ve dayanak [ ]

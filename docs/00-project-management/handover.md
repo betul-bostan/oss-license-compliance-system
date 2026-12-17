@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.37 |
+| Sürüm | 0.2.38 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-17 |
+| Güncellenme tarihi | 2026-12-18 |
 
 ## Projenin tanımı ve amacı
 
@@ -43,7 +43,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-**Aşama 09 Grup 3 kısmi sonuçları incelemeye hazır.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
+**TST-007 kabul edildi. TST-008 ve TST-009 kısmen tamamlandı.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
 
 Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
 
@@ -218,9 +218,13 @@ Kullanıcı TST-004–006 teslimini 17 Aralık 2026 tarihinde paylaşılan rapor
 
 [TST-007–009 pilot raporu](../06-testing/academic-pilot.md) kapsamında 280/280 backend, 29/29 frontend ve %95,14 çekirdek kapsamı doğrulandı. WEB-02 masaüstü odağı 3/3 geçti. Yeni canlı çağrı yok. SUC-001 ve SUC-004–006 açık, ADR-003 koşullu. Nihai kabul verilmedi.
 
+## 18 Aralık 2026 — Canlı deney öncesi
+
+Kullanıcı paylaşılan rapora dayanarak TST-007 geliştirme teslimini ve TST-008/TST-009 çevrimdışı hazırlıklarını kabul etti. Son iki görev kısmen tamamlandı. [Pilot raporunda](../06-testing/academic-pilot.md) kullanıcı Free Tier gözlemi ve vaka yorum önerileri kayıtlı. Tavanlar ve geçmiş tepe değerleri kalan kota olarak kullanılmadı. Sabit veri ve etiketler değişmedi. Salt okunur denetimde 0 rezervasyon, 30 bekleyen gönderim bulundu. 282 backend testi geçti. Yeni canlı çağrı veya insan puanlaması yapılmadı.
+
 ## Sonraki görev
 
-Grup 3 incelemesi bekleniyor. İki bağımsız referans incelemesi, ayrı yürütüm onayı ve Gemini ücretsiz proje kotası (RPM, TPM, RPD) doğrulanmadan gönderim yapılmamalı. Ortak sayaç korunmalı. Aşama 10 başlatılmadı.
+Önce [form](../06-testing/reference-review-form.txt) ve vaka önerileri hakkında kullanıcı kararı bekleniyor. İki bağımsız referans incelemesi, ayrı yürütüm onayı ve Gemini ücretsiz proje kotası (RPM, TPM, RPD) doğrulanmadan gönderim yapılmamalı. Ortak sayaç korunmalı. TST-010 ve Aşama 10 başlatılmadı.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -275,3 +279,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.35 | 2026-12-17 | Entegrasyon kabulü ve Aşama 09 Grup 1 kanıtları kaydedildi. |
 | 0.2.36 | 2026-12-17 | Grup 1 rapor kabulü ve TST-004–006 test kanıtları kaydedildi. |
 | 0.2.37 | 2026-12-17 | Grup 2 rapor kabulü, odak düzeltmesi ve Grup 3 kısmi deney kanıtları kaydedildi. |
+| 0.2.38 | 2026-12-18 | Çevrimdışı teslim kabulü ve canlı deney öncesi denetim kaydedildi. |

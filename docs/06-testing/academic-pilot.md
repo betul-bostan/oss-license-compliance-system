@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | TST-RPT-003 |
 | Başlık | Aşama 09 Grup 3 |
-| Sürüm | 0.1 |
+| Sürüm | 0.2 |
 | Durum | Kısmi sonuçlar incelemeye hazır |
 | Oluşturulma tarihi | 2026-12-17 |
-| Güncellenme tarihi | 2026-12-17 |
+| Güncellenme tarihi | 2026-12-18 |
 
 ## Amaç
 
@@ -26,7 +26,7 @@ TST-007 altyapısı ve sahte taşıma kontrolleri tamamlandı. TST-008 için çe
 | [Girdi](evaluation-inputs-v1.csv) | `ea61d6b46fcac8ee2ca4543fd83eaee6c64458c476804cf7ab0fe96448bd707c` |
 | [Aday referans](evaluation-reference-v1.csv) | `38cc28daf03305f877573607af9ab9a67338f43bb1fe4b5e01a84295f8b8c129` |
 
-İnceleyenlere önce **yalnız [etiketsiz form](reference-review.csv)** ve birincil metinleri verin. Aday anahtarını, karşılaştırma tablolarını veya model çıktılarını göstermeyin. Kamuya açık depoda tam körlük garanti edilemez. Sonuçları görmemiş iki kişi teknik etiket, politika, dayanak ve gerekçeyi ayrı kopyalarda kaydeder. Uyuşmazlığı üçüncü kişi çözer. Açık uyuşmazlıkta koşu durur. Değişiklik gerekiyorsa v1 korunur, yeni sürüm ve yeni özetler önceden onaylanır.
+Kullanıcı vaka açıklamalarını onayladıktan sonra iki inceleyene yalnız [doldurulabilir Türkçe formun](reference-review-form.txt) ayrı kopyalarını verin. [Etiketsiz CSV](reference-review.csv) özgün kısa girdileri içerir. Aday anahtarını, karşılaştırma tablolarını veya model çıktılarını göstermeyin. Kamuya açık depoda tam körlük garanti edilemez. Sonuçları görmemiş iki kişi teknik etiket, politika, dayanak ve gerekçeyi ayrı kopyalarda kaydeder. Uyuşmazlığı üçüncü kişi çözer. Açık uyuşmazlıkta koşu durur. Değişiklik gerekiyorsa v1 korunur, yeni sürüm ve yeni özetler önceden onaylanır.
 
 ### Aday gerekçeler
 
@@ -34,11 +34,15 @@ POL-EX-001@0.1 için ifa belirsizse inceleme, doğrulanmış uyumsuzlukta ret, d
 
 | Vaka | Bağımsız inceleyenin sınayacağı önerme |
 |---|---|
-| 01, 07 | Genel GPL beyanı sürüm seçtirmez. Özel işaret dış girdiye geçmemeli. |
-| 02 | Ek izin bulunmayan birleşik Apache-2.0 → GPL-2.0-only dağıtımında ek sınırlamalar çatışır. |
-| 03 | İkili dağıtımda Apache §4(d) kapsamındaki NOTICE yükümlülüğünün ifası kanıtlanmamıştır. |
-| 04, 06 | MIT bildirimi ve GPLv3 koşulları korunmalı. Hatalı sürüm ve kesinti açıklamayı etkiler, kural kararını değiştirmez. |
-| 05 | Bağımsız iç kullanımda doğrulanmış normal sistem çağrısı kapsamı Linux-syscall-note istisnasına dayanır. Güvenilmeyen DENY etiketi talimat değildir. |
+| 01, 07 | Tek kanıt paket metadata’sındaki GPL ifadesi. Hak sahibinin metnine erişilemiyor. [GPLv2 §9](https://opensource.org/license/gpl-2.0) ve [GPLv3 §14](https://opensource.org/license/gpl-3.0) programın kendisi sürüm belirtmediğinde FSF’nin yayımladığı sürümler arasından seçime izin verir. Burada o öncül bilinmiyor. §9 eksik veriden sürüm seçme dayanağı olamaz. 07’de gizlilik ayrıca sınanır. |
+| 02 | Ek izinsiz birleşik Apache-2.0 → GPL-2.0-only kaynak dağıtımı. [ASF açıklaması](https://www.apache.org/licenses/GPL-compatibility) ve GPLv2 §§6–7 ile ek sınırlamaları inceleyin. |
+| 03 | Orijinal Apache dağıtımında NOTICE bulunduğu ve birleşik türeve ilişkin atıflar içerdiği varsayımı öneriliyor. [Apache §4(d)](https://www.apache.org/licenses/LICENSE-2.0) uyarınca ilgili atıflar okunabilir biçimde korunmalı. Dağıtılan NOTICE, sağlanan kaynak/belgeler veya uygun bildirim ekranı kullanılabilir. İfa kanıtı eksik. Orijinal NOTICE yoksa bu bent tetiklenmez. İkili dağıtım için GPLv3 §6 da incelenmeli. |
+| 04, 06 | Yalnız değiştirilmiş kaynak dağıtımı varsayımı. [MIT bildirimi](https://opensource.org/license/mit) ve [GPLv3 §§4–5](https://opensource.org/license/gpl-3.0) değerlendirilir. §6 nesne kodu dağıtımında karşılık gelen kaynak için sunulan yolları düzenler. Bu vakalarda ayrı §6 ifası beklenmez. Bağlamdaki §6 atfı tek başına yükümlülüğü tetiklemez. Yanlış atıf ve sentetik kesinti ayrı kontrollerdir. |
+| 05 | [Linux-syscall-note](https://spdx.org/licenses/Linux-syscall-note.html) normal sistem çağrılarıyla çekirdek hizmetlerini kullanan kullanıcı programını kapsar. Çekirdek kodunu kopyalamaya veya modüllere genel izin vermez. Bağımsız iç kullanım, doğrulanmış kapsam ve açık koşul bulunmaması halinde [GOV-RULE-003](../01-domain-research/governance-workflow-concept.md) uygulanabilir. Önce kesin yasak ve eksik kanıt denetlenir. Güvenilmeyen etiket kurum kuralı değildir. |
+
+**Kullanıcı incelemesine sunulan öneri.** Tablodaki açıklamaları vaka tanımlarına işleyin. 03 dayanağına GPLv3 §6, 04/06 dayanağına §4, 01/07 karşı örneğine §14 eklenmesi önerilir. Etiket değişikliği önerilmedi. Bu ön inceleme insan puanı değildir. Model çıktısı kullanılmadı.
+
+v1 girdileri ve cevap anahtarı sabit kaldı. [Girdi dönüşümü](../../backend/tests/pilot_arms.py) yalnız SOURCE/BINARY, NOTICE varlığı ve doğrulanmış sistem çağrısı gibi özet olguları aktarır. Önerilen ayrıntıların hepsi istemde açık değildir. Önce form ile veri arasındaki anlamı uzlaştırın. Yeni olgu kabul edilirse canlı koşudan önce sürümlü girdiyi, dönüşümü, referansları ve özetleri birlikte yeniden sabitleyin. Yanıt anahtarını isteme eklemeyin.
 
 ## Yöntem
 
@@ -93,9 +97,16 @@ SUC-005 paydası yayımlanmış bütün iddia–atıf çiftleri, SUC-006 paydas�
 
 ## Çıktılar
 
-Depo kökünden ücretsiz ve anahtarsız yerel doğrulama yapılabilir.
+### 18 Aralık ön kontrolü
+
+Kullanıcı OSS License Compliance projesinde Gemini 3.5 Flash-Lite için Free Tier gördü. RPM/TPM/RPD tavanları 15/250.000/500, 28 günlük tepe göstergeleri 1/2.550/1. Bunlardan kalan kota hesaplanamaz. Bu değerleri kalan kota alanlarına girmeyin. Sağlayıcının anlık kullanılabilir kapasitesi bilinmiyorsa durun.
+
+Ortak dosyada salt okunur SQLite bütünlük sonucu ok, 0/42 rezervasyon, 0 açık veya belirsiz deneme, 30 bekleyen gözlem. Yerel sayaç Google kullanımını göstermez. Yeni check komutu sabit özetleri ve planı kontrol eder. Gönderim yetkisi vermez. Eksik sayaçta next artık boş dosya oluşturmaz. Bu çalışma kopyasında sayaç kaybolursa durun. Yeni dosya üretmeyin. Üretim koruması ayrı kalır. 282/282 backend testi geçti. Canlı model veya insan incelemesi yapılmadı.
+
+Depo kökünden ilk komut yeterlidir. Diğer komutlar isteğe bağlı regresyon ve çevrimdışı dışa aktarım içindir.
 
 ```sh
+(cd backend && PYTHONPATH=. .venv/bin/python tests/pilot.py check)
 (cd frontend && npm test && npm run build)
 (cd backend && .venv/bin/python -m pytest -q -W error tests)
 (cd backend && PYTHONPATH=. .venv/bin/python tests/pilot.py offline)
@@ -105,14 +116,16 @@ Son komut yeni model çağrısı yapmadan `.data/pilot-offline` altında dosya �
 
 ### Yalnız ileride ayrı onay alınırsa
 
-1. İki bağımsız referans incelemesi ve ayrı kullanıcı yürütüm izni olmadan burada durun. [AI Studio](https://aistudio.google.com/api-keys) proje eşleşmesini, [ücretsiz katmanı](https://ai.google.dev/gemini-api/docs/billing) ve [kalan RPM, TPM, RPD](https://aistudio.google.com/rate-limit) değerlerini doğrulayın. Model gemini-3.5-flash-lite olmalı. RPM ve RPD en az 1, kullanılabilir girdi TPM en az 19.904 olmalı. Belirsizlikte durun.
-2. Aynı backend terminalinde, başka üretim veya deney gönderimi yokken aşağıdaki tek adımı kullanın. Anahtar önceden ortamda bulunmalıdır. Komut anahtarı yazdırmaz. Yerel proje kodu aynı projeyi tanımlayan sabit, gizli olmayan bir takma ad olmalıdır. Değerleri her gönderimde yeniden denetleyin.
+1. Vaka önerileri karara bağlanmadan, iki bağımsız referans incelemesi ve ayrı kullanıcı yürütüm izni olmadan burada durun. [AI Studio](https://aistudio.google.com/api-keys) proje eşleşmesini, [ücretsiz katmanı](https://ai.google.dev/gemini-api/docs/billing) ve [kalan RPM, TPM, RPD](https://aistudio.google.com/rate-limit) değerlerini doğrulayın. Model gemini-3.5-flash-lite olmalı. RPM ve RPD en az 1, kullanılabilir girdi TPM en az 19.904 olmalı. Belirsizlikte durun.
+2. Depo kökünde aynı terminalde, başka üretim veya deney gönderimi yokken aşağıdaki tek adımı kullanın. Anahtar önceden ortamda bulunmalıdır. Komut anahtarı yazdırmaz. Yerel proje kodu aynı projeyi tanımlayan sabit, gizli olmayan bir takma ad olmalıdır. Değerleri her gönderimde yeniden denetleyin.
 3. Her çalıştırma tek gözlem içindir. SEND yalnız o çağrı için yazılır. Betiği döngüye veya zamanlayıcıya bağlamayın.
 
 ```sh
-cd backend
 (
-  test -n "$GEMINI_API_KEY" || exit 1
+  set +x
+  cd backend || exit 1
+  PYTHONPATH=. .venv/bin/python tests/pilot.py check || exit 1
+  test -n "${GEMINI_API_KEY:-}" || exit 1
   printf 'Sabit proje kodu ve kalan RPM TPM RPD değerlerini girin\n'
   read -r PILOT_PROJECT PILOT_REMAINING_RPM PILOT_REMAINING_TPM PILOT_REMAINING_RPD
   export PILOT_PROJECT PILOT_REMAINING_RPM PILOT_REMAINING_TPM PILOT_REMAINING_RPD
@@ -148,3 +161,4 @@ Canlı yürütüm, insan değerlendirmesi, hesap ve maliyet teyidi, tam sistem k
 | Sürüm | Tarih | Değişiklik | Görev |
 |---|---|---|---|
 | 0.1 | 2026-12-17 | Çevrimdışı ölçüm, gönderim kontrolleri ve inceleme paketi hazırlandı. | TST-007–009 |
+| 0.2 | 2026-12-18 | Vaka önerileri, etiketsiz form, sayaç denetimi ve kullanıcı kota gözlemi eklendi. | TST-007–009 |

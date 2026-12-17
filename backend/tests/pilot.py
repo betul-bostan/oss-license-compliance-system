@@ -159,21 +159,50 @@ def reconcile(db, project):
         db.execute("UPDATE attempts SET ended=?,result=? WHERE slot=?", (time(), json.dumps(record), row[0]))
 
 
+def preflight(path, kb):
+    # Do not create a replacement counter or access credentials during inspection.
+    if path.is_symlink():
+        raise ValueError("LEDGER_LINK")
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+            raise ValueError("INTEGRITY")
+        rows = db.execute("SELECT slot,project,ended,result FROM attempts").fetchall()
+    eligible = {slot_of(x) for x in plan(kb) if x["state"] == "WAITING"}
+    if (len(eligible) != 30 or len({project for _, project, _, _ in rows}) > 1
+            or len({slot for slot, *_ in rows}) != len(rows)):
+        raise ValueError("LEDGER_MISMATCH")
+    for slot, _, end, result in rows:
+        if slot not in eligible or end is None or json.loads(result).get("state") not in (
+                "VALIDATED", "REJECTED", "CLOSED_UNKNOWN"):
+            raise ValueError("CHECK_RESERVATION")
+    return {"integrity": "ok", "reservations": len(rows), "waiting": len(eligible) - len(rows),
+            "limit": 42, "quota": "NOT_CHECKED", "live_authorized": False}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("offline", "next", "export", "reconcile"))
+    parser.add_argument("command", choices=("check", "offline", "next", "export", "reconcile"))
     mode = parser.parse_args().command
     os.umask(0o077)
     if mode in ("next", "reconcile"):
         project, rpd = authorize(os.environ)
+    if mode == "check":
+        with closing(sqlite3.connect(":memory:")) as memory:
+            print(json.dumps(preflight(LEDGER, reader(memory))))
+        return
     LEDGER.parent.mkdir(exist_ok=True)
-    with closing(sqlite3.connect(LEDGER)) as db, closing(sqlite3.connect(":memory:")) as memory:
-        init(db)
+    if LEDGER.is_symlink():
+        raise ValueError("LEDGER_LINK")
+    # The existing ledger must survive across sessions. Never recreate a lost counter.
+    target = ":memory:" if mode == "offline" else LEDGER.as_uri() + "?mode=rw"
+    with closing(sqlite3.connect(target, uri=True)) as db, closing(sqlite3.connect(":memory:")) as memory:
         kb = reader(memory)
         if mode == "reconcile":
             if input("Old process stopped and quota reconciled [CLOSE]: ") == "CLOSE":
                 reconcile(db, project)
         elif mode == "next":
+            preflight(LEDGER, kb)
             if input("Free tier, current quota and one approved submission [SEND]: ") != "SEND":
                 raise ValueError("CANCELLED")
             provider = PilotGemini(os.environ["GEMINI_API_KEY"].strip())

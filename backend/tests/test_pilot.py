@@ -184,3 +184,37 @@ def test_missing_usage_does_not_publish_or_refund(lab):
 def test_default_offline_refuses_without_approval():
     with pytest.raises(ValueError, match="NOT_APPROVED"):
         authorize({})
+
+
+def test_read_only_preflight_does_not_reset_or_send(lab, tmp_path, monkeypatch):
+    from pilot import preflight
+
+    monkeypatch.setattr(PilotGemini, "explain", lambda *_: pytest.fail("network"))
+    _, kb = lab
+    path = tmp_path / "pilot.sqlite3"
+    with pytest.raises(sqlite3.OperationalError):
+        preflight(path, kb)
+    assert not path.exists()
+    with closing(sqlite3.connect(path)) as db:
+        init(db)
+        before = path.read_bytes()
+        assert preflight(path, kb) == {"integrity": "ok", "reservations": 0, "waiting": 30,
+                                       "limit": 42, "quota": "NOT_CHECKED", "live_authorized": False}
+        assert path.read_bytes() == before
+        reserve(db, "EV09-01-B-1", "lab", 1, 3000, time() - 180)
+        with pytest.raises(ValueError, match="CHECK_RESERVATION"):
+            preflight(path, kb)
+        reconcile(db, "lab")
+        assert preflight(path, kb)["waiting"] == 29
+
+
+def test_missing_counter_cannot_be_recreated_by_cli(tmp_path, monkeypatch):
+    import pilot
+
+    path = tmp_path / "missing.sqlite3"
+    monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr(pilot, "authorize", lambda _: ("lab", 1))
+    monkeypatch.setattr("sys.argv", ["pilot.py", "next"])
+    with pytest.raises(sqlite3.OperationalError):
+        pilot.main()
+    assert not path.exists()
