@@ -10,6 +10,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
+- INT-001–003 kapsamında Node 26 LTS yaması sabitlendi, SQLite yeniden başlatma ve gerçek npm entegrasyon testleri ile güvenli API hazırlık rehberi eklendi.
+
 - UI-007–UI-009 ile doğrulanmış AI açıklaması ve kaynakları, sağlayıcıdan bağımsız rapor görünümü ve imleçli analiz geçmişi eklendi.
 
 - UI-004–UI-006 kapsamında analiz özeti, kısmi kayıt nedenleri, bağımlılık ve lisans kanıtları ile kurum politikası görünümü eklendi.

@@ -87,3 +87,30 @@ Oluşturma yanıtı HTTP 201 ve `Location` başlığı döndürür. Başlıktaki
 Pydantic 2 kapalı şemayı denetler. Her kaynak tam bir kez işlenir. Önceki sağlayıcı biçimindeki eksiksiz alıntı aynı maddeye bağlı Türkçe ifadeye dönüştürülür. Kaynak sürümü, pasaj özeti ve karar verileri model çağrısından sonra yeniden okunur. Eksik veya ilgisiz atıf, ek talimat, desteklenmeyen iddia ve özet uyuşmazlığı yayını durdurur. Deneme, açıklama ve atıflar birlikte sonuçlandırılır. Yerel sınır 16 maddedir.
 
 Çekirdek ölçümü için yalnız geliştirme ortamına Apache-2.0 lisanslı coverage.py 7.10.7 eklendi. ARM64 wheel özeti geliştirme kilidindedir. Yerel HTTP testi geçici bir geri döngü portu ve geçici SQLite dosyası kullanır. [Ölçüm komutları ve sonuçlar](../docs/06-testing/README.md).
+
+## INT-003 — Canlı bağlantıya hazırlık
+
+17 Aralık 2026 için [model kartı](https://developers.openai.com/api/docs/models/gpt-6-luna) ve [standart tarife](https://developers.openai.com/api/docs/pricing) kontrol edildi. Ücretsiz katman desteklenmiyor. Projenizin ücretli API erişimini ve model iznini ayrıca kontrol edin. ChatGPT aboneliği bu erişimin kanıtı değildir. Birincil adayın hesap veya bütçe açısından elendiğine dair kanıt yok. Alternatif sağlayıcıya geçilmedi.
+
+1. [OpenAI API anahtarları](https://platform.openai.com/api-keys) ekranında proje seçin. Yalnız gereken Responses yazma yetkisini vererek kişisel bir proje anahtarı oluşturun. Anahtarı parola yöneticisine kaydedin. Sohbete, Git'e, ekran görüntüsüne, istemciye veya VITE_ değişkenlerine koymayın.
+2. Ayrı bir backend terminalinde zsh ile aşağıdaki komutları tek tek girin. Gizli istemde anahtarı yapıştırın. Anahtar komut geçmişine yazılmaz. İzleme kapalı olmalı.
+
+```zsh
+unsetopt xtrace
+export OSS_AI_PROVIDER=disabled
+read -rs 'OPENAI_API_KEY?API anahtarını girin: '
+echo
+export OPENAI_API_KEY
+[[ -n "$OPENAI_API_KEY" ]] && echo 'Anahtar tanımlandı'
+```
+
+3. Bu kontrol yalnız değişkenin dolu olduğunu gösterir. Uygulama ayarları aynı süreç ortamından okunur. [.env.example](.env.example) otomatik yüklenmez. İş bitince `unset OPENAI_API_KEY` çalıştırın ve ilgili sunucuyu kapatın. Sızıntıda anahtarı iptal edin. [Anahtar güvenliği](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
+4. **Bu aşamada durun.** [ADR-003](../docs/adr/ADR-003-ai-and-rag-approach.md) koşulları, veri paylaşımı ve harcama onayı olmadan sağlayıcıyı açmayın. Sunucuda OSS_AI_ACCESS_VERIFIED, OSS_AI_MODEL_VERIFIED ve OSS_AI_COST_VERIFIED varsayılan olarak kapalı kalır. Onaylı koşuda ayrıca saat dilimli dönem başlangıcı ve bitişi, mikro USD bütçe, tarife referansı ve bir milyon token için girdi/çıktı üst ücretleri gerekir. [Yapılandırma denetimleri](app/infrastructure/provider_configuration.py).
+
+[Adaptör](app/infrastructure/openai_provider.py) gpt-6-luna için Responses API, Bearer, standart hizmet, reasoning effort none, store=false ve katı JSON şeması kullanır. Model kartı bu akıl yürütme seçeneğini ve yapılandırılmış çıktıyı destekliyor. Adaptör dönen model kimliğini birebir denetler. Hesap izni, gerçek kimlik ve Türkçe yanıt canlı doğrulama bekler.
+
+### Maliyet varsayımı
+
+Kısa bağlamda önbelleksiz tahmin (USD) = (0,10 × girdi tokenı + 0,50 × çıktı tokenı) / 1.000.000. 4.000 girdi ve 1.000 çıktı için **0,0009 USD**. [RES-014](../docs/01-domain-research/ai-evaluation-plan.md) vaka ve tekrar sayısını henüz sabitlemedi. Örnek 30 vaka × 3 tekrar × 2 model kolu = 180 istek, **0,162 USD**. Kural kolu model çağrısı yapmaz. Aynı ortalama varsayıldı. Vergi, tekrar denemesi, önbellek ve hesap yükleme koşulları hariçtir.
+
+24.000 bağlam sınırı, 4.096 çıktı ve 19.904 girdi üst tahmininde 0,25 ve 0,50 USD/milyon ile yerel rezervasyon en çok 7.024 mikro USD/istek, aynı sınırlarla 180 istekte 1,26432 USD olur. Bu tutar fatura veya bütçe onayı değildir. Kesin tüketim bilinmezse rezervasyon mutabakat bekler.

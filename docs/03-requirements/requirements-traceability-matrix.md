@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.14 |
+| Sürüm | 0.15 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
-| Güncellenme tarihi | 2026-12-16 |
+| Güncellenme tarihi | 2026-12-17 |
 
 ## Amaç
 
@@ -402,6 +402,12 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 [TP-07 ve TV-009 gözlemleri](../06-testing/README.md#ui-010--16-aralık-2026) yukarıdaki UI-001–009 izlerini UC-001–008 ile ilişkilendirir. FR-034–039 ve NFR-005 için AC-032–035, FR-033 için AC-030 izlendi. Canlı ve bağımsız kalite kabulü açıktır.
 
+### Aşama 08 entegrasyon izleri
+
+- INT-001, ADR-002 ve NFR-010 için [LTS ortamı ve çalışma adımları](../../frontend/README.md). Yalnız macOS ARM64 doğrulandı.
+- INT-002, API-201–208, FR-001–028/034–039 ve AC-032–035 için [uçtan uca örnek ve kalıcılık](../../backend/tests/test_system_integration.py). [Test sınırları](../06-testing/README.md#aşama-08-grup-1).
+- INT-003, FR-029–033 ve AC-025/030 için sahte yanıtlar. [API hazırlığı](../../backend/README.md#int-003--canlı-bağlantıya-hazırlık) AC-021 veya AC-031 kabulü sağlamaz.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -460,3 +466,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.12 | 2026-12-16 | Özet, bağımlılık ve politika arayüz izleri eklendi. | UI-004–UI-006 |
 | 0.13 | 2026-12-16 | Açıklama, rapor ve geçmiş izleri eklendi. | UI-007–UI-009 |
 | 0.14 | 2026-12-16 | Tarayıcı ve regresyon kanıtları bağlandı. | UI-010 |
+| 0.15 | 2026-12-17 | İlk entegrasyon kanıtları bağlandı. | INT-001–INT-003 |

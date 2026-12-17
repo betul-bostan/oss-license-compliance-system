@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.31 |
+| Sürüm | 0.2.32 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-16 |
+| Güncellenme tarihi | 2026-12-17 |
 
 ## Projenin tanımı ve amacı
 
@@ -172,9 +172,17 @@ Yönetim belgeleri `docs/00-project-management/`, araştırma planı `docs/01-do
 - Teknoloji ve kapsam kararları, ilgili araştırma ve gereksinim aşamalarından önce alınmamalıdır.
 - Yer tutucu klasörler çıktıların tamamlandığı anlamına gelmez.
 
+## Aşama 07 kabulü — 17 Aralık 2026
+
+UI-010 sonuç raporu ve test kayıtları incelendi. Kullanıcı Aşama 07 geliştirmesini ve yerel doğrulamayı kabul etti. Tam kabul, ADR-003, canlı AI ve bağımsız kalite ölçümleri açık.
+
+[Aşama 08 uygulama planı](progress-log.md#aşama-08-uygulama-planı). INT-001–003 incelemeye hazır.
+
+222 backend ve 28 frontend testi geçti. Gerçek kilitte bağlam sınırı açıklamayı engelledi. [Entegrasyon kanıtları](../06-testing/README.md#aşama-08-grup-1). Canlı sağlayıcı kapalı.
+
 ## Sonraki görev
 
-Aşama 07 kapanış incelemesi ve kullanıcı talimatını beklemek. Aşama 08 başlatılmadı.
+Grup 1 incelemesini beklemek. INT-004 başlatılmadı.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -223,3 +231,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.29 | 2026-12-16 | İlk arayüz grubu incelemesi, UI-004–UI-010 planı ve UI-004–UI-006 teslimi kaydedildi. |
 | 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |
 | 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |
+| 0.2.32 | 2026-12-17 | Aşama 07 yerel kabulü ve INT-001–003 teslimi işlendi. |

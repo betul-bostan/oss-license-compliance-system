@@ -1,6 +1,6 @@
 # Lisans Analizi web istemcisi
 
-UI-GDE-001 · 0.4 · 16 Aralık 2026
+UI-GDE-001 · 0.5 · 17 Aralık 2026
 
 ## Yerel çalıştırma
 
@@ -13,7 +13,10 @@ cd backend
 
 ```sh
 cd frontend
+node -p "process.version + ' ' + process.release.lts"
 npm ci
+npm test
+npm run build
 npm run dev
 ```
 
@@ -29,7 +32,7 @@ npm run dev
 
 ## Araçlar ve lisanslar
 
-Kurulu Node.js 26.4.0 ve npm 11.17.0 ile sınandı. Vite ve React eklentisinin Node alt sınırı karşılandı. Yerel Node yaması LTS işareti taşımıyor. ADR-002 kapsamındaki LTS ortam doğrulaması açık. Doğrudan sürümler ve geçişli bağımlılıkların bütünlük kayıtları [kilit dosyasında](package-lock.json).
+ADR-002 için [Node.js 26 LTS](https://nodejs.org/en/about/previous-releases) kullanın. İlk 26.4.0 ortamı yerine ayrı kabukta [.node-version](.node-version) ile belirtilen 26.15.0 Lithium ve npm 11.21.3 sınandı. [Resmî arşiv](https://nodejs.org/dist/v26.15.0/) içindeki darwin-arm64.tar.gz SHA-256 değeri 6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406 ile eşleşti. Sistem Node kurulumu değişmedi. Sürüm yöneticisi kullanmıyorsanız doğrulanmış arşivin bin dizinini o kabukta PATH başına ekleyin. Doğrudan sürümler ve geçişli bağımlılıkların bütünlük kayıtları [kilit dosyasında](package-lock.json).
 
 | Paket | Sürüm | Lisans | Gerekçe |
 |---|---|---|---|
@@ -70,3 +73,7 @@ Panelde **Aç** bağlantısı veya başarılı yükleme `/analiz/{analysisId}` g
 ## UI-010 kontrolü
 
 Temiz kopyada önce npm ci, ardından doğrulama komutlarını çalıştırın. Bozuk manifesti kaldırınca uyarının kalktığını ve odağın aynı seçiciye döndüğünü kontrol edin. On kaydı aşan geçmişte veya yirmi paketi aşan sonuçlarda Sonraki ve Önceki ile başlık odağını doğrulayın. [Test düzeni, sonuçlar ve açık konular](../docs/06-testing/README.md#ui-010--16-aralık-2026).
+
+## Derleme önizlemesi
+
+Backend çalışırken frontend dizininde npm run build ardından `npm exec --offline -- vite preview --host 127.0.0.1 --port 4173 --strictPort` çalıştırın. Geliştirme ve önizlemede /health ve /api/v1/ aynı köken üzerinden FastAPI 8000'e yönlenir. Statik dist klasörü tek başına API sağlamaz. Dağıtımda aynı yollar için ters vekil, /analiz ve /gecmis istemci yollarında index.html dönüşü gerekir. Gizli ayarları yalnız backend terminalinde tutun.

@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.31 |
+| Sürüm | 0.2.32 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-16 |
+| Güncellenme tarihi | 2026-12-17 |
 
 Bu günlük yalnızca repository geçmişi veya gerçekleştirilen kontrollerle desteklenen sonuçları kaydeder.
 
@@ -342,16 +342,16 @@ Kullanıcının onayladığı ilk grup dağılımı [DES-012](../05-design/web-u
 
 | Görev | Onaylı iş | Durum |
 |---|---|---|
-| UI-001 | React, TypeScript, Vite ve Tailwind CSS altyapısı, klasör yapısı, ortak bileşenler ve navigasyon | İncelemeye hazır |
-| UI-002 | Kontrol paneli, yeni analiz eylemi ve yakın analiz geçmişi görünümü | İncelemeye hazır |
-| UI-003 | Yeni analiz formu, manifest ve lockfile yükleme, kullanım bağlamı, Registry seçeneği ve form doğrulaması | İncelemeye hazır |
-| UI-004 | Analiz özeti ve analiz içi gezinme | İncelemeye hazır |
-| UI-005 | Bağımlılıklar ve lisanslar | İncelemeye hazır |
-| UI-006 | Kurum politikası ve riskler | İncelemeye hazır |
-| UI-007 | AI açıklaması | İncelemeye hazır |
-| UI-008 | Rapor | İncelemeye hazır |
-| UI-009 | Analiz geçmişi | İncelemeye hazır |
-| UI-010 | Frontend testleri ve kapanış | İncelemeye hazır |
+| UI-001 | React, TypeScript, Vite ve Tailwind CSS altyapısı, klasör yapısı, ortak bileşenler ve navigasyon | Yerel kabul |
+| UI-002 | Kontrol paneli, yeni analiz eylemi ve yakın analiz geçmişi görünümü | Yerel kabul |
+| UI-003 | Yeni analiz formu, manifest ve lockfile yükleme, kullanım bağlamı, Registry seçeneği ve form doğrulaması | Yerel kabul |
+| UI-004 | Analiz özeti ve analiz içi gezinme | Yerel kabul |
+| UI-005 | Bağımlılıklar ve lisanslar | Yerel kabul |
+| UI-006 | Kurum politikası ve riskler | Yerel kabul |
+| UI-007 | AI açıklaması | Yerel kabul |
+| UI-008 | Rapor | Yerel kabul |
+| UI-009 | Analiz geçmişi | Yerel kabul |
+| UI-010 | Frontend testleri ve kapanış | Yerel kabul |
 
 Başlangıçta 218 backend testi geçti. Altı frontend testi, tip kontrolü ve üretim derlemesi başarılı. Tarayıcıda boş panel, klavye odağı, iki gerçek analiz, yenileme ve 390 piksel genişlik denetlendi. [Çalıştırma, bağımlılıklar ve doğrulama sınırları](../../frontend/README.md).
 
@@ -373,9 +373,23 @@ UI-007–UI-009 sonuç raporu incelendi. Önceki kullanıcı görüntüleri bu o
 
 UI-010 incelemeye hazır. 218 backend ve 28 frontend testi geçti. Dosya kaldırma ve sayfalama odağı düzeltildi. [Kabul kanıtları ve sınırlar](../06-testing/README.md#ui-010--16-aralık-2026). ADR-003 koşullu, canlı AI ve bağımsız kalite ölçümleri açık. Kesin kabul verilmedi.
 
+## Aşama 07 kabulü — 17 Aralık 2026
+
+UI-010 sonuç raporu ve test kayıtları incelendi. Kullanıcı Aşama 07 geliştirmesini ve yerel doğrulamayı kabul etti. Tam kabul, ADR-003, canlı AI ve bağımsız kalite ölçümleri açık.
+
+## Aşama 08 uygulama planı
+
+| Görev | Kullanıcı onaylı çalışma | Durum |
+|---|---|---|
+| INT-001 | Frontend ve backend entegrasyonu, LTS ve temiz kurulum | İncelemeye hazır |
+| INT-002 | Uçtan uca sistem entegrasyonu, sekiz uç ve kalıcılık | İncelemeye hazır |
+| INT-003 | Canlı LLM bağlantısına hazırlık, güvenli anahtar ve maliyet | İncelemeye hazır |
+
+222 backend ve 28 frontend testi geçti. Gerçek kilitte bağlam sınırı açıklamayı engelledi. [Entegrasyon kanıtları](../06-testing/README.md#aşama-08-grup-1). Canlı sağlayıcı kapalı.
+
 ## Sonraki görev
 
-Aşama 07 kapanış incelemesi ve kullanıcı talimatını beklemek. Aşama 08 başlatılmadı.
+Grup 1 incelemesini beklemek. INT-004 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -414,3 +428,4 @@ Aşama 07 kapanış incelemesi ve kullanıcı talimatını beklemek. Aşama 08 b
 | 0.2.29 | 2026-12-16 | İlk arayüz grubu incelemesi, UI-004–UI-010 planı ve UI-004–UI-006 teslimi kaydedildi. |
 | 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |
 | 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |
+| 0.2.32 | 2026-12-17 | Aşama 07 yerel kabulü ve INT-001–003 teslimi işlendi. |
