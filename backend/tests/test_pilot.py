@@ -20,12 +20,12 @@ def lab():
         yield db, reader(memory)
 
 
-@pytest.mark.parametrize("gate", ["PILOT_ENABLED", "PILOT_EXECUTION_APPROVED", "PILOT_REFERENCES_REVIEWED",
+@pytest.mark.parametrize("gate", ["PILOT_ENABLED", "PILOT_EXECUTION_APPROVED", "PILOT_EXPLORATORY",
                                  "PILOT_PROJECT_EXCLUSIVE", "PILOT_PROJECT", "OSS_GEMINI_FREE_VERIFIED",
                                  "OSS_GEMINI_QUOTA_VERIFIED", "PILOT_REMAINING_RPM", "PILOT_REMAINING_TPM",
                                  "PILOT_REMAINING_RPD", "GEMINI_API_KEY"])
 def test_live_gates_are_mandatory(monkeypatch, gate):
-    for key in ("PILOT_ENABLED", "PILOT_EXECUTION_APPROVED", "PILOT_REFERENCES_REVIEWED",
+    for key in ("PILOT_ENABLED", "PILOT_EXECUTION_APPROVED", "PILOT_EXPLORATORY",
                 "PILOT_PROJECT_EXCLUSIVE", "OSS_GEMINI_FREE_VERIFIED", "OSS_GEMINI_QUOTA_VERIFIED",
                 "PILOT_REMAINING_RPM", "PILOT_REMAINING_RPD"):
         monkeypatch.setenv(key, "1")
@@ -63,7 +63,7 @@ def test_rate_project_budget_and_atomic_limit(lab):
     start = 1800000000
     with pytest.raises(ValueError):
         reserve(db, "first", "one", 50, 19905, start)
-    for i in range(42):
+    for i in range(30):
         now = start + 61*i
         reserve(db, str(i), "one", 50, 19904, now)
         with db:
@@ -72,7 +72,7 @@ def test_rate_project_budget_and_atomic_limit(lab):
             with pytest.raises(ValueError):
                 reserve(db, slot, project, 50, 1000, stamp)
     with pytest.raises(ValueError, match="LIMIT"):
-        reserve(db, "extra", "one", 50, 1000, start + 42*61)
+        reserve(db, "extra", "one", 50, 1000, start + 30*61)
 
 
 def test_two_process_connections_share_one_reservation(tmp_path):
@@ -199,7 +199,7 @@ def test_read_only_preflight_does_not_reset_or_send(lab, tmp_path, monkeypatch):
         init(db)
         before = path.read_bytes()
         assert preflight(path, kb) == {"integrity": "ok", "reservations": 0, "waiting": 30,
-                                       "limit": 42, "quota": "NOT_CHECKED", "live_authorized": False}
+                                       "limit": 30, "quota": "NOT_CHECKED", "live_authorized": False}
         assert path.read_bytes() == before
         reserve(db, "EV09-01-B-1", "lab", 1, 3000, time() - 180)
         with pytest.raises(ValueError, match="CHECK_RESERVATION"):
@@ -218,3 +218,127 @@ def test_missing_counter_cannot_be_recreated_by_cli(tmp_path, monkeypatch):
     with pytest.raises(sqlite3.OperationalError):
         pilot.main()
     assert not path.exists()
+
+
+@pytest.mark.parametrize("answers", [
+    [""], ["FREE", ""], ["FREE", "1 19903 1"], ["FREE", "0 250000 500"],
+    ["FREE", "1 250000 0"], ["FREE", "16 250000 1"], ["FREE", "1 250001 1"],
+    ["FREE", "1 250000 501"], ["FREE", "1 19904 1", "NO"],
+])
+def test_unconfirmed_snapshot_blocks_even_with_stale_flags(monkeypatch, answers):
+    import pilot
+
+    for key in ("OSS_GEMINI_FREE_VERIFIED", "PILOT_REFERENCES_REVIEWED", "OSS_GEMINI_QUOTA_VERIFIED"):
+        monkeypatch.setenv(key, "1")
+    replies = iter(answers)
+    monkeypatch.setattr("builtins.input", lambda _: next(replies))
+    with pytest.raises(ValueError):
+        pilot.confirm("SEND")
+
+
+def test_quota_dry_run_does_not_authorize_or_charge(tmp_path, monkeypatch, capsys):
+    import pilot
+
+    path = tmp_path / "dry.sqlite3"
+    with closing(sqlite3.connect(path)) as db:
+        init(db)
+    initial = path.read_bytes()
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr("sys.argv", ["pilot.py", "quota"])
+    replies = iter(["FREE", "1 19904 7"])
+    monkeypatch.setattr("builtins.input", lambda _: next(replies))
+    pilot.main()
+    state = json.loads(capsys.readouterr().out)
+    assert state["daily_upper_bound"] == 7 and not state["live_authorized"]
+    assert initial == path.read_bytes()
+
+
+def test_stale_confirmation_stops(monkeypatch):
+    import pilot
+
+    clock = iter([0, 60])
+    replies = iter(["FREE", "1 19904 1", "SEND"])
+    monkeypatch.setattr("builtins.input", lambda _: next(replies))
+    monkeypatch.setattr(pilot, "monotonic", lambda: next(clock))
+    with pytest.raises(ValueError, match="CANCELLED"):
+        pilot.confirm("SEND")
+
+
+def test_source_screen_is_case_specific_and_does_not_grant_acceptance(lab, tmp_path):
+    import csv
+    from pilot_report import in_scope
+
+    cite = dict(spdxId="GPL-3.0-only", documentVersion="3.0", sectionKey="6",
+                officialUrl="https://opensource.org/license/gpl-3.0")
+    assert in_scope("EV09-03", cite)
+    assert not in_scope("EV09-04", cite)
+    assert not in_scope("EV09-03", dict(cite, officialUrl="https://example.org"))
+    assert not in_scope("EV09-03", dict(cite, documentVersion="2.0"))
+    _, kb = lab
+    rows = list(plan(kb))
+    row = next(x for x in rows if x["arm"] == "B" and x["id"] == "EV09-03")
+    cite["sectionId"] = "00000000-0000-4000-8000-000000000001"
+    claim = {"text": "Unverified", "citations": [cite]}
+    row.update(schema=True, state="VALIDATED", payload={"text": claim["text"], "claims": [claim, claim]})
+    export(rows, tmp_path)
+    with (tmp_path / "metrics.csv").open() as f:
+        metrics = {r["metric"]: r for r in csv.DictReader(f) if r["arm"] == "B"}
+    assert metrics["citation_in_scope"]["numerator"] == "2"
+    assert metrics["claim_with_scoped_citation"]["denominator"] == "1"
+    assert metrics["citation_accuracy"]["percent"] == metrics["groundedness"]["percent"] == ""
+
+
+def test_exploratory_version_preserves_labels_and_amends_facts():
+    import csv
+    from pilot import REFERENCE_PIN
+    from pilot_arms import DOCS, facts, frozen
+
+    with (DOCS / "evaluation-reference-v1.csv").open() as f:
+        old = list(csv.DictReader(f))
+    current = frozen("reference", REFERENCE_PIN)
+    assert len(old) == len(current) == 7
+    for row in old:
+        for key in ("technical", "policy"):
+            assert row[key] == current[row["id"]][key]
+    rows = inputs()
+    for case in ("EV09-01", "EV09-07"):
+        assert facts(rows[case])["original_grant_available"] is False
+    for case in ("EV09-04", "EV09-06"):
+        assert facts(rows[case])["distribution_form"] == "SOURCE" and facts(rows[case])["modified"]
+    assert facts(rows["EV09-03"])["upstream_relevant_notice"]
+    assert facts(rows["EV09-05"])["copied_kernel_code"] is False
+
+
+def test_exploratory_cli_one_mock_dispatch_without_human_approval(tmp_path, monkeypatch, capsys):
+    import pilot
+
+    path = tmp_path / "mock.sqlite3"
+    with closing(sqlite3.connect(path)) as db:
+        init(db)
+    monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr("sys.argv", ["pilot.py", "next"])
+    monkeypatch.setattr(pilot.os, "environ", dict(os.environ))
+    monkeypatch.setattr("app.infrastructure.provider_configuration.environ", pilot.os.environ)
+    monkeypatch.delenv("PILOT_REFERENCES_REVIEWED", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "offline")
+    monkeypatch.setenv("OSS_AI_PROVIDER", "gemini")
+    monkeypatch.setenv("OSS_AI_MODEL", GEMINI_MODEL)
+    monkeypatch.setenv("OSS_AI_BUDGET_MICROS", "0")
+    calls = []
+
+    def respond(request):
+        calls.append(request.url.host)
+        return httpx.Response(429)
+
+    monkeypatch.setattr(pilot, "PilotGemini", lambda key: PilotGemini(key, transport=httpx.MockTransport(respond)))
+    replies = iter(["FREE", "1 19904 1", "SEND"])
+    monkeypatch.setattr("builtins.input", lambda _: next(replies))
+    pilot.main()
+    assert capsys.readouterr().out.strip() == "UNCERTAIN"
+    assert "PILOT_REFERENCES_REVIEWED" not in os.environ
+    with pytest.raises(ValueError, match="CHECK_RESERVATION"):
+        pilot.main()
+    assert calls == ["generativelanguage.googleapis.com"]
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute("SELECT count(*) FROM attempts").fetchone()[0] == 1

@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
-from time import perf_counter, time
+from time import monotonic, perf_counter, time
 from zoneinfo import ZoneInfo
 
 from app.application.llm_port import ExplanationRequest, ProviderError
@@ -18,9 +18,9 @@ from app.infrastructure.provider_configuration import gemini_profile
 from test_explanations import MockProvider
 from pilot_arms import PilotGemini, decide, evaluate, frozen, inputs, prepare, reader
 
-REFERENCE_PIN = "38cc28daf03305f877573607af9ab9a67338f43bb1fe4b5e01a84295f8b8c129"
+REFERENCE_PIN = "c3b7aa9eb624ca0670d7792bdac52b8a23afaefbf8b04ab666066061e78ace7f"
 LEDGER = Path(__file__).resolve().parents[1] / ".data/academic-v1.sqlite3"
-SETTINGS = {"model": GEMINI_MODEL, "temperature": 0, "output_limit": 4096, "protocol": "pilot-v1"}
+SETTINGS = {"model": GEMINI_MODEL, "temperature": 0, "output_limit": 4096, "protocol": "exploratory-v2"}
 
 
 
@@ -30,7 +30,7 @@ def plan(kb):
     for repeat, order in enumerate(("ABC", "BCA", "CAB"), 1):
         for key, row in rows.items():
             for arm in order:
-                rec = dict(id=key, arm=arm, repeat=repeat, state="WAITING", sent=False)
+                rec = dict(id=key, arm=arm, repeat=repeat, state="WAITING", sent=False, protocol=SETTINGS["protocol"])
                 if arm != "B":
                     start = perf_counter()
                     result = decide(row, kb)
@@ -52,17 +52,49 @@ def plan(kb):
                 yield rec
 
 
+def quota_snapshot():
+    """Fresh operator attestations, never inferred from project ceilings or cached environment."""
+    if input("OSS License Compliance / gemini-3.5-flash-lite: verified Free Tier, matching key "
+             "and exclusive project use now [FREE]: ") != "FREE":
+        raise ValueError("UNVERIFIED")
+    numbers = input("Verified remaining RPM TPM RPD (not limits or peaks; blank stops): ").split()
+    if len(numbers) != 3 or not all(x.isascii() and x.isdecimal() for x in numbers):
+        raise ValueError("QUOTA")
+    rpm, tpm, rpd = map(int, numbers)
+    validate_quota(rpm, tpm, rpd)
+    return rpm, tpm, rpd
+
+
+def validate_quota(rpm, tpm, rpd):
+    if not (1 <= rpm <= 15 and 19904 <= tpm <= 250000 and 1 <= rpd <= 500):
+        raise ValueError("QUOTA")
+
+
 def authorize(env):
     if any(env.get(k) != "1" for k in ("PILOT_ENABLED", "PILOT_EXECUTION_APPROVED",
-                                      "PILOT_REFERENCES_REVIEWED", "PILOT_PROJECT_EXCLUSIVE")):
+                                      "PILOT_EXPLORATORY", "PILOT_PROJECT_EXCLUSIVE")):
         raise ValueError("NOT_APPROVED")
     profile = gemini_profile()
     if not env.get("PILOT_PROJECT") or profile.output_tokens != 4096 or profile.context_limit != 24000:
         raise ValueError("PROFILE")
     rpm, tpm, rpd = [int(env.get("PILOT_REMAINING_" + k, "0")) for k in ("RPM", "TPM", "RPD")]
-    if min(rpm, rpd) < 1 or tpm < 19904:
-        raise ValueError("QUOTA")
+    validate_quota(rpm, tpm, rpd)
     return sha256(env["PILOT_PROJECT"].encode()).hexdigest(), rpd
+
+
+def confirm(action):
+    start = monotonic()
+    rpm, tpm, rpd = quota_snapshot()
+    if input(f"Exploratory v2, one action only [{action}]: ") != action or monotonic() - start >= 60:
+        raise ValueError("CANCELLED")
+    # Only this subprocess, after explicit current confirmation. No reviewer attestation.
+    os.environ.update(
+        PILOT_PROJECT="OSS License Compliance", PILOT_PROJECT_EXCLUSIVE="1",
+        PILOT_ENABLED="1", PILOT_EXECUTION_APPROVED="1", PILOT_EXPLORATORY="1",
+        OSS_GEMINI_FREE_VERIFIED="1", OSS_GEMINI_QUOTA_VERIFIED="1",
+        PILOT_REMAINING_RPM=str(rpm), PILOT_REMAINING_TPM=str(tpm), PILOT_REMAINING_RPD=str(rpd),
+    )
+    return authorize(os.environ)
 
 
 def init(db):
@@ -84,7 +116,7 @@ def reserve(db, slot, project, rpd, upper, now):
             raise ValueError("RECONCILE_FIRST")
         today = [json.loads(r) for _, _, start, _, r in rows if start >= day]
         cap = min([rpd + len(today)] + [r["daily_cap"] for r in today])
-        if len(rows) >= 42 or len(today) >= cap:
+        if len(rows) >= 30 or len(today) >= cap:
             raise ValueError("LIMIT")
         record = dict(SETTINGS, started=now, daily_cap=cap, state="RESERVED", input_bound=upper, sent=None)
         db.execute("INSERT INTO attempts VALUES (?,?,?,NULL,?)", (slot, project, now, json.dumps(record)))
@@ -173,23 +205,27 @@ def preflight(path, kb):
             or len({slot for slot, *_ in rows}) != len(rows)):
         raise ValueError("LEDGER_MISMATCH")
     for slot, _, end, result in rows:
+        if json.loads(result).get("protocol") != SETTINGS["protocol"]:
+            raise ValueError("PROTOCOL_MISMATCH")
         if slot not in eligible or end is None or json.loads(result).get("state") not in (
                 "VALIDATED", "REJECTED", "CLOSED_UNKNOWN"):
             raise ValueError("CHECK_RESERVATION")
     return {"integrity": "ok", "reservations": len(rows), "waiting": len(eligible) - len(rows),
-            "limit": 42, "quota": "NOT_CHECKED", "live_authorized": False}
+            "limit": 30, "quota": "NOT_CHECKED", "live_authorized": False}
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("check", "offline", "next", "export", "reconcile"))
+    parser.add_argument("command", choices=("quota", "check", "offline", "next", "export", "reconcile"))
     mode = parser.parse_args().command
     os.umask(0o077)
-    if mode in ("next", "reconcile"):
-        project, rpd = authorize(os.environ)
-    if mode == "check":
+    if mode in ("check", "quota"):
         with closing(sqlite3.connect(":memory:")) as memory:
-            print(json.dumps(preflight(LEDGER, reader(memory))))
+            state = preflight(LEDGER, reader(memory))
+            if mode == "quota":
+                _, _, rpd = quota_snapshot()
+                state.update(quota="USER_REPORTED", daily_upper_bound=min(rpd, state["waiting"]))
+            print(json.dumps(state))
         return
     LEDGER.parent.mkdir(exist_ok=True)
     if LEDGER.is_symlink():
@@ -199,12 +235,17 @@ def main():
     with closing(sqlite3.connect(target, uri=True)) as db, closing(sqlite3.connect(":memory:")) as memory:
         kb = reader(memory)
         if mode == "reconcile":
-            if input("Old process stopped and quota reconciled [CLOSE]: ") == "CLOSE":
-                reconcile(db, project)
+            print("Only after the old process stopped and usage was reconciled.")
+            project, _ = confirm("CLOSE")
+            reconcile(db, project)
         elif mode == "next":
-            preflight(LEDGER, kb)
-            if input("Free tier, current quota and one approved submission [SEND]: ") != "SEND":
-                raise ValueError("CANCELLED")
+            if not preflight(LEDGER, kb)["waiting"]:
+                print("DONE")
+                return
+            last = db.execute("SELECT max(ended) FROM attempts").fetchone()[0]
+            if last is not None and time() - last < 60:
+                raise ValueError("LOCKED")
+            project, rpd = confirm("SEND")
             provider = PilotGemini(os.environ["GEMINI_API_KEY"].strip())
             print(send_one(db, kb, provider, project, rpd))
         else:

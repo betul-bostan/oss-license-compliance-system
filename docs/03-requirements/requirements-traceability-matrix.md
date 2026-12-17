@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.20 |
+| Sürüm | 0.21 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
-| Güncellenme tarihi | 2026-12-17 |
+| Güncellenme tarihi | 2026-12-18 |
 
 ## Amaç
 
@@ -489,6 +489,8 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 | TST-008 | AC-016, AC-019, AC-031 | A ve C çekirdeği yedi ayrı aday referansla eşleşti. B ölçülmedi. Model gecikmesi ve kalite karşılaştırması açık. |
 | TST-009 | AC-025, AC-037, AC-038 | Geçmiş yayımlanan şema 1/1, ilk ham yanıt yok. İnsan puanlaması bekleniyor. Çekirdek kapsamı %95,14. Tüm kabul koşulları kapanmadı. |
 
+18 Aralık [keşifsel v2](../06-testing/academic-pilot.md) güncellemesinde AC-016/019 için etiketler korundu. AC-025 ve AC-031 için otomatik şema ve madde kapsamı kontrolleri ayrıldı. Canlı pilot çıktısı ve bağımsız insan puanı yok. SUC-004–006 kapanmadı. AC-037 tam kabul açık.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -553,3 +555,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.18 | 2026-12-17 | 39 kabul kriterinin test izi ve açık gözlemleri eklendi. | TST-001–003 |
 | 0.19 | 2026-12-17 | Tarayıcı, güvenlik ve gecikme kanıtları ilişkilendirildi. | TST-004–006 |
 | 0.20 | 2026-12-17 | Pilot ölçümü ve odak regresyonu bağlandı. | TST-007–009 |
+| 0.21 | 2026-12-18 | Keşifsel pilot ile bağımsız kabul ayrıldı. | TST-008–009 |

@@ -1,5 +1,5 @@
-BAĞIMSIZ REFERANS İNCELEMESİ • EV09 v1 • 18 Aralık 2026
-Türkçe ön inceleme taslağı • 7 vaka • Kişisel bilgi yazmayın
+BAĞIMSIZ REFERANS İNCELEMESİ • EV09 v2 • 18 Aralık 2026
+İleride bağımsız inceleme için boş form • 7 vaka • Kişisel bilgi yazmayın
 
 Bu dosyayı metin düzenleyicide ayrı kaydedin. Köşeli parantezleri doldurun.
 İnceleyen kodu [R1 / R2 / yalnız uyuşmazlıkta R3]   Tarih [YYYY-AA-GG]

@@ -7,6 +7,9 @@ B,policy,,0,
 B,false_allow,,0,
 B,schema,,0,
 B,publication,0,3,0.0
+B,candidate_schema,,0,
+B,citation_in_scope,,0,
+B,claim_with_scoped_citation,,0,
 B,citation_accuracy,,0,
 B,groundedness,,0,
 B,rejection,,0,
@@ -15,6 +18,9 @@ C,policy,21,21,100.0
 C,false_allow,0,18,0.0
 C,schema,,0,
 C,publication,0,9,0.0
+C,candidate_schema,,0,
+C,citation_in_scope,,0,
+C,claim_with_scoped_citation,,0,
 C,citation_accuracy,,0,
 C,groundedness,,0,
 C,rejection,,0,

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.38 |
+| Sürüm | 0.2.39 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-18 |
 
@@ -453,9 +453,13 @@ Grup 2 kaydı `6d620b1edede2e41c12a87494f977b277c22a24c` için 259/259 backend v
 
 Kullanıcı paylaşılan rapora dayanarak TST-007 geliştirme teslimini ve TST-008/TST-009 çevrimdışı hazırlıklarını kabul etti. Son iki görev kısmen tamamlandı. [Pilot raporunda](../06-testing/academic-pilot.md) kullanıcı Free Tier gözlemi ve vaka yorum önerileri kayıtlı. Tavanlar ve geçmiş tepe değerleri kalan kota olarak kullanılmadı. Sabit veri ve etiketler değişmedi. Salt okunur denetimde 0 rezervasyon, 30 bekleyen gönderim bulundu. 282 backend testi geçti. Yeni canlı çağrı veya insan puanlaması yapılmadı.
 
+## 18 Aralık 2026 — Keşifsel pilot onayı
+
+Kullanıcının terminalinde çevrimdışı v1 sonucu `{"integrity":"ok","reservations":0,"waiting":30,"limit":42,"quota":"NOT_CHECKED","live_authorized":false}` olarak doğrulandı. Kullanıcı kaynak düzeltmelerini ve keşifsel yöntemi kabul etti. İki insan değerlendirmesi yapılamadı. [v2 protokolü](../06-testing/academic-pilot.md) ilk canlı pilot sonucu öncesinde sabitlendi. Aynı sayaçta 0/30 rezervasyon, 30 bekleyen gönderim var. 296 backend testi geçti. Yeni canlı çağrı yok.
+
 ## Sonraki görev
 
-Önce [form](../06-testing/reference-review-form.txt) ve vaka önerileri hakkında kullanıcı kararı bekleniyor. İki bağımsız referans incelemesi, ayrı yürütüm onayı ve Gemini ücretsiz proje kotası (RPM, TPM, RPD) doğrulanmadan gönderim yapılmamalı. Ortak sayaç korunmalı. TST-010 ve Aşama 10 başlatılmadı.
+TST-008 ve TST-009 kısmen tamamlandı. Ücretsiz katman ve güncel kullanılabilir kota her defasında doğrulanırsa kullanıcı terminalinden en fazla 30 gönderime izin verildi. [Yürütüm adımları](../06-testing/academic-pilot.md#terminalde-güvenli-yürütüm) izlenmeli. SUC-001 ve SUC-004–006 açık. Nihai kabul, bağımsız kalite ölçümü ve ADR-003 koşulları korunur. TST-010 ve Aşama 10 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -501,3 +505,4 @@ Kullanıcı paylaşılan rapora dayanarak TST-007 geliştirme teslimini ve TST-0
 | 0.2.36 | 2026-12-17 | Grup 1 rapor kabulü ve TST-004–006 test kanıtları kaydedildi. |
 | 0.2.37 | 2026-12-17 | Grup 2 rapor kabulü, odak düzeltmesi ve Grup 3 kısmi deney kanıtları kaydedildi. |
 | 0.2.38 | 2026-12-18 | Çevrimdışı teslim kabulü ve canlı deney öncesi denetim kaydedildi. |
+| 0.2.39 | 2026-12-18 | Kullanıcı ön kontrolü, keşifsel v2 ve koşullu yürütüm kaydedildi. |

@@ -141,3 +141,5 @@ SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0
 [TST-007–009 pilot raporu ve yürütüm rehberi](academic-pilot.md) · [63 gözlem](observations.csv) · [ölçümler](metrics.csv)
 
 17 Aralık 2026 koşusunda 280 backend ve 29 frontend testi geçti. WEB-02 masaüstü odağı 3/3 doğrulandı. Çekirdek satır kapsamı 1.193/1.254 (%95,14). Sahte sağlayıcı güvenlik testleri ve geçmiş tek canlı kayıt ayrı incelendi. Yeni model gönderimi yapılmadı. Bağımsız insan puanlaması ve nihai kabul açık.
+
+18 Aralık 2026 [keşifsel v2](academic-pilot.md#terminalde-güvenli-yürütüm) koşusunda 296/296 backend testi geçti. 37 pilot testi dahil. Yedi vaka, üç kol ve üç tekrar korundu. Yeni gerçek gönderim yok. Kullanıcı ön kontrolü ve bağımsız insan incelemesi eksikliği raporda ayrı kayıtlıdır.

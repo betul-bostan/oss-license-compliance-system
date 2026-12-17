@@ -19,7 +19,7 @@ from app.infrastructure.sqlite_knowledge import SqliteKnowledgeReader, install_k
 from test_ai_audit import schema_v1
 
 DOCS = Path(__file__).resolve().parents[2] / "docs/06-testing"
-INPUT_PIN = "ea61d6b46fcac8ee2ca4543fd83eaee6c64458c476804cf7ab0fe96448bd707c"
+INPUT_PIN = "5a94ba367f7a84f9f240dc47c9fb60bfc9eab80b3c1acb65df89a647b40477e3"
 VERSION = RAG_RULES.knowledge_version
 TECH = ["COMPATIBLE", "CONDITIONAL", "INCOMPATIBLE", "UNKNOWN"]
 POLICY = ["ALLOW", "DENY", "REVIEW"]
@@ -51,7 +51,7 @@ class PilotGemini(GeminiProvider):
 
 
 def frozen(name, digest):
-    raw = (DOCS / f"evaluation-{name}-v1.csv").read_bytes()
+    raw = (DOCS / f"evaluation-{name}-v2.csv").read_bytes()
     if sha256(raw).hexdigest() != digest:
         raise ValueError("DATASET_CHANGED")
     return {r["id"]: r for r in csv.DictReader(StringIO(raw.decode()))}
@@ -65,12 +65,16 @@ def facts(row):
     result = {"integration": row["integration"], "distribution": (row["distribution"],)}
     if row["facts"].startswith("source"):
         result["distribution_form"] = "SOURCE"
+    if row["facts"].startswith("metadata only"):
+        result["original_grant_available"] = False
+    if row["facts"].startswith("source only"):
+        result.update(modified=True, fulfillment_verified=False)
     if "no separate permission" in row["facts"]:
         result["separate_permission"] = False
     if row["facts"].startswith("binary"):
-        result.update(distribution_form="BINARY", apache_notice=True)
+        result.update(distribution_form="BINARY", apache_notice=True, upstream_relevant_notice=True, transfer_verified=False)
     if row["facts"].startswith("verified syscall"):
-        result.update(syscall_scope_verified=True, proprietary_target=True)
+        result.update(syscall_scope_verified=True, proprietary_target=True, copied_kernel_code=False)
     return result
 
 
@@ -135,7 +139,8 @@ def evaluate(raw, context, row, kb, record):
         old = kb.read_section("kb-1.0.0", SectionKey("MIT", "unversioned-v3.29.0", "permission-notice"))
         obj["claims"][0]["sectionIds"] = [old.section_id]
     candidate = json.dumps(obj, ensure_ascii=False)
-    if not schema_v1(candidate, published=False):
+    record["candidate_schema"] = schema_v1(candidate, published=False)
+    if not record["candidate_schema"]:
         raise ValueError("CANDIDATE")
     if context:
         payload, _ = validated_explanation(candidate, *context)

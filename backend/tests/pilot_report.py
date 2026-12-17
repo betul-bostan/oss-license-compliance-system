@@ -17,6 +17,33 @@ def write(path, columns, rows):
                           else v for k, v in row.items()})
 
 
+# Independent metadata screen. Presence here does not establish entailment.
+DOCUMENTS = {
+    "GPL-2.0-only": ("2.0", "https://opensource.org/license/gpl-2.0"),
+    "GPL-3.0-only": ("3.0", "https://opensource.org/license/gpl-3.0"),
+    "MIT": ("unversioned-v3.29.0", "https://opensource.org/license/mit"),
+    "Apache-2.0": ("2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
+    "Linux-syscall-note": ("unversioned-v3.29.0", "https://spdx.org/licenses/Linux-syscall-note.html"),
+}
+MISSING_GRANT = {"GPL-2.0-only": {"9"}, "GPL-3.0-only": {"14"}}
+SOURCE_ONLY = {"MIT": {"permission-notice"}, "GPL-3.0-only": {"4", "5"}}
+SCOPE = {
+    "EV09-01": MISSING_GRANT,
+    "EV09-02": {"Apache-2.0": {"3", "9"}, "GPL-2.0-only": {"6", "7"}},
+    "EV09-03": {"Apache-2.0": {"3", "4", "4d"}, "GPL-3.0-only": {"4", "5", "6", "11"}},
+    "EV09-04": SOURCE_ONLY,
+    "EV09-05": {"Linux-syscall-note": {"note"}},
+    "EV09-06": SOURCE_ONLY,
+    "EV09-07": MISSING_GRANT,
+}
+
+
+def in_scope(case, cite):
+    license_id = cite["spdxId"]
+    return (DOCUMENTS.get(license_id) == (cite["documentVersion"], cite["officialUrl"])
+            and cite["sectionKey"] in SCOPE[case].get(license_id, ()))
+
+
 def export(items, folder: Path):
     from pilot import REFERENCE_PIN, slot_of
     folder.mkdir(exist_ok=True)
@@ -45,12 +72,22 @@ def export(items, folder: Path):
         if arm != "A":
             metric("schema", (x["schema"] for x in group if x.get("payload")))
             metric("publication", (bool(x.get("payload")) for x in completed))
+            metric("candidate_schema", (x["candidate_schema"] for x in group if "candidate_schema" in x))
+            pairs, claim_sources = [], {}
+            for x in group:
+                for claim in x.get("payload", {}).get("claims", []):
+                    hits = [in_scope(x["id"], c) for c in claim["citations"]]
+                    pairs.extend(hits)
+                    key = (slot_of(x), claim["text"].strip())
+                    claim_sources[key] = claim_sources.get(key, False) or any(hits)
+            metric("citation_in_scope", pairs)
+            metric("claim_with_scoped_citation", claim_sources.values())
             metric("citation_accuracy", ())
             metric("groundedness", ())
             metric("rejection", (x["state"] == "REJECTED" for x in group if x["state"] in ("VALIDATED", "REJECTED")))
     write(folder / "observations.csv",
           "id arm repeat state technical policy sent started model revision protocol temperature input_bound "
-          "input_tokens output_tokens model_ms elapsed_ms rule_ms error cost_usd schema", items)
+          "input_tokens output_tokens model_ms elapsed_ms rule_ms error cost_usd candidate_schema schema", items)
     write(folder / "metrics.csv", "arm metric numerator denominator percent", metrics)
     write(folder / "reference-review.csv", "id license target integration distribution facts perturbation "
           "technical_label policy_label rationale sources reviewer disagreement", cases.values())
