@@ -68,3 +68,19 @@ DEV-001–DEV-015 backend teslimi incelemeye hazır. Kesin kabul açık. AC-021 
 | INT-006 sahte başarı | Küçük MIT denemesi ve gerçek dosyalarla sahte Gemini JSON yanıtı doğrulandı. Türkçe izinli metin, atıf kapsamı, değişmeyen teknik ve kurum kararları kontrol edildi. |
 | INT-006 kota ve ret | Sahte 429 → UNAVAILABLE / PROVIDER_QUOTA. İkinci deneme yerelde engellendi. Eksik çıktı, sahte madde, karar dayatması ve fazladan politika alanı REJECTED oldu. Temel rapor korundu. |
 | INT-006 gerçek erişim | Bu süreçte anahtar yok. Yerel erişim kontrolü BLOCKED döndü. Google isteği, gerçek 429, canlı başarılı veya reddedilmiş yanıt yok. [Kullanıcı terminali adımları](../../backend/README.md#gemini-ücretsiz-denemesi). AC-021, AC-031 ve ADR-003 açık. |
+
+## Aşama 08 Grup 3
+
+17 Aralık 2026 · INT-006 canlı bağlantı kanıtı ve INT-007–009 incelemesi
+
+**Gerçek çağrı.** Kullanıcı kendi terminalinde Google Gemini `gemini-3.5-flash-lite` ile `591daaf7-baa6-4737-9889-53fcbb04a06a` analizini çalıştırdı. Sonuç SUCCEEDED, Türkçe yapılandırılmış JSON, teknik CONDITIONAL ve kurum REVIEW. Dört iddianın kaynakları MIT permission-notice ile GPL-3.0-only madde 4, 5 ve 6. Bu grupta yeni canlı çağrı yapılmadı. Hesap kotası ve fatura bilgisi gözlemlenmedi.
+
+**INT-007.** Yerel SQLite kaydının geçici kopyasında API-207 ve API-208 açıklamaları eşitti. Dört atfın madde kimliği, SPDX kimliği, belge sürümü, madde anahtarı ve resmî adresi KnowledgeReader üzerinden getirilen kayıtlarla eşleşti. Üretim derlemesinde geçmişten açılan açıklama ile raporda Türkçe metin ve dört bağlantı görüldü. Saklanan sürümler SPDX 3.29.0, kb-1.1.0, compatibility-1.0.1 ve POL-EX-001@0.1 idi. Bu kontrol, iddiaların bağımsız hukuki değerlendirmesini kapsamaz.
+
+Ayrı analizde frontend manifesti ve kilidi API-201 ile yüklendi. Tarayıcıda geçmiş, ayrıntılar, bağımlılıklar, politika, açıklama isteme ve rapor kontrol edildi. Gerçek Gemini adaptörünün HTTP taşıması sahtedir. 82 bağımlılıkta 66 CONDITIONAL, 16 UNKNOWN, 82 REVIEW ve 8 kaynak görüldü. OPTIONAL_PEER_ABSENT nedeniyle analiz kısmi kaldı. [Grup 2 bağlam hesabı](#aşama-08-grup-2) için zorunlu pasajların tamamı korundu. 4.200 sınırında çağrı yapılmadan BLOCKED / CONTEXT_LIMIT döndü, rapor ile kararlar korundu.
+
+**INT-008.** [Gemini testleri](../../backend/tests/test_gemini_integration.py) 21/21 geçti. HTTP 429, zaman aşımı ve 503 için UNAVAILABLE, bozuk dış JSON, geçersiz model JSON'u ve sahte atıf için REJECTED doğrulandı. Yanıt yayımlanmadı, rapor erişilebilir kaldı. Her vakada tek gönderim ve yerel tekrar engeli sınandı. Bunlar Google kesintisi gözlemi değildir. Yeni uygulama örneğinde sağlayıcı kapalıyken geçmiş açıklama ve sürümler okundu, yeniden etkinleştirmede yerel kota korundu. İlk test taslağı değişmesi gereken aiStatus alanını sabit bekledi. Düzeltilen test NOT_REQUESTED → SUCCEEDED geçişini ve kalan analiz alanlarının eşitliğini ayrı doğrular.
+
+**INT-009.** Depo kökünde `backend/.venv/bin/python -m pytest -q -W error backend/tests` ile 239 regresyon ve 4 yeni test geçti. Frontend dizininde Node.js 26.15.0 ile `npm test` 28/28, `npm run typecheck` ve `npm run build` başarılı. OpenAPI altında sekiz analiz işlemi korundu. Frontend kaynaklarında ve üretim çıktısında sağlayıcı anahtar değişkenleri ve Gemini servis adresi bulunmadı.
+
+AC-021 için gerçek küçük örnek ve rapor kanıtı mevcut. Tarayıcıdan Google'a yeni istek ve büyük örnekle canlı üretim sınanmadı. AC-031 için bağımsız kaynak doğruluğu ve kaynağa dayalılık ölçümleri, RES-014 üç kollu deney ve tam kabul açık.

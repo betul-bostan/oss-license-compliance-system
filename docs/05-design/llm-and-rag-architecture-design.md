@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | DES-010 |
 | Başlık | LLM ve RAG mimarisi tasarımı |
-| Sürüm | 0.1 |
+| Sürüm | 0.2 |
 | Durum | İncelemeye hazır |
 | Oluşturulma tarihi | 2026-12-15 |
-| Güncellenme tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-17 |
 
 ## Amaç
 
@@ -76,7 +76,7 @@ Yanlış belge sürümü, eksik istisna, belirsiz maliyet ve sağlayıcı kesint
 
 ## Sınırlılıklar
 
-Canlı erişim, sağlayıcı/model doğrulaması, token ve süre sınırları, bütçe ve tarife açık. Örnek akış yürütülmedi.
+INT-007–009 uygulama notu. API-206 tek etkin adaptöre gider. API-207 ve API-208 kayıtlı açıklamayı sağlayıcı kapalıyken de okuyabilir. Gemini profilinde 24.000 bağlam ve en fazla 4.096 çıktı sınırı yerel korumadır. Zorunlu pasajlar sığmazsa gönderim engellenir. [ADR-003](../adr/ADR-003-ai-and-rag-approach.md) koşulludur. [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3) küçük canlı örneği kapsar. Kapsamlı kalite, sürekli erişim ve gerçek tüketim sınırları açıktır.
 
 ## Kaynakça
 
@@ -87,3 +87,4 @@ Canlı erişim, sağlayıcı/model doğrulaması, token ve süre sınırları, b
 | Sürüm | Tarih | Değişiklik | Yazar / görev |
 |---|---|---|---|
 | 0.1 | 2026-12-15 | İlk tasarım incelemeye sunuldu. | DES-010 |
+| 0.2 | 2026-12-17 | Tasarım korunarak uygulama kanıtı ve sınırlar eklendi. | INT-009 |

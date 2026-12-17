@@ -134,3 +134,30 @@ OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_GEMINI_FREE_VERIFI
 - SUCCEEDED durumunda analiz kimliğini, Türkçe iddiaları ve kaynak maddelerini kontrol edin. Bağımsız kalite ölçümü ayrıca gereklidir.
 - BLOCKED yerel engeldir. LOCAL_REQUEST_LIMIT Google yanıtı değildir. UNAVAILABLE ve PROVIDER_QUOTA HTTP 429'u gösterir. Yeniden göndermeden önce kotayı kontrol edin. REJECTED doğrulanamayan içeriği yayımlamaz.
 - [Gemini adaptörü](app/infrastructure/gemini_provider.py) yalnız sabit HTTPS adresine x-goog-api-key başlığıyla gider. Anahtar URL'ye, kullanıcı arayüzüne ve veritabanına taşınmaz. [generateContent](https://ai.google.dev/api/generate-content) için generationConfig.responseFormat.text içinde APPLICATION_JSON ve kapalı şema gönderilir. Tek tamamlanmış model yanıtı ile iddia şeması ayrı Pydantic kontrollerinden geçer.
+
+## Gemini kaydını web arayüzünde kontrol etme
+
+Yeni istek göndermeden önceki terminal denemesini görmek için 8000 ve 5173 portlarının boş olduğu ortamda depo kökünden iki ayrı terminal kullanın. İlk komutlar özgün kaydı korumak için özel bir geçici klasöre kopyalar. Terminali kapattıktan sonra kopyayı saklamayın.
+
+```sh
+cd backend
+review_dir=$(mktemp -d) &&
+sqlite3 -readonly .data/gemini-check.sqlite3 ".backup '$review_dir/review.sqlite3'" &&
+OSS_AI_PROVIDER=disabled OSS_DATABASE_PATH="$review_dir/review.sqlite3" .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+```sh
+cd frontend
+unset GEMINI_API_KEY OPENAI_API_KEY
+npm run dev
+```
+
+[Geçmiş](http://127.0.0.1:5173/gecmis) üzerinden 591daaf7 ile başlayan analizi açın. AI Açıklaması ve Rapor ekranlarında dört maddeyi, Koşullu ve İnceleme gerekli sonuçlarını karşılaştırın. Yeni açıklama istemeyin.
+
+**İsteğe bağlı canlı web kontrolü.** Önceki sunucuyu durdurun. Yalnız [ücretsiz katman ve kota kontrolleri](#gemini-ücretsiz-denemesi) yenilendiyse ve son gönderimden 24 saat geçtiyse anahtarın tanımlı olduğu backend terminalinde aşağıdaki komutu çalıştırın. Denemeyle aynı veritabanını kullanın. Anahtarı Vite ortamına, komut satırına veya günlük dosyasına koymayın.
+
+```sh
+OSS_DATABASE_PATH="$PWD/.data/gemini-check.sqlite3" OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_AI_BUDGET_MICROS=0 OSS_GEMINI_FREE_VERIFIED=1 OSS_GEMINI_QUOTA_VERIFIED=1 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Yeni, küçük ve herkese açık bir MIT örneğinde hedef GPL-3.0-only, birleşik çalışma ve dağıtım seçin. Registry kapalıyken AI Açıklaması ekranında bir kez istek gönderin. Kararları raporla karşılaştırın. Hata halinde tekrar göndermeyin ve sunucuyu durdurun. Bu adım gerçek kota tüketir. Ücret veya erişim belirsizse yalnız kayıtlı sonucu inceleyin.

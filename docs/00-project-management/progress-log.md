@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.33 |
+| Sürüm | 0.2.34 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
@@ -384,21 +384,32 @@ UI-010 sonuç raporu ve test kayıtları incelendi. Kullanıcı Aşama 07 geliş
 | INT-001 | Frontend ve backend entegrasyonu, LTS ve temiz kurulum | İncelemeye hazır |
 | INT-002 | Uçtan uca sistem entegrasyonu, sekiz uç ve kalıcılık | İncelemeye hazır |
 | INT-003 | Canlı LLM bağlantısına hazırlık, güvenli anahtar ve maliyet | İncelemeye hazır |
-| INT-004 | Gemini entegrasyonu | İncelemeye hazır |
-| INT-005 | RAG bağlam optimizasyonu | İncelemeye hazır |
-| INT-006 | Gerçek AI doğrulaması | Çevrimdışı kontroller geçti, canlı deneme bekliyor |
+| INT-004 | Gemini entegrasyonu | Kullanıcı kabul etti |
+| INT-005 | RAG bağlam optimizasyonu | Kullanıcı kabul etti |
+| INT-006 | Gerçek AI doğrulaması | Canlı bağlantı kullanıcı tarafından doğrulandı |
+| INT-007 | Gerçek AI ve arayüz entegrasyonu | Kayıtlı canlı yanıt ve çevrimdışı web akışı doğrulandı |
+| INT-008 | Sistem güvenilirliği ve çalışma ortamı | Hatalar, kota engeli ve SQLite kalıcılığı sınandı |
+| INT-009 | Entegrasyon aşaması kapanışı | Kullanıcı incelemesine hazır |
 
 222 backend ve 28 frontend testi geçti. Gerçek kilitte bağlam sınırı açıklamayı engelledi. [Entegrasyon kanıtları](../06-testing/README.md#aşama-08-grup-1). Canlı sağlayıcı kapalı.
 
 ## Aşama 08 Grup 2
 
+Grup 3 öncesindeki durum aşağıda korunmuştur.
+
 INT-001–003 paylaşılan sonuç raporu üzerinden incelendi. Kullanıcı ücretsiz Gemini seçeneğini tercih etti, AI Studio projesini oluşturduğunu ve GEMINI_API_KEY değişkenini kendi terminalinde tanımladığını bildirdi. Bu süreçte değişken erişilebilir değildi. Anahtar geçerliliği ve proje kotası doğrulanmadı.
 
 INT-004–005 incelemeye hazır. 82 paketli örnek tek isteğe sığdı. [239 backend ve 28 frontend testi](../06-testing/README.md#aşama-08-grup-2) geçti. INT-006 için [küçük deneme](../../backend/README.md#gemini-ücretsiz-denemesi) bekleniyor. Canlı çağrı yapılmadı. ADR-003 koşullu, bağımsız kalite ve tam kabul açık.
 
+## Aşama 08 kapanış değerlendirmesi
+
+INT-001–003 ile yerel kurulum, sekiz REST işlemi, kalıcılık ve sağlayıcı hazırlığı incelendi. Kullanıcı INT-004 ve INT-005 teslimlerini kabul etti. INT-006 canlı bağlantısı kullanıcının kendi terminalindeki Google Gemini `gemini-3.5-flash-lite` çağrısıyla doğrulandı. `591daaf7-baa6-4737-9889-53fcbb04a06a` için SUCCEEDED, CONDITIONAL ve REVIEW kaydedildi. Türkçe JSON içindeki dört iddia MIT permission-notice ve GPL-3.0-only madde 4, 5, 6 ile ilişkilendirildi.
+
+INT-007–009 kapsamında kayıtlı gerçek açıklama tarayıcıda doğrulandı. 82 bağımlılıklı yeni analizde HTTP yanıtı simüle edildi. 243 backend ve 28 frontend testi geçti. [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3) ve [güvenli çalıştırma](../../backend/README.md#gemini-kaydını-web-arayüzünde-kontrol-etme). ADR-003 koşullu. Canlı web gönderimi, devam eden ücretsiz erişim, bağımsız ölçümler ve tam kabul açık.
+
 ## Sonraki görev
 
-INT-006 için ücretsiz katman ve kota doğrulamasını, ardından anahtar içermeyen test sonucunu beklemek. INT-007 başlatılmadı.
+Aşama 08 kullanıcı incelemesine hazır. Onay bekleniyor. Aşama 09 başlatılmadı. RES-014 üç kollu deney ve AC-031 ölçümleri o aşamaya aittir.
 
 ## Değişiklik geçmişi
 
@@ -439,3 +450,4 @@ INT-006 için ücretsiz katman ve kota doğrulamasını, ardından anahtar içer
 | 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |
 | 0.2.32 | 2026-12-17 | Aşama 07 yerel kabulü ve INT-001–003 teslimi işlendi. |
 | 0.2.33 | 2026-12-17 | Gemini tercihi, bağlam iyileştirmesi ve bekleyen canlı deneme kaydedildi. |
+| 0.2.34 | 2026-12-17 | INT-006 kullanıcı kanıtı ve INT-007–009 kapanış değerlendirmesi işlendi. |

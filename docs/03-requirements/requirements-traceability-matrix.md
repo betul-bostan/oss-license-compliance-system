@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.16 |
+| Sürüm | 0.17 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-17 |
@@ -414,7 +414,10 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 |---|---|---|
 | INT-004 | FR-029–033, AI-R-002–004, AC-020–023 | [Ortak port adaptörü](../../backend/app/infrastructure/gemini_provider.py), [koşullu karar](../adr/ADR-003-ai-and-rag-approach.md) |
 | INT-005 | AI-R-005–007, AC-024 | [Tam madde erişimi](../../backend/app/application/rag_context.py) ve [82 paketli test](../../backend/tests/test_gemini_integration.py) |
-| INT-006 | AI-R-001/008–014, AC-021/025–031 | [Sahte sağlayıcı ve yerel engel kanıtı](../06-testing/README.md#aşama-08-grup-2). Canlı ve bağımsız kalite kabulü açık. |
+| INT-006 | AI-R-001/008–014, AC-021/025–031 | [Sahte sağlayıcı ve yerel engel kanıtı](../06-testing/README.md#aşama-08-grup-2). AC-021 canlı bağlantı ve rapor örneği kullanıcı çağrısı `591daaf7-baa6-4737-9889-53fcbb04a06a` ile doğrulandı. AC-031 açık. |
+| INT-007 | UC-005/006, FR-029–033, AC-020/021/024, API-201–208 | [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3). Gerçek kaydın dört atfı iki görünümde eşleşti. Büyük analizde sahte taşıma kullanıldı. |
+| INT-008 | AI-R-008–014, AC-025–030 | [Hata ve kalıcılık testleri](../../backend/tests/test_gemini_integration.py) ile tek gönderim, ret, rapor ve yeniden açılış denetlendi. |
+| INT-009 | NFR-014, AC-031 | [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3). 243 + 28 test regresyon kanıtıdır. Bağımsız kalite ölçülmedi. |
 
 ### İleride doldurulacak alanlar
 
@@ -476,3 +479,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.14 | 2026-12-16 | Tarayıcı ve regresyon kanıtları bağlandı. | UI-010 |
 | 0.15 | 2026-12-17 | İlk entegrasyon kanıtları bağlandı. | INT-001–INT-003 |
 | 0.16 | 2026-12-17 | Gemini ve bağlam izleri eklendi. | INT-004–006 |
+| 0.17 | 2026-12-17 | Canlı örnek ve entegrasyon testleri bağlandı. | INT-006–009 |

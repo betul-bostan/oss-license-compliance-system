@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | ADR-003 |
 | Başlık | ADR-003 — AI sağlayıcısı ve RAG yaklaşımı |
-| Sürüm | 0.4 |
+| Sürüm | 0.5 |
 | Durum | Koşullu onaylandı |
 | Oluşturulma tarihi | 2026-12-14 |
 | Güncellenme tarihi | 2026-12-17 |
@@ -33,7 +33,7 @@ Küçük bir resmî lisans metni kümesi ve doğrulanmış kural çıktıları v
 
 ### Koşullu onaylanan karar
 
-17 Aralık 2026’da kullanıcı ücretli OpenAI yerine ücretsiz Gemini kullanımını tercih etti. INT-004 ile birincil aday `gemini-3.5-flash-lite` oldu. Önceki `gpt-6-luna` adaptörü korunur, otomatik geçiş yapılmaz. Bu karar SCP-005 sırasını günceller. [Google model kartı](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) ücretsiz standart metin katmanı ve [yapılandırılmış çıktı](https://ai.google.dev/gemini-api/docs/structured-output) desteğini gösteriyor. [Proje limitleri](https://ai.google.dev/gemini-api/docs/rate-limits) kullanıcı hesabında doğrulanmalıdır. API anahtarının yerel terminalde tanımlanması erişim kanıtı sayılmaz. Yalnız ücretsiz katmanı ve kotası teyit edilmiş projede tek küçük doğrulama denemesi öngörülür. Canlı yanıt ve kalite kabulü açık.
+17 Aralık 2026’da kullanıcı ücretli OpenAI yerine ücretsiz Gemini kullanımını tercih etti. INT-004 ile birincil aday `gemini-3.5-flash-lite` oldu. Önceki `gpt-6-luna` adaptörü korunur, otomatik geçiş yapılmaz. Bu karar SCP-005 sırasını günceller. [Google model kartı](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) ücretsiz standart metin katmanı ve [yapılandırılmış çıktı](https://ai.google.dev/gemini-api/docs/structured-output) desteğini gösteriyor. [Proje limitleri](https://ai.google.dev/gemini-api/docs/rate-limits) kullanıcı hesabında doğrulanmalıdır. API anahtarının yerel terminalde tanımlanması erişim kanıtı sayılmaz. Yalnız ücretsiz katmanı ve kotası teyit edilmiş projede tek küçük doğrulama denemesi öngörülür. INT-006 sırasında kullanıcı kendi terminalinde bir başarılı çağrı yaptı. [İnceleme kanıtları](../06-testing/README.md#aşama-08-grup-3) Türkçe yapılandırılmış yanıtın ve dört atfın raporda görüntülendiğini gösterir. Bu örnekte erişim ve model doğrulandı. Tek etkin sağlayıcı, ücretsiz proje teyidi, sıfır bütçe ve veritabanı başına 24 saatte bir gönderim korunur.
 
  Yerel `qwen3:4b` Ollama seçeneği donanım ve performans doğrulamasına bağlıdır. MVP’de SQLite üzerinden **SPDX kimliği + lisans sürümü + madde kimliği** ile sürümlü kaynak pasajı getirilir. Embedding, FAISS ve ChromaDB ilk dağıtımda kullanılmaz.
 
@@ -41,7 +41,7 @@ Küçük bir resmî lisans metni kümesi ve doğrulanmış kural çıktıları v
 
 AI modeline yalnız onaylı, asgari teknik özet ve resmî pasajlar iletilir. Kural motoru ve kurum politikası sonuçlarına yazma yolu kapalıdır. Şema, kaynak kökeni ve destek kontrolünden geçmeyen açıklama yayımlanmaz. Kesintide deterministik gerekçe ve analiz sonucu kullanılabilir kalır. Başka sağlayıcıya otomatik aktarım yapılmaz. Doğrulanmış kalite, gizlilik veya kullanım kapsamı tam eşleşmeyi yetersiz kılarsa karar yeniden değerlendirilecektir.
 
-15 Aralık 2026 tarihli kullanıcı onayı **API erişimi, maliyet ve model doğrulamasına** bağlıdır. Hesap erişimi ve uygunluk, bütçe ve gerçek tüketim sınırı, Türkçe açıklama ve kaynak doğruluğu kanıtı açık. Bu koşullar sağlanana kadar canlı model etkinleşmez. Kesinti veya koşul eksikliğinde deterministik rapor kullanılır. [SCP-009 kapsam onayı](../03-requirements/scope-and-technology-baseline.md).
+15 Aralık 2026 tarihli kullanıcı onayı **API erişimi, maliyet ve model doğrulamasına** bağlıdır. Onay koşullu kalır. Tek örnek, sonraki isteğin ücretsiz olacağını veya AC-031 hedeflerinin sağlandığını göstermez. Kota ve katman her etkinleştirme öncesi denetlenir. Bağımsız kalite ölçümü bekleniyor. Kesinti veya koşul eksikliğinde deterministik rapor kullanılır. [SCP-009 kapsam onayı](../03-requirements/scope-and-technology-baseline.md).
 
 Canlı AI entegrasyonu zorunlu akademik teslim hedefidir. Koşullu onay, hangi sağlayıcının hangi koşulda etkinleştirileceğini belirler. Deterministik geri dönüş, çalışma sırasında sonucu korur. Teslim hedefi için koşulları sağlanmış sağlayıcıyla canlı açıklama kanıtı gerekir. [REQ-005 AI gereksinimleri](../03-requirements/ai-requirements.md).
 
@@ -76,3 +76,4 @@ API erişimi, yerel model kapasitesi, atıf doğruluğu, Türkçe kalitesi ve ge
 | 0.2 | 2026-12-15 | Koşullu kullanıcı onayı ve açık doğrulamalar kaydedildi. | SCP-009 |
 | 0.3 | 2026-12-15 | Zorunlu canlı teslim hedefi ve koşullu sağlayıcı seçimi ayrı ifade edildi. | REQ-005 |
 | 0.4 | 2026-12-17 | Ücretsiz Gemini adayına geçiş ve canlı doğrulama koşulları kaydedildi. | INT-004 |
+| 0.5 | 2026-12-17 | Gerçek kullanıcı çağrısıyla bağlantı koşulu yeniden değerlendirildi. | INT-009 |

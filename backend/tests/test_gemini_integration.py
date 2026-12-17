@@ -54,6 +54,8 @@ def simulated(free, calls, mode="success"):
         calls.append(sources)
         if mode == "timeout":
             raise httpx.ReadTimeout("offline")
+        if mode == "bad_envelope":
+            return httpx.Response(200, content=b"{")
         if isinstance(mode, int):
             return httpx.Response(mode, headers={"location": "https://invalid.example"}, text="private response")
         claims = [{"text": s["choices"][0], "sectionIds": [s["sectionId"]]} for s in sources]
@@ -64,15 +66,19 @@ def simulated(free, calls, mode="success"):
         candidate = {"claims": claims, "text": "\n".join(c["text"] for c in claims)}
         if mode == "schema":
             candidate["policy"] = "ALLOW"
+        answer = "{" if mode == "bad_json" else json.dumps(candidate)
         return httpx.Response(200, json={
             "modelVersion": GEMINI_MODEL, "usageMetadata": {"promptTokenCount": 500, "candidatesTokenCount": 120},
             "candidates": [{"finishReason": "MAX_TOKENS" if mode == "partial" else "STOP",
-                            "content": {"role": "model", "parts": [{"text": json.dumps(candidate)}]}}],
+                            "content": {"role": "model", "parts": [{"text": answer}]}}],
         })
     return replace(free, provider=GeminiProvider("offline-test", transport=httpx.MockTransport(handle)))
 
 
 @pytest.mark.parametrize("mode,status,reason", [
+    (503, "UNAVAILABLE", "PROVIDER_UNAVAILABLE"),
+    ("bad_envelope", "REJECTED", "PROVIDER_INVALID_RESPONSE"),
+    ("bad_json", "REJECTED", "INVALID_OUTPUT_SCHEMA"),
     (429, "UNAVAILABLE", "PROVIDER_QUOTA"), (403, "UNAVAILABLE", "PROVIDER_ACCESS_UNAVAILABLE"),
     (302, "UNAVAILABLE", "PROVIDER_UNAVAILABLE"), ("timeout", "UNAVAILABLE", "PROVIDER_TIMEOUT"),
     ("partial", "REJECTED", "PROVIDER_INVALID_RESPONSE"), ("citation", "REJECTED", "INVALID_CITATION"),
@@ -139,6 +145,33 @@ def test_probe_cannot_use_a_disabled_or_paid_provider(free, monkeypatch):
 def test_tight_quota_does_not_split_or_drop_required_sources(tmp_path, free):
     calls = []
     app, url = saved(tmp_path, replace(simulated(free, calls), context_limit=4200))
+    before = request(url + "/report", app=app).json()
     result = request(url + "/explanations", "POST", app).json()
     assert (result["status"], result["reasonCode"]) == ("BLOCKED", "CONTEXT_LIMIT")
+    after = request(url + "/report", app=app).json()
+    assert after["explanation"] == result and result["explanation"] is None
+    assert after["dependencies"] == before["dependencies"]
+    assert after["policyDecisions"] == before["policyDecisions"]
     assert not calls
+
+
+def test_web_profile_retains_verified_report_and_quota_on_restart(tmp_path, free, monkeypatch):
+    calls = []
+    transport_provider = simulated(free, calls).provider
+    monkeypatch.setattr("app.infrastructure.provider_configuration.GeminiProvider",
+                        lambda key, timeout: transport_provider)
+    app, url = saved(tmp_path)
+    before = request(url + "/report", app=app).json()
+    attempt = request(url + "/explanations", "POST", app).json()
+    assert attempt["status"] == "SUCCEEDED"
+    monkeypatch.setenv("OSS_AI_PROVIDER", "disabled")
+    reopened = create_app(app.state.database.path)
+    report = request(url + "/report", app=reopened).json()
+    assert report["explanation"] == request(url + "/explanations/latest", app=reopened).json() == attempt
+    assert before["analysis"]["aiStatus"] == "NOT_REQUESTED"
+    assert report["analysis"] == {**before["analysis"], "aiStatus": "SUCCEEDED"}
+    for field in ("dependencies", "policyDecisions"):
+        assert report[field] == before[field]
+    monkeypatch.setenv("OSS_AI_PROVIDER", "gemini")
+    assert request(url + "/explanations", "POST", reopened).json()["reasonCode"] == "LOCAL_REQUEST_LIMIT"
+    assert len(calls) == 1

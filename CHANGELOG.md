@@ -10,7 +10,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Added
 
-- INT-004–006 ile koşullu Gemini adaptörü, ücretsiz deneme kontrolü ve 17 çevrimdışı test eklendi. RAG, bağlam daraldığında madde metinlerini koruyarak yinelenen ifade seçeneklerini azaltır. Canlı doğrulama bekleniyor.
+- INT-004–006 ile koşullu Gemini adaptörü, ücretsiz deneme kontrolü ve 17 çevrimdışı test eklendi. RAG, bağlam daraldığında madde metinlerini koruyarak yinelenen ifade seçeneklerini azaltır. Kullanıcının küçük örnekle gerçekleştirdiği canlı bağlantı daha sonra doğrulandı.
 
 - INT-001–003 kapsamında Node 26 LTS yaması sabitlendi, SQLite yeniden başlatma ve gerçek npm entegrasyon testleri ile güvenli API hazırlık rehberi eklendi.
 
@@ -53,6 +53,8 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 - Proje dokümantasyonu ve mühendislik çalışma altyapısı.
 
 ### Changed
+
+- INT-007–009 ile kayıtlı Gemini açıklaması ve 82 paketlik çevrimdışı web akışı kontrol edildi. Dört yeni test ile 503, bozuk JSON ve yeniden başlatma kapsamı genişletildi. Aşama 08 incelemeye hazır.
 
 - 50 lisans ve istisna pasajının kapsamı sabit resmî metinlerden doğrulandı. Yeni analizler `kb-1.1.0` ve `compatibility-1.0.1` kullanır. Grup 3 incelemesi ve Grup 4 test izleri kaydedildi.
 - Geliştirme Grup 2 incelemesi ve Grup 3 CMP, güvenli karar ve regresyon kanıtları kaydedildi.
