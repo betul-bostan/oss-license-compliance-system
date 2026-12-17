@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | ADR-003 |
 | Başlık | ADR-003 — AI sağlayıcısı ve RAG yaklaşımı |
-| Sürüm | 0.3 |
+| Sürüm | 0.4 |
 | Durum | Koşullu onaylandı |
 | Oluşturulma tarihi | 2026-12-14 |
-| Güncellenme tarihi | 2026-12-15 |
+| Güncellenme tarihi | 2026-12-17 |
 
 ## Amaç
 
@@ -33,7 +33,9 @@ Küçük bir resmî lisans metni kümesi ve doğrulanmış kural çıktıları v
 
 ### Koşullu onaylanan karar
 
-Birincil model `gpt-6-luna`, alternatif bulut modeli `gemini-3.5-flash-lite`. Yerel `qwen3:4b` Ollama seçeneği donanım ve performans doğrulamasına bağlıdır. MVP’de SQLite üzerinden **SPDX kimliği + lisans sürümü + madde kimliği** ile sürümlü kaynak pasajı getirilir. Embedding, FAISS ve ChromaDB ilk dağıtımda kullanılmaz.
+17 Aralık 2026’da kullanıcı ücretli OpenAI yerine ücretsiz Gemini kullanımını tercih etti. INT-004 ile birincil aday `gemini-3.5-flash-lite` oldu. Önceki `gpt-6-luna` adaptörü korunur, otomatik geçiş yapılmaz. Bu karar SCP-005 sırasını günceller. [Google model kartı](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) ücretsiz standart metin katmanı ve [yapılandırılmış çıktı](https://ai.google.dev/gemini-api/docs/structured-output) desteğini gösteriyor. [Proje limitleri](https://ai.google.dev/gemini-api/docs/rate-limits) kullanıcı hesabında doğrulanmalıdır. API anahtarının yerel terminalde tanımlanması erişim kanıtı sayılmaz. Yalnız ücretsiz katmanı ve kotası teyit edilmiş projede tek küçük doğrulama denemesi öngörülür. Canlı yanıt ve kalite kabulü açık.
+
+ Yerel `qwen3:4b` Ollama seçeneği donanım ve performans doğrulamasına bağlıdır. MVP’de SQLite üzerinden **SPDX kimliği + lisans sürümü + madde kimliği** ile sürümlü kaynak pasajı getirilir. Embedding, FAISS ve ChromaDB ilk dağıtımda kullanılmaz.
 
 ### Sonuçlar
 
@@ -53,7 +55,7 @@ ADR-002, CR-001, RSK-004–RSK-006 ve Aday-04, Aday-08, Aday-09, Aday-11.
 
 ## Doğrulama kriterleri
 
-Model rolleri, maliyet varsayımları ve kesinti davranışı SCP-005 ile eşleşmeli. Teknik karar, geçersiz çıktı veya API kesintisi vakasında değişmemeli.
+Model rolleri, maliyet varsayımları ve kesinti davranışı INT-004 değişikliği ve SCP-005 kaynak erişimiyle uyumlu olmalı. Teknik karar, geçersiz çıktı veya API kesintisi vakasında değişmemeli.
 
 ## Sınırlılıklar
 
@@ -73,3 +75,4 @@ API erişimi, yerel model kapasitesi, atıf doğruluğu, Türkçe kalitesi ve ge
 | 0.1 | 2026-12-14 | İlk belge incelemeye hazırlandı. | SCP-005 |
 | 0.2 | 2026-12-15 | Koşullu kullanıcı onayı ve açık doğrulamalar kaydedildi. | SCP-009 |
 | 0.3 | 2026-12-15 | Zorunlu canlı teslim hedefi ve koşullu sağlayıcı seçimi ayrı ifade edildi. | REQ-005 |
+| 0.4 | 2026-12-17 | Ücretsiz Gemini adayına geçiş ve canlı doğrulama koşulları kaydedildi. | INT-004 |

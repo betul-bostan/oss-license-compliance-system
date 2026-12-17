@@ -45,6 +45,8 @@ const reasons: Record<string, string> = {
   PROVIDER_BUDGET_UNVERIFIED: 'Bütçe ayarları doğrulanamadı.',
   BUDGET_PERIOD_UNVERIFIED: 'Geçerli bir bütçe dönemi bulunamadı.',
   BUDGET_EXCEEDED: 'Açıklama için ayrılan bütçe yetersiz.',
+  LOCAL_REQUEST_LIMIT: 'Yerel ücretsiz deneme sınırına ulaşıldı.',
+  PROVIDER_INVALID_RESPONSE: 'Sağlayıcının yanıtı doğrulanamadı.',
   PROVIDER_QUOTA: 'Sağlayıcı kotası doldu.',
   PROVIDER_TIMEOUT: 'Sağlayıcının yanıt süresi aşıldı.',
   PROVIDER_NETWORK_ERROR: 'Sağlayıcı bağlantısı kesildi.',

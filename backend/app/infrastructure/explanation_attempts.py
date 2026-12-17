@@ -54,6 +54,19 @@ def reserve(connection: sqlite3.Connection, analysis_id: str, profile: Explanati
             attempt = _insert(connection, analysis_id, status="BLOCKED", reason="BUDGET_PERIOD_UNVERIFIED", at=at, profile=profile)
             return None, latest_explanation(connection, analysis_id, attempt_id=attempt)
         period_start = timestamp(profile.period_start)
+        if profile.request_limit is not None:
+            # Count even failed or pending calls. Local blocks did not reach the provider.
+            count = connection.execute(
+                """SELECT COUNT(*) FROM ai_attempts WHERE provider=? AND requested_at>=?
+                   AND reserved_cost_micros IS NOT NULL""",
+                (profile.provider.provider_id, period_start),
+            ).fetchone()[0]
+            if count >= profile.request_limit or amount != 0:
+                attempt = _insert(connection, analysis_id, status="BLOCKED", reason="LOCAL_REQUEST_LIMIT",
+                                  at=at, profile=profile)
+                return None, latest_explanation(connection, analysis_id, attempt_id=attempt)
+            return _insert(connection, analysis_id, status="PENDING", reason=None, at=at,
+                           profile=profile, reservation=0), None
         rows = connection.execute(
             """SELECT actual_cost_micros,reserved_cost_micros FROM ai_attempts
                WHERE currency=? AND (requested_at>=? OR (actual_cost_micros IS NULL AND reserved_cost_micros IS NOT NULL))""",

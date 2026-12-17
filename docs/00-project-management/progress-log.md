@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.32 |
+| Sürüm | 0.2.33 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
@@ -384,12 +384,21 @@ UI-010 sonuç raporu ve test kayıtları incelendi. Kullanıcı Aşama 07 geliş
 | INT-001 | Frontend ve backend entegrasyonu, LTS ve temiz kurulum | İncelemeye hazır |
 | INT-002 | Uçtan uca sistem entegrasyonu, sekiz uç ve kalıcılık | İncelemeye hazır |
 | INT-003 | Canlı LLM bağlantısına hazırlık, güvenli anahtar ve maliyet | İncelemeye hazır |
+| INT-004 | Gemini entegrasyonu | İncelemeye hazır |
+| INT-005 | RAG bağlam optimizasyonu | İncelemeye hazır |
+| INT-006 | Gerçek AI doğrulaması | Çevrimdışı kontroller geçti, canlı deneme bekliyor |
 
 222 backend ve 28 frontend testi geçti. Gerçek kilitte bağlam sınırı açıklamayı engelledi. [Entegrasyon kanıtları](../06-testing/README.md#aşama-08-grup-1). Canlı sağlayıcı kapalı.
 
+## Aşama 08 Grup 2
+
+INT-001–003 paylaşılan sonuç raporu üzerinden incelendi. Kullanıcı ücretsiz Gemini seçeneğini tercih etti, AI Studio projesini oluşturduğunu ve GEMINI_API_KEY değişkenini kendi terminalinde tanımladığını bildirdi. Bu süreçte değişken erişilebilir değildi. Anahtar geçerliliği ve proje kotası doğrulanmadı.
+
+INT-004–005 incelemeye hazır. 82 paketli örnek tek isteğe sığdı. [239 backend ve 28 frontend testi](../06-testing/README.md#aşama-08-grup-2) geçti. INT-006 için [küçük deneme](../../backend/README.md#gemini-ücretsiz-denemesi) bekleniyor. Canlı çağrı yapılmadı. ADR-003 koşullu, bağımsız kalite ve tam kabul açık.
+
 ## Sonraki görev
 
-Grup 1 incelemesini beklemek. INT-004 başlatılmadı.
+INT-006 için ücretsiz katman ve kota doğrulamasını, ardından anahtar içermeyen test sonucunu beklemek. INT-007 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -429,3 +438,4 @@ Grup 1 incelemesini beklemek. INT-004 başlatılmadı.
 | 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |
 | 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |
 | 0.2.32 | 2026-12-17 | Aşama 07 yerel kabulü ve INT-001–003 teslimi işlendi. |
+| 0.2.33 | 2026-12-17 | Gemini tercihi, bağlam iyileştirmesi ve bekleyen canlı deneme kaydedildi. |

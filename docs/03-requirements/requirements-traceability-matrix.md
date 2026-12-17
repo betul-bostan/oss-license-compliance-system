@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.15 |
+| Sürüm | 0.16 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-17 |
@@ -408,6 +408,14 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 - INT-002, API-201–208, FR-001–028/034–039 ve AC-032–035 için [uçtan uca örnek ve kalıcılık](../../backend/tests/test_system_integration.py). [Test sınırları](../06-testing/README.md#aşama-08-grup-1).
 - INT-003, FR-029–033 ve AC-025/030 için sahte yanıtlar. [API hazırlığı](../../backend/README.md#int-003--canlı-bağlantıya-hazırlık) AC-021 veya AC-031 kabulü sağlamaz.
 
+### Gemini ve bağlam doğrulaması
+
+| Görev | Gereksinim ve kabul | İz |
+|---|---|---|
+| INT-004 | FR-029–033, AI-R-002–004, AC-020–023 | [Ortak port adaptörü](../../backend/app/infrastructure/gemini_provider.py), [koşullu karar](../adr/ADR-003-ai-and-rag-approach.md) |
+| INT-005 | AI-R-005–007, AC-024 | [Tam madde erişimi](../../backend/app/application/rag_context.py) ve [82 paketli test](../../backend/tests/test_gemini_integration.py) |
+| INT-006 | AI-R-001/008–014, AC-021/025–031 | [Sahte sağlayıcı ve yerel engel kanıtı](../06-testing/README.md#aşama-08-grup-2). Canlı ve bağımsız kalite kabulü açık. |
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -467,3 +475,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.13 | 2026-12-16 | Açıklama, rapor ve geçmiş izleri eklendi. | UI-007–UI-009 |
 | 0.14 | 2026-12-16 | Tarayıcı ve regresyon kanıtları bağlandı. | UI-010 |
 | 0.15 | 2026-12-17 | İlk entegrasyon kanıtları bağlandı. | INT-001–INT-003 |
+| 0.16 | 2026-12-17 | Gemini ve bağlam izleri eklendi. | INT-004–006 |

@@ -55,3 +55,16 @@ DEV-001–DEV-015 backend teslimi incelemeye hazır. Kesin kabul açık. AC-021 
 | INT-003 | Gerçek proje açıklaması CONTEXT_LIMIT ile sağlayıcı öncesinde engellendi. Koruma gevşetilmedi. Küçük v3 test girdisiyle sahte başarı, kesinti ve geçersiz atıf ayrı sınandı. Ücretli çağrı yok. [Koşullar ve tahminler](../../backend/README.md#int-003--canlı-bağlantıya-hazırlık). |
 
 [Entegrasyon testleri](../../backend/tests/test_system_integration.py) gerçek kilit, değişen test politikası ve yeniden açılan SQLite üzerinden eski raporu denetler. İlk koşuda üç vaka değişmesi gereken aiStatus alanını sabit bekledi. DES-005 doğrultusunda beklenen geçiş açıkça sınandı, diğer alanların eşitliği korundu. Dört yeni test ve toplam 222 backend testi geçti. [Sekiz uç testi](../../backend/tests/test_ai_publication.py) dahil. Backend dizininde `.venv/bin/python -m pytest -q -W error tests/test_system_integration.py` ile tekrarlanır. Tam kabul, canlı hesap yetkisi, bağımsız ölçümler ve büyük bağlamda açıklama açık.
+
+## Aşama 08 Grup 2
+
+17 Aralık 2026. Başlangıçta 222 backend ve 28 frontend testi geçti. Son koşuda 239 backend ve 28 frontend testi, tip kontrolü ve üretim derlemesi geçti. [17 yeni test](../../backend/tests/test_gemini_integration.py) backend dizininde `.venv/bin/python -m pytest -q -W error tests/test_gemini_integration.py` ile ağsız çalışır.
+
+| İz | Kanıt ve sınır |
+|---|---|
+| INT-004 | MockTransport ile URL, istek başlığı, kapalı JSON şeması, yönlendirme engeli, erişim, ücret ve kota kapıları sınandı. OpenAI regresyonları korundu. |
+| INT-005 | Gerçek 82 paketli dosya çiftinde 66 koşullu, 16 belirsiz sonuç. 204 kaynak kaydı zaten erişimde tekilleşiyordu. Şimdi girişte 7 benzersiz kök ve çapraz referansla toplam 8 madde, 200 yükümlülükten 5 farklı madde/eylem/ifa üçlüsü elde edildi. Önceki 20.864 + 4.096 = 24.960 üst tahmini 24.000 sınırını aşıyordu. tr-1.1 kısa yönerge ve gerektiğinde tek Türkçe ifade seçeneğiyle 19.858 + 4.096 = 23.954 oldu. Bunlar gerçek sağlayıcı token sayımları değildir. |
+| INT-005 | Tek sahte çağrıda 8 pasajın içeriği, kimliği ve atıf kümesi doğrulandı. Bölme gerekmedi. Zorunlu çapraz referanslar ve istisnalar elenmez. Daha dar sınırda çağrı yapılmadan CONTEXT_LIMIT oluştu. Bu dosya çifti her olası istisnayı kapsamaz. |
+| INT-006 sahte başarı | Küçük MIT denemesi ve gerçek dosyalarla sahte Gemini JSON yanıtı doğrulandı. Türkçe izinli metin, atıf kapsamı, değişmeyen teknik ve kurum kararları kontrol edildi. |
+| INT-006 kota ve ret | Sahte 429 → UNAVAILABLE / PROVIDER_QUOTA. İkinci deneme yerelde engellendi. Eksik çıktı, sahte madde, karar dayatması ve fazladan politika alanı REJECTED oldu. Temel rapor korundu. |
+| INT-006 gerçek erişim | Bu süreçte anahtar yok. Yerel erişim kontrolü BLOCKED döndü. Google isteği, gerçek 429, canlı başarılı veya reddedilmiş yanıt yok. [Kullanıcı terminali adımları](../../backend/README.md#gemini-ücretsiz-denemesi). AC-021, AC-031 ve ADR-003 açık. |

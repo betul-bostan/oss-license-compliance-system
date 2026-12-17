@@ -38,7 +38,8 @@ class SqliteExplanationStore:
                 (item["sectionId"], item["action"], item["fulfillmentStatus"])
                 for row in rows if row["status"] != "UNKNOWN" for item in json.loads(row["obligations"])
             )
-            yield ExplanationSnapshot(analysis["knowledge_version"], ids, counts, policies, duties), SqliteKnowledgeReader(connection)
+            yield ExplanationSnapshot(analysis["knowledge_version"], tuple(dict.fromkeys(ids)),
+                                      counts, policies, tuple(dict.fromkeys(duties))), SqliteKnowledgeReader(connection)
 
     def blocked(self, analysis_id: str, reason: str) -> dict:
         with self.database.connect() as connection:

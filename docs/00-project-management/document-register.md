@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.32 |
+| Sürüm | 0.2.33 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-17 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.32 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.33 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.32 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.33 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.32 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.32 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.33 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.33 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.32 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.33 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -74,7 +74,7 @@
 | REQ-006 | `docs/03-requirements/use-cases.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-US-006 | `docs/03-requirements/user-stories.md` | 0.1 | İncelemeye hazır | 04 |
 | REQ-007 | `docs/03-requirements/acceptance-criteria.md` | 0.2 | İncelemeye hazır | 04–07 |
-| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.15 | Aktif | 04–08 |
+| REQ-008 | `docs/03-requirements/requirements-traceability-matrix.md` | 0.16 | Aktif | 04–08 |
 | REQ-009 | `docs/03-requirements/software-requirements-specification.md` | 0.2 | Belge düzeyinde kabul edildi | 04 |
 | TECH-001 | `docs/03-requirements/technology-study/npm-manifests.md` | 0.1 | Öneri | 03 |
 | TECH-002 | `docs/03-requirements/technology-study/npm-registry-metadata.md` | 0.1 | Öneri | 03 |
@@ -116,21 +116,21 @@
 | DES-007 | `docs/05-design/spdx-normalization-and-parser-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-008 | `docs/05-design/license-knowledge-base-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-009 | `docs/05-design/rule-based-policy-engine-design.md` | 0.1 | İncelemeye hazır | 05 |
-| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.2 | Aktif | 05–09 |
+| DIR-TST-001 | `docs/06-testing/README.md` | 0.3.3 | Aktif | 05–09 |
 | DES-010 | `docs/05-design/llm-and-rag-architecture-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-011 | `docs/05-design/ai-output-validation-and-security-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-012 | `docs/05-design/web-ui-prototype-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-013-TEST | `docs/06-testing/test-strategy.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-013 | `docs/05-design/system-design-baseline.md` | 0.1 | Belge düzeyinde onaylandı | 05 |
 | UI-GDE-001 | `frontend/README.md` | 0.5 | Aktif | 07–08 |
-| DEV-GDE-001 | `backend/README.md` | 0.6 | Aktif | 06–08 |
+| DEV-GDE-001 | `backend/README.md` | 0.7 | Aktif | 06–08 |
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
 | DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
 | ADR-IDX-001 | `docs/adr/README.md` | 0.4.1 | Aktif | 03–10 |
 | ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.2 | Onaylandı | 03 |
 | ADR-002 | `docs/adr/ADR-002-software-technology-stack.md` | 0.2 | Onaylandı | 03 |
-| ADR-003 | `docs/adr/ADR-003-ai-and-rag-approach.md` | 0.3 | Koşullu onaylandı | 03 |
+| ADR-003 | `docs/adr/ADR-003-ai-and-rag-approach.md` | 0.4 | Koşullu onaylandı | 03, 08 |
 | TPL-DOC-001 | `docs/templates/document-template.md` | 1.0.0 | Aktif | Tümü |
 | TPL-TECH-001 | `docs/templates/technology-study-template.md` | 1.0.0 | Aktif | 05, 10 |
 | CR-001 | `docs/00-project-management/change-requests/CR-001-ai-integration.md` | 0.1.0 | Akademik beklentiler kaydedildi, teknik kararlar açık | 01, 03–05, 10 |
@@ -176,3 +176,4 @@ GitHub Issue şablonları ve `.gitignore`, çalışma yapılandırması olduklar
 | 0.2.30 | 2026-12-16 | UI-007–UI-009 teslimi ve doğrulama kayıtları güncellendi. |
 | 0.2.31 | 2026-12-16 | Görüntü paylaşım kaydı düzeltildi, UI-010 ve kapanış kanıtları işlendi. |
 | 0.2.32 | 2026-12-17 | Aşama 07 yerel kabulü ve INT-001–003 teslimi işlendi. |
+| 0.2.33 | 2026-12-17 | Gemini tercihi, bağlam iyileştirmesi ve bekleyen canlı deneme kaydedildi. |

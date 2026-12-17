@@ -18,9 +18,15 @@ class ExplanationProfile:
     output_rate_micros: int
     context_limit: int = 24000
     output_tokens: int = 4096
+    request_limit: int | None = None
 
     def __post_init__(self) -> None:
-        if not 0 < self.budget_micros <= 10**12 or len(self.currency) != 3 or not self.tariff_ref:
+        if self.request_limit is not None:
+            if self.request_limit < 1 or any((self.budget_micros, self.input_rate_micros, self.output_rate_micros)):
+                raise ValueError("Invalid free tier limits")
+        elif not 0 < self.budget_micros <= 10**12:
+            raise ValueError("Invalid explanation budget")
+        if len(self.currency) != 3 or not self.tariff_ref:
             raise ValueError("Invalid explanation budget")
         if not self.period_start.tzinfo or not self.period_end.tzinfo or self.period_end <= self.period_start:
             raise ValueError("Invalid budget period")

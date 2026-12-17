@@ -132,7 +132,7 @@ def prepare_request(passages: tuple[Passage, ...], duties: DutyFacts, counts: Ma
     if len(passages) > 16:
         raise ExplanationGate("CONTEXT_LIMIT")
     choices = claim_choices(passages, duties)
-    data = json.dumps({
+    context = {
         "promptVersion": PROMPT_VERSION,
         "technicalCounts": {status: counts.get(status, 0) for status in TECHNICAL_STATES},
         "sources": [
@@ -140,12 +140,19 @@ def prepare_request(passages: tuple[Passage, ...], duties: DutyFacts, counts: Ma
              "documentVersion": part.key.document_version, "sectionKey": part.key.section_key,
              "passage": part.section.passage, "choices": choices[part.section.section_id]} for part in passages
         ],
-    }, ensure_ascii=False, separators=(",", ":"))
+    }
     # UTF-8 bytes are a conservative bound for the text tokens, with room for the protocol envelope.
-    upper = len(data.encode()) + len(INSTRUCTIONS.encode()) + len(json.dumps(OUTPUT_SCHEMA).encode()) + 1024
-    if upper + output_tokens > context_limit:
-        raise ExplanationGate("CONTEXT_LIMIT")
-    return ExplanationRequest(data, output_tokens), upper
+    schema = json.dumps(OUTPUT_SCHEMA, separators=(",", ":"))
+    overhead = len(INSTRUCTIONS.encode()) + len(schema.encode()) + 1024
+    for variants in (2, 1):
+        # Remove only redundant wording. Never split a clause or drop a cross-reference.
+        for source in context["sources"]:
+            source["choices"] = source["choices"][:variants]
+        data = json.dumps(context, ensure_ascii=False, separators=(",", ":"))
+        upper = len(data.encode()) + overhead
+        if upper + output_tokens <= context_limit:
+            return ExplanationRequest(data, output_tokens), upper
+    raise ExplanationGate("CONTEXT_LIMIT")
 
 
 class Claim(BaseModel):
