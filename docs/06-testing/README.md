@@ -151,3 +151,34 @@ SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0
 [Onaylanan v3](academic-pilot.md#onaylanan-exploratory-v3-protokolü) için 337/337 backend, 29/29 frontend ve TypeScript kontrolü geçti. [V2 gerçek gözlemleri](metrics-exploratory-v2.csv) ile [v3 boş başlangıç tablosu](metrics-exploratory-v3.csv) ayrıdır. Gerçek rezervasyon kullanıcı uzlaştırması bekliyor. V3 model gönderimi yapılmadı.
 
 [Dördüncü rezervasyon](academic-pilot.md#dördüncü-rezervasyon-ve-teslim-etkisi) EV09-03-B-1, UNCERTAIN / PROVIDER_UNAVAILABLE, 3.568,545 ms. Ön kontrol ve tekrar engeli dahil 80/80 çevrimdışı pilot testi geçti. Dört yer korunuyor, 26 bekliyor. RES-014 pilotu tamamlanamadı. SUC-004–006 açık.
+
+## Aşama 09 Grup 4
+
+19 Aralık 2026 · [Kabul ve kapanış](final-test-evaluation.md) · [39 kriter](acceptance-status.csv) · [Sunum ölçümleri](presentation-measures.csv) · [Gecikmeler](latency-percentiles.csv). 348 backend ve 29 frontend testi geçti. Otomatik toplam 377, kabul 29/39. TST-008/009 kısmi kalır.
+
+Depo kökünden mevcut sanal ortam ve frontend/.node-version ile çalıştırın. Temiz kurulum için ayrı frontend kopyasında önbellek hazırsa npm ci --offline --no-audit --no-fund kullanılabilir.
+
+```sh
+(
+  cd backend || exit 1
+  unset GEMINI_API_KEY OPENAI_API_KEY PILOT_ENABLED
+  mkdir -p .tools
+  .venv/bin/python -m coverage run --data-file=.tools/group4core.coverage --source=app/domain -m pytest -q -W error tests/test_manifest.py tests/test_npm_analysis.py tests/test_npm_semver.py tests/test_spdx_catalog.py tests/test_spdx_normalization.py tests/test_knowledge.py tests/test_compatibility.py &&
+  .venv/bin/python -m coverage report --data-file=.tools/group4core.coverage --precision=2 &&
+  .venv/bin/python -m coverage run --data-file=.tools/group4.coverage --source=app/domain,app/application -m pytest -q -W error tests --junitxml=.tools/group4.xml &&
+  .venv/bin/python -m coverage report --data-file=.tools/group4.coverage --include='app/domain/*,app/application/rag_context.py' --precision=2
+)
+(cd frontend && node -v && npm test && npm run build)
+```
+
+Yalıtılmış tarayıcı kontrolü için aşağıdaki iki komutu depo kökünden ayrı terminallerde çalıştırın. 8019 ve 5199 boş olmalı. Laboratuvar geçici SQLite kullanır.
+
+```sh
+(cd backend && unset GEMINI_API_KEY OPENAI_API_KEY PILOT_ENABLED && PYTHONPATH=. .venv/bin/python tests/browser_lab.py)
+```
+
+```sh
+(cd frontend && node --input-type=module -e 'import {createServer} from "vite"; const url="http://127.0.0.1:8019"; const server=await createServer({server:{port:5199,proxy:{"/api/v1/":url,"/health":url}}}); await server.listen()')
+```
+
+[Yeni analiz](http://127.0.0.1:5199/analiz/yeni) ekranında frontend/package.json ve frontend/package-lock.json seçin. GPL-3.0-only, birleşik çalışma ve dağıtım kullanın. Registry kapalı kalsın. Bağımlılık ve politika sekmelerini açın. Yalnız bu laboratuvarda üç açıklama isteği sırasıyla geçerli sahte yanıt, atıf reddi ve kesinti üretir. Raporu açıp geçmişten aynı kimliğe dönün. İki terminali Ctrl+C ile kapatın. Akademik sayacı çalıştırmayın.

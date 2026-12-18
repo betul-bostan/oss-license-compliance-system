@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.25 |
+| Sürüm | 0.26 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
-| Güncellenme tarihi | 2026-12-18 |
+| Güncellenme tarihi | 2026-12-19 |
 
 ## Amaç
 
@@ -499,6 +499,12 @@ TST-008/009 [otomatik pilot testleri](../../backend/tests/test_pilot_batch.py) A
 
 [Dördüncü rezervasyon](../06-testing/academic-pilot.md#dördüncü-rezervasyon-ve-teslim-etkisi) EV09-03-B-1, UNCERTAIN / PROVIDER_UNAVAILABLE, 3.568,545 ms. Ön kontrol ve tekrar engeli dahil 80/80 çevrimdışı pilot testi geçti. Dört yer korunuyor, 26 bekliyor. RES-014 pilotu tamamlanamadı. SUC-004–006 açık.
 
+### Aşama 09 Grup 4 kabul izleri
+
+19 Aralık son durumu için [kriter → gereksinimler → kanıt → sonuç](../06-testing/acceptance-status.csv) tablosunu kullanın. Önceki grup satırları tarihsel koşulardır. 68/68 gereksinim ve 39/39 kriter için 87 bağ iki yönde karşılaştırıldı. [Ek kabul testleri](../../backend/tests/test_final_acceptance.py) AC-003, AC-006/007, AC-010, AC-018, AC-023, AC-028 ve AC-029 kanıtlarını genişletti.
+
+[Kabul tablosunda](../06-testing/final-test-evaluation.md#tst-010--kabul-tablosu) 29/39 geçti. Kısmi AC-015/027/028/036, engelli AC-008/024/039, ölçülmeyen AC-025/031, başarısız toplu AC-037. AC-021 önceki kullanıcı kanıtına dayanır. SUC-004–006 açık.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -568,3 +574,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.23 | 2026-12-18 | İlk keşifsel pilot retleri ve zaman aşımı bağlandı. | TST-008–009 |
 | 0.24 | 2026-12-18 | V3 çekimserlik ve sürüm ayrımı testleri bağlandı. | TST-008–009 |
 | 0.25 | 2026-12-18 | Dördüncü rezervasyon ve yayın paydası ayrıldı. | TST-008–009 |
+| 0.26 | 2026-12-19 | Kabul durumları, ek testler ve açık izler bağlandı. | TST-010–012 |

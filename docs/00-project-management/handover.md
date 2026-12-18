@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.43 |
+| Sürüm | 0.2.44 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-18 |
+| Güncellenme tarihi | 2026-12-19 |
 
 ## Projenin tanımı ve amacı
 
@@ -43,7 +43,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-**TST-007 kabul edildi. TST-008 ve TST-009 kısmen tamamlandı.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
+**Aşama 09 kapanışı incelemede. TST-008 ve TST-009 kısmi.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
 
 Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
 
@@ -242,9 +242,19 @@ Kullanıcı [v3 protokolünü](../06-testing/academic-pilot.md#onaylanan-explora
 
 [Dördüncü rezervasyon](../06-testing/academic-pilot.md#dördüncü-rezervasyon-ve-teslim-etkisi) EV09-03-B-1, UNCERTAIN / PROVIDER_UNAVAILABLE, 3.568,545 ms. Ön kontrol ve tekrar engeli dahil 80/80 çevrimdışı pilot testi geçti. Dört yer korunuyor, 26 bekliyor. RES-014 pilotu tamamlanamadı. SUC-004–006 açık. EV09-02-C-1 artık CLOSED_UNKNOWN. Dördüncü işlemde HTTP yanıtı alındı ancak model tüketimi bilinmiyor. Yeni gönderim veya uzlaştırma yapılmadı.
 
+## Aşama 09 Grup 4 · 19 Aralık 2026
+
+Kullanıcı TST-007 geliştirme teslimini ve TST-008/009 çalışmalarının tamamlanamamış keşifsel pilot olarak raporlanmasını kabul etti. Yürütüm ve bağımsız değerlendirme eksik. 4/30 rezervasyon ve 26 bekleyen yer korundu. INT-006 ayrı kanıttır. Yeni protokol ve canlı çağrı yok.
+
+| Görev | Sonuç | Kanıt |
+|---|---|---|
+| TST-010 | 348/348 backend, 29/29 frontend, tip ve derleme geçti. Çekirdek %95,14 ve geniş %95,28. Chrome akışı doğrulandı. | [Kabul 29/39](../06-testing/acceptance-status.csv) |
+| TST-011 | Yerel ölçümler ile pilot dilimleri ayrıldı. Karşılaştırılabilir çift ve yayın yok. | [Rapor](../06-testing/final-test-evaluation.md) |
+| TST-012 | SUC-002/003/007 karşılandı. SUC-001 sağlanmadı, SUC-004–006 ölçülemedi. ADR-003 koşullu. | [Ölçütler](../06-testing/final-test-evaluation.md#doğrulama-kriterleri) |
+
 ## Sonraki görev
 
-TST-008 ve TST-009 kısmi, inceleme bekliyor. Yalnız geçiş önerisi olarak TST-010 için açık kabul vakalarının incelenmesi, TST-011 için ölçüm ve sınırlılıkların birleştirilmesi, TST-012 için aşama kabul değerlendirmesi sunuldu. Kullanıcı onayına kadar bu işler ve Aşama 10 başlatılmayacak.
+Aşama 09 kapanışı için kullanıcı incelemesini bekle. Geliştirme teslimi kabul edildi. Nihai sistem kabulü açık. Pilotu sürdürme. Aşama 10 girdileri raporda listelendi, kullanıcı onayı olmadan başlama.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -305,3 +315,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.41 | 2026-12-18 | İlk canlı pilot kesintisi ve uzlaştırma engeli kaydedildi. |
 | 0.2.42 | 2026-12-18 | V3 onayı, ayrı raporlar ve açık rezervasyon kaydedildi. |
 | 0.2.43 | 2026-12-18 | Tamamlanamamış pilot ve dördüncü rezervasyon kaydedildi. |
+| 0.2.44 | 2026-12-19 | TST-010–012 değerlendirmesi ve açık kabul koşulları kaydedildi. |

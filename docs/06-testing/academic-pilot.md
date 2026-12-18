@@ -4,10 +4,12 @@
 |---|---|
 | Doküman kimliği | TST-RPT-003 |
 | Başlık | Aşama 09 Grup 3 |
-| Sürüm | 0.7 |
-| Durum | Tamamlanamamış keşifsel pilot · incelemeye hazır |
+| Sürüm | 0.8 |
+| Durum | Tamamlanamamış keşifsel pilot · sınırlılıklarla kabul edildi |
 | Oluşturulma tarihi | 2026-12-17 |
-| Güncellenme tarihi | 2026-12-18 |
+| Güncellenme tarihi | 2026-12-19 |
+
+Kullanıcı 19 Aralıkta TST-007 teslimini ve TST-008/009 kısmi çalışmalarının bu sınırlılıklarla raporlanmasını kabul etti. [Kapanış değerlendirmesi](final-test-evaluation.md) yeni yürütüm içermiyor.
 
 ## Dördüncü rezervasyon ve teslim etkisi
 
@@ -309,3 +311,4 @@ Canlı yürütümün kalan 26 yeri, insan değerlendirmesi, hesap ve maliyet tey
 | 0.5 | 2026-12-18 | İlk üç canlı rezervasyon, ret tanısı, uzlaştırma ve v3 önerisi eklendi. | TST-008–009 |
 | 0.6 | 2026-12-18 | Onaylanan v3, sürümlü ölçümler, çekimserlik ve tahminli uzlaştırma kaydedildi. | TST-008–009 |
 | 0.7 | 2026-12-18 | Dördüncü kayıt, hata ayrımı ve tamamlanamayan pilot. | TST-008–009 |
+| 0.8 | 2026-12-19 | Kısmi sonuçların kullanıcı kabulü kaydedildi. | TST-012 |

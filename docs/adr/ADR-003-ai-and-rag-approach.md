@@ -4,10 +4,10 @@
 |---|---|
 | Doküman kimliği | ADR-003 |
 | Başlık | ADR-003 — AI sağlayıcısı ve RAG yaklaşımı |
-| Sürüm | 0.6 |
+| Sürüm | 0.7 |
 | Durum | Koşullu onaylandı |
 | Oluşturulma tarihi | 2026-12-14 |
-| Güncellenme tarihi | 2026-12-17 |
+| Güncellenme tarihi | 2026-12-19 |
 
 ## Amaç
 
@@ -61,6 +61,8 @@ Model rolleri, maliyet varsayımları ve kesinti davranışı INT-004 değişikl
 
 Kullanıcının [tek küçük canlı çağrısında](../06-testing/README.md#aşama-08-grup-3) Gemini 3.5 Flash-Lite modeline erişim doğrulandı. Sürekli erişim, kapsamlı Türkçe kalite ve atıf doğruluğu, performans, gerçek maliyet ve yerel model kapasitesi doğrulanmadı. Entegrasyon kabulü bu koşulları kapatmaz.
 
+19 Aralık [kapanış incelemesinde](../06-testing/final-test-evaluation.md) koşullu karar korundu. İki yerel ret, bir zaman aşımı ve bir HTTP hatası sonrasında pilotta yayın oluşmadı. Önceki tekil bağlantı kanıtı kalıcı erişimi veya bağımsız kaliteyi doğrulamaz. Yeni model, tarife veya protokol seçilmedi.
+
 ## Kaynakça
 
 | Kimlik | Kaynak | Sürüm veya kapsam | Kontrol tarihi |
@@ -78,3 +80,4 @@ Kullanıcının [tek küçük canlı çağrısında](../06-testing/README.md#aş
 | 0.4 | 2026-12-17 | Ücretsiz Gemini adayına geçiş ve canlı doğrulama koşulları kaydedildi. | INT-004 |
 | 0.5 | 2026-12-17 | Gerçek kullanıcı çağrısıyla bağlantı koşulu yeniden değerlendirildi. | INT-009 |
 | 0.6 | 2026-12-17 | Sınırlılıklar INT-006 erişim kanıtıyla tutarlı hale getirildi. | TST-001 |
+| 0.7 | 2026-12-19 | Koşullu durum pilot sınırlılıklarıyla değerlendirildi. | TST-012 |

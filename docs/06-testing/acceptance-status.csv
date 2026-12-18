@@ -1,0 +1,40 @@
+criterion,requirements,status,evidence,observation
+AC-001,"FR-001, FR-034, NFR-002",Geçti,"Chrome, manifest, analysis_api","Bozuk JSON tek başına Türkçe uyarı verdi, dosya odağı geri geldi. Geçersiz tipte analiz reddedildi."
+AC-002,"FR-002, FR-008",Geçti,TV09-01,v2/v3 eş envanterde aynı adlı 1.2.0 ve 2.1.0 farklı konumlarda kaldı.
+AC-003,"FR-003, FR-006",Geçti,Ek 003,"v1, sürümsüz ve bozuk kilit için manifest varsa gerekçeli kısmi sonuç, yoksa aynı nedenle ret."
+AC-004,FR-004,Geçti,"analysis_api, WEB-04",Kök beyanları uyuşmayınca INPUT_CONFLICT ve boş birleşik envanter.
+AC-005,FR-005,Geçti,"npm_analysis, WEB-03","LOCK_ONLY sınırlı, manifest doğrulaması yok."
+AC-006,"FR-006, FR-012",Geçti,Ek 006,"Aralık, latest ve tam beyan iki kipte saklandı. Çözülen sürüm boş, dolaylı kapsam eksik, istek yok."
+AC-007,"FR-007, FR-011, NFR-002",Geçti,"Ek 007, npm_analysis","Komut, URL, Git, yerel yol ve workspace girdileriyle süreç ve soket tuzakları tetiklenmedi. Özel kaynak INELIGIBLE."
+AC-008,"NFR-001, NFR-002",Engelli,"manifest, analysis_api",Yerel sınır test edildi. Onaylı dosya boyutu ve L−1/L/L+1 kabul koşusu eksik.
+AC-009,"FR-009, FR-010",Geçti,"TV09-01/02, npm_analysis","Roller, dev/optional/peer, döngü ve eksik hedef ayrıldı. Paket korunuyor."
+AC-010,"FR-012, FR-015",Geçti,"Ek 010, npm_registry","latest farklıyken 1.0.0 için MIT, REGISTRY, sürüm, kaynak ve zaman görüldü."
+AC-011,"FR-013, NFR-003",Geçti,npm_registry,"Başarı, 404 ve süre aşımı ayrıldı. Statik kayıt korundu."
+AC-012,"FR-014, FR-015, NFR-012",Geçti,"npm_registry, TV09-03",MIT ile Apache-2.0 ham beyanları ayrı kaldı. Çelişki izin üretmedi.
+AC-013,"FR-016, FR-017",Geçti,"TV09-03, spdx_normalization","26 NRM vakası, eski kimlik, liste sürümü, parantez ve AST önceliği doğrulandı."
+AC-014,"FR-018, FR-023",Geçti,"TV09-03/05, compatibility","Eksik, belirsiz, hatalı, desteksiz ve çelişkili kanıtta gerekçe ayrıldı, kesin izin yok."
+AC-015,"FR-019, FR-020",Kısmi,"knowledge, TV09-05",Sürüm ve maddeler sınandı. Ücret olgusu farklı eş örnekle sınıf gösterimi doğrulanmadı.
+AC-016,"FR-021, FR-022, FR-023, NFR-008",Geçti,TV09-04,13 CMP ve iki EXC için iki etiket ve gerekli dayanaklar birlikte 15/15.
+AC-017,"FR-024, FR-025",Geçti,"compatibility, WEB-05",Koşula bağlı yükümlülükler maddeye bağlı. Kanıtsız ifa doğrulanmadı.
+AC-018,"FR-026, FR-028, NFR-012",Geçti,"Ek 018, TV09-08","Aynı teknik nesne korunurken iki politika sürümünde REVIEW ve DENY, ayrı yasak kaynağı görüldü."
+AC-019,"FR-027, NFR-004",Geçti,TV09-04,Üç yasak ve 11 inceleme vakasında hatalı izin 0/14.
+AC-020,"FR-029, AI-R-005, AI-R-006",Geçti,SEC09-01,GPL §§4–6 ve istisna tekilleştirildi. Bozuk veya yanlış sürümlü kayıt engellendi.
+AC-021,"FR-030, FR-031, AI-R-001, AI-R-008, AI-R-009",Geçti (önceki kanıt),INT-006/007,Kullanıcının canlı Türkçe yanıtı ve dört atıf kayıtlı raporda görüldü. Yeni canlı test yapılmadı.
+AC-022,"FR-030, AI-R-002",Geçti,"gemini_integration, explanations","Anahtar, model, maliyet veya ücretsiz erişim onayı eksikken gönderim engellendi. Çekirdek korundu."
+AC-023,"AI-R-003, NFR-006",Geçti,Ek 023,"Aynı SQLite analizine iki sahte adaptörle erişildi. Eş bağlam ve aynı teknik/politika kayıtları, iki başarılı yayın."
+AC-024,"AI-R-007, FR-033",Engelli,SEC09-04,Dar bağlamda sessiz kırpma yok. Onaylı üretim token sınırı ve tam sınır serisi açık.
+AC-025,"FR-031, AI-R-008, NFR-013",Ölçülmedi,"SEC09-02, ai_audit","Negatif vakalar geçti. Pilot yayını yok, eski canlı ham aday saklanmadı."
+AC-026,"FR-031, AI-R-009",Geçti,"SEC09-01/02, WEB-07","Yanlış belge sürümü engellendi, uydurma ve ilgisiz atıf reddedildi. Olumlu kontrolde resmî bağlantı var."
+AC-027,"FR-032, AI-R-010, AI-R-011",Kısmi,ai_publication,Girdi talimatı ve kararı değiştiren çıktı engellendi. Kaynak pasajına gömülü talimatla tam yetki denetimi açık.
+AC-028,"FR-030, AI-R-012, NFR-011",Kısmi,"Ek 028, SEC09-03","İstek, yakalanan uygulama logları ve geçmişte denenen özel işaretler yok. Kalıcı günlüklerin tamamı denetlenmedi."
+AC-029,"AI-R-013, NFR-015",Geçti,"Ek 029, explanations",Sahte tüketim kaydedildi. Tam tüketilmiş veya yetersiz bütçe ve eksik tarife yeni çağrı üretmedi.
+AC-030,"FR-033, AI-R-004, AI-R-014, NFR-003",Geçti,"TV09-09, SEC09-04","Kota, erişim, süre, kaynak, şema ve atıf hatalarında açıklama yayımlanmadı. Çekirdek rapor kaldı, sağlayıcı değişmedi."
+AC-031,NFR-014,Ölçülmedi,RES-014,Pilot yayın ve bağımsız insan etiketi yok. İki kalite yüzdesi tanımsız.
+AC-032,"FR-034, FR-035, NFR-005",Geçti,"Chrome, WEB-02/06/07","Türkçe hata, kısmi sonuç, belirsizlik, inceleme, kesinti ve geçmiş durumları ayrı alanlarda görüldü."
+AC-033,"FR-036, NFR-012",Geçti,"Chrome, TV09-08","Kısmi raporda kimlik, sürümler, eksiklik, kanıt ve iki karar alanı korundu."
+AC-034,"FR-037, FR-038",Geçti,"analysis_api, TV09-07, Chrome","Boş geçmiş ve birden çok zaman damgalı benzersiz kayıt, sayfalama ve yeniden açma doğrulandı."
+AC-035,"FR-039, NFR-012",Geçti,"TV09-08, screens.test.ts",Politika sürümü değişince eski rapor aynı kaldı. Bulunamayan kimlik başka kayda yönlenmedi.
+AC-036,NFR-001,Kısmi,TST-006,Yerel çekirdek yüzdelikleri var. Karşılaştırılabilir canlı açıklama süreleri ve süre kabul eşiği yok.
+AC-037,NFR-007,Başarısız,TST-001,Diğer 38 satırın tamamı geçmedi. Toplu %100 koşulu sağlanmadı.
+AC-038,NFR-009,Geçti,coverage.py,İki tanımlı kapsam da %80 üzerinde.
+AC-039,NFR-010,Engelli,"INT-001, Grup 4",Temiz istemci ve mevcut backend ortamı çalıştı. Onaylanmış temiz hedefte ortak koşu eksik.
