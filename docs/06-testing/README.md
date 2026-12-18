@@ -149,3 +149,5 @@ SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0
 [İlk gerçek koşunun tanısı](academic-pilot.md#ilk-gerçek-koşu-ve-durma-nedeni) iki boş iddia listesi ve bir zaman aşımı gösterdi. 3/30 rezervasyon korundu. 81 odaklı ve toplam 319 backend testi geçti. Sonraki gönderim gerçek sayaçta engelli. [Uzlaştırma adımları](academic-pilot.md#güvenli-uzlaştırma).
 
 [Onaylanan v3](academic-pilot.md#onaylanan-exploratory-v3-protokolü) için 337/337 backend, 29/29 frontend ve TypeScript kontrolü geçti. [V2 gerçek gözlemleri](metrics-exploratory-v2.csv) ile [v3 boş başlangıç tablosu](metrics-exploratory-v3.csv) ayrıdır. Gerçek rezervasyon kullanıcı uzlaştırması bekliyor. V3 model gönderimi yapılmadı.
+
+[Dördüncü rezervasyon](academic-pilot.md#dördüncü-rezervasyon-ve-teslim-etkisi) EV09-03-B-1, UNCERTAIN / PROVIDER_UNAVAILABLE, 3.568,545 ms. Ön kontrol ve tekrar engeli dahil 80/80 çevrimdışı pilot testi geçti. Dört yer korunuyor, 26 bekliyor. RES-014 pilotu tamamlanamadı. SUC-004–006 açık.

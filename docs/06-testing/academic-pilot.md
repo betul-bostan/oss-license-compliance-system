@@ -4,10 +4,26 @@
 |---|---|
 | Doküman kimliği | TST-RPT-003 |
 | Başlık | Aşama 09 Grup 3 |
-| Sürüm | 0.6 |
-| Durum | Kısmi sonuçlar incelemeye hazır |
+| Sürüm | 0.7 |
+| Durum | Tamamlanamamış keşifsel pilot · incelemeye hazır |
 | Oluşturulma tarihi | 2026-12-17 |
 | Güncellenme tarihi | 2026-12-18 |
+
+## Dördüncü rezervasyon ve teslim etkisi
+
+**18 Aralık 2026 · RES-014 pilotu durduruldu.** Kullanıcının v3 koşusundan sonra yerel SQLite defteri ve dışa aktarım salt okunur incelendi. Dört rezervasyon korunuyor. Bütünlük ok, kota NOT_CHECKED, canlı izin kapalı. Yeni gönderim, uzlaştırma ve protokol değişikliği yapılmadı.
+
+| Kayıt | Kanıt ve yorum |
+|---|---|
+| EV09-03-B-1 | exploratory-v3, UNCERTAIN, PROVIDER_UNAVAILABLE. Yerel geçen süre 3.568,545 ms. Model süresi bilinmiyor. |
+| İstek | Otomatik kip, gemini-3.5-flash-lite, 45 saniye, sıcaklık 0, çıktı sınırı 4.096. B isteğinin çevrimdışı yeniden kurulumu kayıttaki 3.007 girdi üst tahminiyle eşleşti. RAG bağlamı yok, abstain zorunlu. Tahmin tüketim ölçümü değildir. |
+| HTTP | [Adaptör](../../backend/app/infrastructure/gemini_provider.py) POST yaptı ve bir HTTP yanıtı aldı. 200, 429 ve 400/401/403/404 dışındaki durumlar bu koda gider. Gerçek durum numarası saklanmadı. Aracı yanıtı olasıdır. Modelin çalışması, tokenlar ve maliyet bilinmiyor. |
+| Hata ayrımı | Zaman aşımı, bağlantı istisnası veya özel kota kodu gözlenmedi. HTTP dalı gövde çözümlemesinden önce durdu. Aday, bitiş nedeni ve şema sonucu yok. V3 şemasının canlı başarısı veya hatası çıkarılamaz. |
+| Ön kontrol | [Koşu sürümünde](https://github.com/betul-bostan/oss-license-compliance-system/blob/e1eff35e7b200b37e5edcffad6d8e0cd5ae5a203/backend/tests/pilot.py#L255-L258) açık rezervasyonlarda zaman aşımı dışındaki nedenler CHECK_RESERVATION altında toplanıyordu. sent alanı ancak adaptör yanıtı döndüğünde doğru, kesin gönderilmediği bildirildiğinde yanlış olur. Burada boştur. [Güncel kontrol](../../backend/tests/pilot.py) tanınan kodu gösterir, bilinmeyen içeriği gizler ve yürütümü yine engeller. |
+
+**63 satırın dağılımı** — A kolunda yedi farklı vakanın üçer tekrarında teknik ve kurum etiketleri 21/21 eşleşti. Hatalı ALLOW 0/18 (benzersiz 0/6). Altı sentetik kesinti ve altı C kanıt engeli dış çağrı gerektirmedi. [İlk üç v2 kaydında](#ilk-gerçek-koşu-ve-durma-nedeni) iki B yanıtı boş iddiayla reddedildi. C zaman aşımı sonradan CLOSED_UNKNOWN olarak kapatıldı ve sayaçta kaldı. Dördüncü kayıt [v3 B](metrics-exploratory-v3.csv) yayın ölçümüne 0/1 olarak girdi. Bekleyen 15 B ve 11 C gözlemi başarısız yanıt sayılmadı.
+
+**Teslim sınırı** — Dört rezervasyondan yayımlanan açıklama ve karşılaştırılabilir çift sayısı sıfır. Önceki INT-006 kullanıcı doğrulamasında Gemini Türkçe CONDITIONAL / REVIEW açıklaması ve dört atıf üretti. Bu tekil entegrasyon kanıtı pilot dışında kalır. Deterministik sonuçlar ve entegrasyon gösterilebilir. Hibrit üstünlüğü kanıtlanmadı. Bağımsız insan değerlendirmesi yok. SUC-004–006 için pilotta yayımlanmış örnek yok. Nihai kabul açık.
 
 ## Amaç
 
@@ -151,7 +167,7 @@ Sınır 4.096 çıktı tokenı. 26 ve 39 aday tokenı tüm iç tüketimin ölç�
 | Akademik bekleme sınırı | 20 saniye | İki kolda 45 saniye. Üretim ayarları değişmedi. |
 | B sözleşmesi | Boş liste talimatı ile yayın koşulu çelişiyordu | Zorunlu mantıksal abstain alanı, ayrı çekimserlik durumu ve kaynaklı açıklama yolu |
 | C sözleşmesi | Kural ve politika sonuçları, kaynaklar ve izinli ifadeler | Aynı istem ve şema. Model karar alanı döndürürse yanıt reddedilir. |
-| Ölçüm | [İlk üç rezervasyon](metrics-exploratory-v2.csv) | [Başlangıç anlık görüntüsü](metrics-exploratory-v3.csv), henüz canlı gözlem yok |
+| Ölçüm | [İlk üç rezervasyon](metrics-exploratory-v2.csv) | [Dördüncü rezervasyon](metrics-exploratory-v3.csv), model adayı yok |
 
 [HTTPX süreleri](https://www.python-httpx.org/advanced/timeouts/) işlem aşamalarında uygulanır. Adaptör veri blokları arasında geçen toplam süreyi de kontrol eder. 45 saniye kesintisiz duvar saati garantisi veya ölçülmüş performans eşiği değildir. Önceki 20 saniyelik kesintiyle birlikte yorumlanırken zaman aşımı nedeniyle eksik kalan yanıtların seçilim etkisi dikkate alınmalıdır.
 
@@ -165,7 +181,17 @@ A'nın 21 kural satırı, altı sentetik kesinti ve altı kanıt engeli offline 
 
 #### Güvenli uzlaştırma
 
-**Gerçek durum** · 3/30 rezervasyon, 27 bekleyen, EV09-02-C-1 hâlâ UNCERTAIN. İlk üç v2 kaydı veya proje eşleşmesi eksikse yürütüm durur. Dosyayı sıfırlamayın. İlk adım salt okunurdur. Engelli durumda check hata koduyla kapanır.
+**Güncel işlem yalnız salt okunur kontroldür.** EV09-03-B-1 açık tutulur. Dört yer harcanmış sayılır. Gönderimi tekrarlamayın.
+
+```sh
+cd ~/Desktop/oss-license-compliance-system/backend
+PYTHONPATH=. .venv/bin/python tests/pilot.py check
+```
+
+<details>
+<summary>Arşiv · Dördüncü rezervasyondan önceki talimatlar. Uygulamayın.</summary>
+
+O tarihte 3/30 rezervasyon, 27 bekleyen ve EV09-02-C-1 UNCERTAIN durumundaydı. İlk üç v2 kaydı veya proje eşleşmesi eksikse yürütüm durur. Dosyayı sıfırlamayın. İlk adım salt okunurdur. Engelli durumda check hata koduyla kapanır.
 
 ```sh
 cd ~/Desktop/oss-license-compliance-system/backend
@@ -243,11 +269,15 @@ PYTHONPATH=. .venv/bin/python tests/pilot.py quota
 OSS_AI_PROVIDER=gemini OSS_AI_MODEL=gemini-3.5-flash-lite OSS_AI_BUDGET_MICROS=0 PYTHONPATH=. .venv/bin/python tests/pilot.py next
 ```
 
+</details>
+
 ## İlgili gereksinimler ve kararlar
 
 [RTM](../03-requirements/requirements-traceability-matrix.md#aşama-09-grup-3-test-izleri), [ADR-003](../adr/ADR-003-ai-and-rag-approach.md) ve [başarı ölçütleri](../03-requirements/project-success-criteria.md).
 
 ## Doğrulama kriterleri
+
+Tanı güncellemesinde 80/80 çevrimdışı pilot testi geçti. [Sahte HTTP 503, bağlantı hatası, kota, süre ve tüketim testleri](../../backend/tests/test_pilot_batch.py) hata gösterimini ve tekrar engelini doğruladı. 503 yalnız test girdisidir. Gerçek defterde check beklenen engelle sonlandı.
 
 18 Aralık v3 tesliminde 337/337 backend ve 29/29 frontend testi geçti. TypeScript kontrolü geçti. İlk pilot koşusunda yalnız kol adına göre satır seçen testte çevrimdışı B satırı v3 verisinin üzerine yazıldı. Doğru protokol tablosu seçildi, beklenen iki atıf korundu. [Yeni 18 test](../../backend/tests/test_pilot_v3.py) içinde geçici sayaçla üç v2 kaydı ve 27 sahte v3 isteği, eski tüketim reddi, kilit, çekimserlik, karar izolasyonu ve sanal saatte 21 saniyelik yanıt ile 46 saniyelik aşım sınandı. Tekrar başlatmada aynı yerler gönderilmedi. Gerçek kullanıcı rezervasyonu açık kaldı. Canlı v3, bağımsız insan puanlaması ve SUC-005/006 nihai kabulü açık.
 
@@ -262,7 +292,7 @@ SUC-001 tam 39 vaka açık. SUC-002 15/15. SUC-003 yanlış izin 0/14. SUC-004 %
 
 ## Sınırlılıklar
 
-Canlı yürütümün kalan 27 yeri, insan değerlendirmesi, hesap ve maliyet teyidi, tam sistem kabulü, fiziksel cihaz ve ekran okuyucu doğrulamaları açık. Yerel sayaç, harici hesap işlemlerini veya dosyanın dışarıdan silinmesini denetleyemez. Deney kodu varsayılan web uygulamasından erişilemez.
+Canlı yürütümün kalan 26 yeri, insan değerlendirmesi, hesap ve maliyet teyidi, tam sistem kabulü, fiziksel cihaz ve ekran okuyucu doğrulamaları açık. Yerel sayaç, harici hesap işlemlerini veya dosyanın dışarıdan silinmesini denetleyemez. Deney kodu varsayılan web uygulamasından erişilemez.
 
 ## Kaynakça
 
@@ -278,3 +308,4 @@ Canlı yürütümün kalan 27 yeri, insan değerlendirmesi, hesap ve maliyet tey
 | 0.4 | 2026-12-18 | Tek onaylı otomatik kip, kullanıcı kullanım kanıtı ve yerel bütçe sınırları kaydedildi. | TST-008–009 |
 | 0.5 | 2026-12-18 | İlk üç canlı rezervasyon, ret tanısı, uzlaştırma ve v3 önerisi eklendi. | TST-008–009 |
 | 0.6 | 2026-12-18 | Onaylanan v3, sürümlü ölçümler, çekimserlik ve tahminli uzlaştırma kaydedildi. | TST-008–009 |
+| 0.7 | 2026-12-18 | Dördüncü kayıt, hata ayrımı ve tamamlanamayan pilot. | TST-008–009 |

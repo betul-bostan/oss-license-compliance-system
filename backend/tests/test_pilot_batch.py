@@ -99,11 +99,15 @@ def test_refuse_without_budget_or_consent(batch, line):
     assert not calls
 
 
-@pytest.mark.parametrize("failure", ["quota", "timeout", "usage"])
+@pytest.mark.parametrize("failure", ["quota", "timeout", "usage", "unavailable", "network"])
 def test_ambiguous_stops_without_retry(batch, failure):
     run, calls, _, folder = batch
 
     def failed(request):
+        if failure == "unavailable":
+            return httpx.Response(503)
+        if failure == "network":
+            raise httpx.ConnectError("mock")
         if failure == "quota":
             return httpx.Response(429)
         if failure == "timeout":
@@ -113,6 +117,12 @@ def test_ambiguous_stops_without_retry(batch, failure):
     with pytest.raises(SystemExit, match="Stopped"):
         run("RUN FREE ESTIMATE 1 2547", failed)
     assert "UNCERTAIN" in (folder / "observations.csv").read_text()
+    with closing(sqlite3.connect(":memory:")) as memory:
+        status = pilot.preflight(pilot.LEDGER, pilot.reader(memory), inspect=True)
+    assert status["blocked"][0]["reason"] == {
+        "unavailable": "PROVIDER_UNAVAILABLE", "network": "PROVIDER_NETWORK_ERROR",
+        "quota": "PROVIDER_QUOTA", "timeout": "PROVIDER_TIMEOUT", "usage": "USAGE_UNCERTAIN",
+    }[failure]
     with pytest.raises(ValueError, match="CHECK_RESERVATION"):
         run("RUN FREE ESTIMATE 1 2547", valid)
     assert len(calls) == 1

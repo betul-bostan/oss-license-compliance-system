@@ -253,9 +253,13 @@ def preflight(path, kb, *, inspect=False, legacy=frozenset()):
             raise ValueError("PROTOCOL_MISMATCH")
         state = rec.get("state")
         if state in ("RESERVED", "UNCERTAIN"):
-            blocked.append({"slot": slot, "state": state,
-                            "reason": "PROVIDER_TIMEOUT" if rec.get("error") == "PROVIDER_TIMEOUT"
-                            else "CHECK_RESERVATION"})
+            # Only expose known diagnostic codes, never arbitrary ledger content.
+            reason = rec.get("error")
+            if reason not in ("PROVIDER_TIMEOUT", "PROVIDER_UNAVAILABLE", "PROVIDER_QUOTA",
+                              "PROVIDER_NETWORK_ERROR", "PROVIDER_ACCESS_UNAVAILABLE",
+                              "PROVIDER_INVALID_RESPONSE", "USAGE_UNCERTAIN"):
+                reason = "CHECK_RESERVATION"
+            blocked.append({"slot": slot, "state": state, "reason": reason})
         elif end is None or state not in ("VALIDATED", "REJECTED", "ABSTAINED", "CLOSED_UNKNOWN"):
             raise ValueError("CHECK_RESERVATION")
         if state == "REJECTED":

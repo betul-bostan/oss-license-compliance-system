@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.24 |
+| Sürüm | 0.25 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-18 |
@@ -497,6 +497,8 @@ TST-008/009 [otomatik pilot testleri](../../backend/tests/test_pilot_batch.py) A
 
 [Keşifsel v3](../06-testing/academic-pilot.md#onaylanan-exploratory-v3-protokolü) için [sahte sağlayıcı testleri](../../backend/tests/test_pilot_v3.py) AC-020–030 kapsamında çekimserliği, karar korumasını ve zaman aşımını sınar. AC-025 için çekimserlik şema başarısı değildir. AC-031 bağımsız kalite ve AC-037 nihai kabul açık. V2 ve v3 etiket başarıları birleştirilmez.
 
+[Dördüncü rezervasyon](../06-testing/academic-pilot.md#dördüncü-rezervasyon-ve-teslim-etkisi) EV09-03-B-1, UNCERTAIN / PROVIDER_UNAVAILABLE, 3.568,545 ms. Ön kontrol ve tekrar engeli dahil 80/80 çevrimdışı pilot testi geçti. Dört yer korunuyor, 26 bekliyor. RES-014 pilotu tamamlanamadı. SUC-004–006 açık.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -565,3 +567,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.22 | 2026-12-18 | Otomatik akademik deney güvenlik kanıtları bağlandı. | TST-008–009 |
 | 0.23 | 2026-12-18 | İlk keşifsel pilot retleri ve zaman aşımı bağlandı. | TST-008–009 |
 | 0.24 | 2026-12-18 | V3 çekimserlik ve sürüm ayrımı testleri bağlandı. | TST-008–009 |
+| 0.25 | 2026-12-18 | Dördüncü rezervasyon ve yayın paydası ayrıldı. | TST-008–009 |

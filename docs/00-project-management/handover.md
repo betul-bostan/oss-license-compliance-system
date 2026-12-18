@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.42 |
+| Sürüm | 0.2.43 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-18 |
 
@@ -238,9 +238,13 @@ Kullanıcının exploratory-v2 koşusu salt okunur incelendi. [İlk üç rezerva
 
 Kullanıcı [v3 protokolünü](../06-testing/academic-pilot.md#onaylanan-exploratory-v3-protokolü) onayladı. Akademik süre 45 saniye oldu, B kolu açık çekimserlik kullanıyor. V2 etiketleri ve kayıtları korundu. Üç eski yer ve 27 yeni yer ayrı raporlanıyor. Geçici sayaç ve sahte sağlayıcıyla uzlaştırma ve devam sınandı. 337 backend, 29 frontend testi ve TypeScript kontrolü geçti. Canlı çağrı ve gerçek uzlaştırma yapılmadı.
 
+## TST-008 ve TST-009 · Kullanıcı v3 koşusu
+
+[Dördüncü rezervasyon](../06-testing/academic-pilot.md#dördüncü-rezervasyon-ve-teslim-etkisi) EV09-03-B-1, UNCERTAIN / PROVIDER_UNAVAILABLE, 3.568,545 ms. Ön kontrol ve tekrar engeli dahil 80/80 çevrimdışı pilot testi geçti. Dört yer korunuyor, 26 bekliyor. RES-014 pilotu tamamlanamadı. SUC-004–006 açık. EV09-02-C-1 artık CLOSED_UNKNOWN. Dördüncü işlemde HTTP yanıtı alındı ancak model tüketimi bilinmiyor. Yeni gönderim veya uzlaştırma yapılmadı.
+
 ## Sonraki görev
 
-TST-008 ve TST-009 açık. EV09-02-C-1 hâlâ UNCERTAIN. [Uzlaştırma](../06-testing/academic-pilot.md#güvenli-uzlaştırma) yalnız kullanıcı güncel proje, ücretsiz kullanım, ücret ve kota koşullarını teyit ettiğinde yapılabilir. Tahmin kesin bakiye sayılmaz. Yeni açık onaydan sonra ilk v3 yeri EV09-03-B-1. Toplam sınır 30. İnsan puanlaması yok. SUC-001, SUC-004–006 ve nihai kabul açık. TST-010 ve Aşama 10 başlatılmadı.
+TST-008 ve TST-009 kısmi, inceleme bekliyor. Yalnız geçiş önerisi olarak TST-010 için açık kabul vakalarının incelenmesi, TST-011 için ölçüm ve sınırlılıkların birleştirilmesi, TST-012 için aşama kabul değerlendirmesi sunuldu. Kullanıcı onayına kadar bu işler ve Aşama 10 başlatılmayacak.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -300,3 +304,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.40 | 2026-12-18 | Kullanıcı v2 ve Usage kanıtları, otomatik pilot ve sahte sağlayıcı testleri işlendi. |
 | 0.2.41 | 2026-12-18 | İlk canlı pilot kesintisi ve uzlaştırma engeli kaydedildi. |
 | 0.2.42 | 2026-12-18 | V3 onayı, ayrı raporlar ve açık rezervasyon kaydedildi. |
+| 0.2.43 | 2026-12-18 | Tamamlanamamış pilot ve dördüncü rezervasyon kaydedildi. |
