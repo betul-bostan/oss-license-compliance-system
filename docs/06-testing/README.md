@@ -145,3 +145,5 @@ SUC-002/003 yalnız dondurulan v1 kural kümesinde karşılandı. Aktif kb-1.1.0
 18 Aralık 2026 [keşifsel v2](academic-pilot.md#terminalde-güvenli-yürütüm) koşusunda 296/296 backend testi geçti. 37 pilot testi dahil. Yedi vaka, üç kol ve üç tekrar korundu. Yeni gerçek gönderim yok. Kullanıcı ön kontrolü ve bağımsız insan incelemesi eksikliği raporda ayrı kayıtlıdır.
 
 [Otomatik pilot](academic-pilot.md#terminalde-güvenli-yürütüm) hazırlığında 316/316 backend testi geçti. 57 pilot testinin 20’si yeni otomatik kip içindir. Sanal saat ve sahte taşıma ile tek onay, başarısızlık, güvenli duruş, yeniden başlatma, özel aday kaydı ve dışa aktarım sınandı. Canlı çağrı ve yeni insan değerlendirmesi yapılmadı.
+
+[İlk gerçek koşunun tanısı](academic-pilot.md#ilk-gerçek-koşu-ve-durma-nedeni) iki boş iddia listesi ve bir zaman aşımı gösterdi. 3/30 rezervasyon korundu. 81 odaklı ve toplam 319 backend testi geçti. Sonraki gönderim gerçek sayaçta engelli. [Uzlaştırma adımları](academic-pilot.md#güvenli-uzlaştırma).

@@ -32,6 +32,16 @@ B_SCHEMA = {**OUTPUT_SCHEMA, "required": ["text", "claims", "technical", "policy
 
 
 class PilotGemini(GeminiProvider):
+    finish_reason = None
+
+    def _validate_envelope(self, data):
+        candidates = data.get("candidates")
+        if isinstance(candidates, list) and len(candidates) == 1 and isinstance(candidates[0], dict):
+            reason = candidates[0].get("finishReason")
+            if reason in ("STOP", "MAX_TOKENS", "SAFETY", "RECITATION", "OTHER"):
+                self.finish_reason = reason
+        return super()._validate_envelope(data)
+
     def contains_secret(self, raw):
         return self._key in raw or self._key in json.dumps(json.loads(raw), ensure_ascii=False)
 
@@ -141,6 +151,8 @@ def evaluate(raw, context, row, kb, record):
     candidate = json.dumps(obj, ensure_ascii=False)
     record["candidate_schema"] = schema_v1(candidate, published=False)
     if not record["candidate_schema"]:
+        if isinstance(obj, dict) and obj.get("claims") == []:
+            record["validation_detail"] = "EMPTY_CLAIMS"
         raise ValueError("CANDIDATE")
     if context:
         payload, _ = validated_explanation(candidate, *context)

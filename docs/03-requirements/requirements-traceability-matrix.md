@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.22 |
+| Sürüm | 0.23 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-18 |
@@ -493,6 +493,8 @@ Bilgi tabanı ve karar alt kapsamında 51 yeni test, 124 regresyon testi ve topl
 
 TST-008/009 [otomatik pilot testleri](../../backend/tests/test_pilot_batch.py) AC-020–030 kapsamındaki sağlayıcı, gizlilik, rezervasyon ve kesinti davranışlarına ek çevrimdışı kanıt sağlar. 30 sahte yanıt canlı AC-021 kanıtına katılmadı. AC-031 için bağımsız insan değerlendirmesi ve AC-037 için tam kabul açık.
 
+[İlk canlı pilotta](../06-testing/academic-pilot.md#ilk-gerçek-koşu-ve-durma-nedeni) iki B adayı yerel şemadan geçmedi. C zaman aşımı gözlemi açık rezervasyondur. AC-025 için adaylar 0/2, yayımlanan açıklama paydası boş. AC-031 ve AC-037 açık. [Sahte kurtarma deneyi](../../backend/tests/test_pilot_batch.py) gerçek uzlaştırma kanıtı sayılmadı.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -559,3 +561,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.20 | 2026-12-17 | Pilot ölçümü ve odak regresyonu bağlandı. | TST-007–009 |
 | 0.21 | 2026-12-18 | Keşifsel pilot ile bağımsız kabul ayrıldı. | TST-008–009 |
 | 0.22 | 2026-12-18 | Otomatik akademik deney güvenlik kanıtları bağlandı. | TST-008–009 |
+| 0.23 | 2026-12-18 | İlk keşifsel pilot retleri ve zaman aşımı bağlandı. | TST-008–009 |

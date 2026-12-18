@@ -61,6 +61,9 @@ class GeminiProvider:
             },
         }
 
+    def _validate_envelope(self, data: dict) -> Envelope:
+        return Envelope.model_validate(data, strict=True)
+
     def explain(self, request: ExplanationRequest) -> ProviderAnswer:
         if not self._key or not all(33 <= ord(char) <= 126 for char in self._key):
             raise ProviderError("PROVIDER_ACCESS_UNAVAILABLE", not_sent=True)
@@ -87,7 +90,7 @@ class GeminiProvider:
                             raise ValueError
                         raw.extend(block)
             data = read_json_object(bytes(raw), InputLimits(max_bytes=MAX_BYTES))
-            envelope = Envelope.model_validate(data, strict=True)
+            envelope = self._validate_envelope(data)
             answer, = [p.text for p in envelope.candidates[0].content.parts if not p.thought]
         except httpx.TimeoutException:
             raise ProviderError("PROVIDER_TIMEOUT") from None

@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.40 |
+| Sürüm | 0.2.41 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-18 |
 
@@ -461,9 +461,13 @@ Kullanıcının terminalinde çevrimdışı v1 sonucu `{"integrity":"ok","reserv
 
 Kullanıcının v2 terminal kanıtı bütünlük ok, 0 rezervasyon, 30 bekleyen, sınır 30, NOT_CHECKED ve live_authorized=false. OSS License Compliance projesinde Gemini 3.5 Flash-Lite için 28 günlük Usage gözlemi 1 istek, 2.547 girdi ve 488 çıktı tokenı, %100 gösterge başarısı. Katman daha önce Free Tier olarak doğrulandı. Bunlar geçmiş gözlemdir. [Protokol 0.4](../06-testing/academic-pilot.md) kesin bakiye beyanı ile ihtiyatlı yerel tahmini ayırır. 316 backend testi geçti. Hazırlık sırasında gerçek istek gönderilmedi.
 
+## 18 Aralık 2026 — İlk gerçek pilot kesintisi
+
+Kullanıcının exploratory-v2 koşusu salt okunur incelendi. [İlk üç rezervasyon](../06-testing/academic-pilot.md#ilk-gerçek-koşu-ve-durma-nedeni) içinde iki B adayı boş iddia listesi nedeniyle reddedildi. Teknik 1/2, kurum 2/2, aday şeması 0/2. EV09-02-C-1 zaman aşımı nedeniyle UNCERTAIN. Yayımlanan açıklama yok. Tanı sırasında yeni gönderim veya gerçek uzlaştırma yapılmadı. 319 backend testi geçti.
+
 ## Sonraki görev
 
-TST-008 ve TST-009 kısmen tamamlandı. Doğru proje, model, Free Tier, tek kullanıcı ve güvenli bütçe teyidiyle akademik auto kipinde oturum başına tek açık onay alınır. Toplam sınır 30’dur. Bağımsız insan puanlaması yoktur. [Yürütüm adımları](../06-testing/academic-pilot.md#terminalde-güvenli-yürütüm) izlenmeli. SUC-001 ve SUC-004–006 açık. Nihai kabul, bağımsız kalite ölçümü ve ADR-003 koşulları korunur. TST-010 ve Aşama 10 başlatılmadı.
+TST-008 ve TST-009 açık. [Uzlaştırma](../06-testing/academic-pilot.md#güvenli-uzlaştırma) öncesinde sağlayıcı kullanım ve ücret kayıtlarını doğrulayın. 3/30 rezervasyon korunur, 27 yer kalır. Belirsiz gözlemi yeniden göndermeyin. v3 istem ve 45 saniye önerisi onay bekliyor. v2 değişmedi. İki bağımsız insan değerlendirmesi yapılmadı. SUC-001, SUC-004–006 ve nihai kabul açık. TST-010 ve Aşama 10 başlatılmadı.
 
 ## Değişiklik geçmişi
 
@@ -511,3 +515,4 @@ TST-008 ve TST-009 kısmen tamamlandı. Doğru proje, model, Free Tier, tek kull
 | 0.2.38 | 2026-12-18 | Çevrimdışı teslim kabulü ve canlı deney öncesi denetim kaydedildi. |
 | 0.2.39 | 2026-12-18 | Kullanıcı ön kontrolü, keşifsel v2 ve koşullu yürütüm kaydedildi. |
 | 0.2.40 | 2026-12-18 | Kullanıcı v2 ve Usage kanıtları, otomatik pilot ve sahte sağlayıcı testleri işlendi. |
+| 0.2.41 | 2026-12-18 | İlk canlı pilot kesintisi ve uzlaştırma engeli kaydedildi. |

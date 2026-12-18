@@ -45,12 +45,13 @@ def in_scope(case, cite):
 
 
 def export(items, folder: Path):
-    from pilot import REFERENCE_PIN, slot_of
+    from pilot import REFERENCE_PIN, slot_of, validation_detail
     folder.mkdir(exist_ok=True)
     refs = frozen("reference", REFERENCE_PIN)
     cases = inputs()
     metrics, forms, mapping = [], [], []
     for item in items:
+        item["validation_detail"] = validation_detail(item)
         if item.get("payload"):
             item["schema"] = item["schema"] and schema_v1(json.dumps(item["payload"]), published=True)
             for claim_no, claim in enumerate(item["payload"]["claims"]):
@@ -93,7 +94,7 @@ def export(items, folder: Path):
                                  ensure_ascii=False), file=stream)
     write(folder / "observations.csv",
           "id arm repeat state technical policy sent started model revision protocol temperature input_bound "
-          "input_tokens output_tokens model_ms elapsed_ms rule_ms error cost_usd candidate_schema schema mode quota_basis", items)
+          "input_tokens output_tokens model_ms elapsed_ms rule_ms error cost_usd candidate_schema schema mode quota_basis finish_reason validation_detail original_state", items)
     write(folder / "metrics.csv", "arm metric numerator denominator percent", metrics)
     write(folder / "reference-review.csv", "id license target integration distribution facts perturbation "
           "technical_label policy_label rationale sources reviewer disagreement", cases.values())

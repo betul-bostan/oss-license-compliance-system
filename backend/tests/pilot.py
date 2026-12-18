@@ -148,6 +148,7 @@ def send_one(db, kb, provider, project, rpd, budget=None):
     upper = len(json.dumps(provider._payload(req), ensure_ascii=False).encode()) + 1024
     slot = slot_of(item)
     record = reserve(db, slot, project, rpd, upper, time(), budget)
+    provider.finish_reason = None
     start = perf_counter()
     try:
         answer = provider.explain(req)
@@ -184,6 +185,7 @@ def send_one(db, kb, provider, project, rpd, budget=None):
     except ProviderError as exc:
         record.update(state="UNCERTAIN", sent=False if exc.not_sent else record["sent"], error=exc.code)
     finally:
+        record["finish_reason"] = provider.finish_reason
         record["elapsed_ms"] = round((perf_counter() - start) * 1000, 3)
     with db:
         updated = db.execute("UPDATE attempts SET result=?,ended=? WHERE slot=? AND ended IS NULL",
@@ -193,20 +195,33 @@ def send_one(db, kb, provider, project, rpd, budget=None):
     return record["state"]
 
 
-def reconcile(db, project):
+def reconcile(db, project, expected_slot=None):
     # Count an interrupted reservation permanently. Never dispatch it again.
     with db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("SELECT slot,result,started FROM attempts WHERE project=? AND "
-                         "json_extract(result,'$.state') IN ('UNCERTAIN','RESERVED')", (project,)).fetchone()
-        if not row or time() - row[2] < 120:
+        rows = db.execute("SELECT slot,result,started,ended,project FROM attempts WHERE "
+                          "json_extract(result,'$.state') IN ('UNCERTAIN','RESERVED')").fetchall()
+        if len(rows) != 1:
+            raise ValueError("NOT_READY")
+        row = rows[0]
+        if (row[4] != project or (expected_slot is not None and row[0] != expected_slot)
+                or time() - max(row[2], row[3] or row[2]) < 120):
             raise ValueError("NOT_READY")
         record = json.loads(row[1])
-        record["state"] = "CLOSED_UNKNOWN"
+        record.update(original_state=record["state"], original_ended=row[3], state="CLOSED_UNKNOWN")
         db.execute("UPDATE attempts SET ended=?,result=? WHERE slot=?", (time(), json.dumps(record), row[0]))
 
 
-def preflight(path, kb):
+def validation_detail(record):
+    # Derive a safe diagnostic for older rows without mutating the evidence.
+    if record.get("error") == "LOCAL_VALIDATION" and record.get("model_candidate"):
+        obj = json.loads(record["model_candidate"])
+        if isinstance(obj, dict) and obj.get("claims") == []:
+            return "EMPTY_CLAIMS"
+    return record.get("validation_detail")
+
+
+def preflight(path, kb, *, inspect=False):
     # Do not create a replacement counter or access credentials during inspection.
     if path.is_symlink():
         raise ValueError("LEDGER_LINK")
@@ -219,14 +234,27 @@ def preflight(path, kb):
     if (len(eligible) != 30 or len({project for _, project, _, _ in rows}) > 1
             or len({slot for slot, *_ in rows}) != len(rows)):
         raise ValueError("LEDGER_MISMATCH")
+    blocked, rejected = [], []
     for slot, _, end, result in rows:
-        if json.loads(result).get("protocol") != SETTINGS["protocol"]:
+        rec = json.loads(result)
+        if rec.get("protocol") != SETTINGS["protocol"] or slot not in eligible:
             raise ValueError("PROTOCOL_MISMATCH")
-        if slot not in eligible or end is None or json.loads(result).get("state") not in (
-                "VALIDATED", "REJECTED", "CLOSED_UNKNOWN"):
+        state = rec.get("state")
+        if state in ("RESERVED", "UNCERTAIN"):
+            blocked.append({"slot": slot, "state": state,
+                            "reason": "PROVIDER_TIMEOUT" if rec.get("error") == "PROVIDER_TIMEOUT"
+                            else "CHECK_RESERVATION"})
+        elif end is None or state not in ("VALIDATED", "REJECTED", "CLOSED_UNKNOWN"):
             raise ValueError("CHECK_RESERVATION")
-    return {"integrity": "ok", "reservations": len(rows), "waiting": len(eligible) - len(rows),
-            "limit": 30, "quota": "NOT_CHECKED", "live_authorized": False}
+        if state == "REJECTED":
+            rejected.append({"slot": slot, "reason": validation_detail(rec) or "REJECTED"})
+    if blocked and not inspect:
+        raise ValueError("CHECK_RESERVATION")
+    report = {"integrity": "ok", "reservations": len(rows), "waiting": len(eligible) - len(rows),
+              "limit": 30, "quota": "NOT_CHECKED", "live_authorized": False}
+    if inspect:
+        report.update(blocked=blocked, rejected=rejected)
+    return report
 
 
 def main():
@@ -236,11 +264,13 @@ def main():
     os.umask(0o077)
     if mode in ("check", "quota"):
         with closing(sqlite3.connect(":memory:")) as memory:
-            state = preflight(LEDGER, reader(memory))
+            state = preflight(LEDGER, reader(memory), inspect=mode == "check")
             if mode == "quota":
                 _, _, rpd = quota_snapshot()
                 state.update(quota="USER_REPORTED", daily_upper_bound=min(rpd, state["waiting"]))
             print(json.dumps(state))
+            if state.get("blocked"):
+                raise SystemExit("Blocked. Verify project usage and cost. Never retry a reserved slot.")
         return
     LEDGER.parent.mkdir(exist_ok=True)
     if LEDGER.is_symlink():
@@ -274,8 +304,13 @@ def main():
                 raise SystemExit("Stopped. Inspect the local ledger and quota before reconciliation.")
         elif mode == "reconcile":
             print("Only after the old process stopped and usage was reconciled.")
-            project, _ = confirm("CLOSE")
-            reconcile(db, project)
+            blocked = preflight(LEDGER, kb, inspect=True)["blocked"]
+            if len(blocked) != 1:
+                raise ValueError("NOT_READY")
+            slot = blocked[0]["slot"]
+            project, _ = confirm(f"CLOSE {slot}")
+            reconcile(db, project, slot)
+            print(slot, "CLOSED_UNKNOWN")
         elif mode == "next":
             if not preflight(LEDGER, kb)["waiting"]:
                 print("DONE")

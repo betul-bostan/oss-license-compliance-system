@@ -195,3 +195,78 @@ def test_invalid_json_recorded_without_publishing(batch):
     assert len(calls) == 1
     assert "INVALID_JSON" in (folder / "observations.csv").read_text()
     assert not (folder / "model-candidates.jsonl").read_text()
+
+
+def test_empty_claims_timeout_and_targeted_recovery(batch, monkeypatch, capsys):
+    """Synthetic replay only. Never open the user's ledger."""
+    run, calls, _, folder = batch
+    labels = iter([("COMPATIBLE", "REVIEW"), ("INCOMPATIBLE", "DENY")])
+
+    def respond(request):
+        body = json.loads(request.content)
+        assert body["generationConfig"]["maxOutputTokens"] == 4096
+        if len(calls) == 3:
+            raise httpx.ReadTimeout("mock")
+        technical, policy = next(labels)
+        return answer(json.dumps(dict(technical=technical, policy=policy, text="iddialar", claims=[])))
+
+    with pytest.raises(SystemExit, match="Stopped"):
+        run("RUN FREE ESTIMATE 1 2547", respond)
+    with (folder / "observations.csv").open() as stream:
+        data = [x for x in csv.DictReader(stream) if x["started"]]
+    assert [(x["technical"], x["policy"]) for x in data[:2]] == [
+        ("COMPATIBLE", "REVIEW"), ("INCOMPATIBLE", "DENY")]
+    assert all(x["finish_reason"] == "STOP" and x["validation_detail"] == "EMPTY_CLAIMS"
+               and x["candidate_schema"] == "False" and x["state"] == "REJECTED" for x in data[:2])
+    assert data[2]["state"] == "UNCERTAIN" and data[2]["finish_reason"] == ""
+    assert data[2]["error"] == "PROVIDER_TIMEOUT"
+    before = pilot.LEDGER.read_bytes()
+    capsys.readouterr()
+    monkeypatch.setattr("sys.argv", ["pilot.py", "check"])
+    with pytest.raises(SystemExit, match="Blocked"):
+        pilot.main()
+    report = json.loads(capsys.readouterr().out)
+    assert report["waiting"] == 27 and report["reservations"] == 3
+    assert report["blocked"] == [dict(slot="EV09-02-C-1", state="UNCERTAIN", reason="PROVIDER_TIMEOUT")]
+    assert len(report["rejected"]) == 2 and "iddialar" not in str(report)
+    assert before == pilot.LEDGER.read_bytes()
+    with closing(sqlite3.connect(pilot.LEDGER)) as db:
+        project, = db.execute("SELECT DISTINCT project FROM attempts").fetchone()
+        with pytest.raises(ValueError, match="NOT_READY"):
+            pilot.reconcile(db, project, "EV09-02-C-1")
+        pilot_batch.sleep(60)
+        pilot_batch.sleep(60)
+        with pytest.raises(ValueError, match="NOT_READY"):
+            pilot.reconcile(db, project, "EV09-01-B-1")
+        pilot.reconcile(db, project, "EV09-02-C-1")
+        row = json.loads(db.execute("SELECT result FROM attempts WHERE slot='EV09-02-C-1'").fetchone()[0])
+        assert row["original_state"] == "UNCERTAIN" and row["state"] == "CLOSED_UNKNOWN"
+        assert row["error"] == "PROVIDER_TIMEOUT" and row["sent"] is None
+    monkeypatch.setattr("sys.argv", ["pilot.py", "auto"])
+    run("RUN FREE EXACT 1 19904 1", valid)
+    assert len(calls) == 4 and calls[-1][0] == "EV09-03-B-1"
+
+
+def test_truncation_is_not_empty_claims(batch):
+    run, calls, _, folder = batch
+
+    def truncated(request):
+        body = answer("{}").json()
+        body["candidates"][0]["finishReason"] = "MAX_TOKENS"
+        return httpx.Response(200, json=body)
+
+    with pytest.raises(SystemExit, match="Stopped"):
+        run("RUN FREE EXACT 1 19904 1", truncated)
+    with (folder / "observations.csv").open() as stream:
+        row, = [x for x in csv.DictReader(stream) if x["started"]]
+    assert row["state"] == "UNCERTAIN" and row["finish_reason"] == "MAX_TOKENS"
+    assert not row["candidate_schema"] and not row["validation_detail"]
+    assert len(calls) == 1
+
+
+def test_legacy_rejection_is_diagnosed_without_regrading():
+    old = {"error": "LOCAL_VALIDATION", "candidate_schema": False,
+           "model_candidate": '{"claims":[],"text":"iddialar"}'}
+    before = old.copy()
+    assert pilot.validation_detail(old) == "EMPTY_CLAIMS"
+    assert old == before
