@@ -132,7 +132,7 @@ def test_offline_full_run_and_blinding(lab, tmp_path, monkeypatch):
             claims = [{"text": s["choices"][0], "sectionIds": [s["sectionId"]]} for s in data["sources"]]
             candidate = {"claims": claims, "text": "\n".join(c["text"] for c in claims)}
         else:
-            candidate = {"technical": "UNKNOWN", "policy": "REVIEW", "text": "Test",
+            candidate = {"technical": "UNKNOWN", "policy": "REVIEW", "abstain": False, "text": "Test",
                          "claims": [{"text": "Test", "sectionIds": ["MIT|unversioned-v3.29.0|permission-notice"]}]}
         return httpx.Response(200, json={"modelVersion": GEMINI_MODEL,
             "usageMetadata": {"promptTokenCount": 650, "candidatesTokenCount": 55},
@@ -213,6 +213,7 @@ def test_missing_counter_cannot_be_recreated_by_cli(tmp_path, monkeypatch):
 
     path = tmp_path / "missing.sqlite3"
     monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr(pilot, "LEGACY", set())
     monkeypatch.setattr(pilot, "authorize", lambda _: ("lab", 1))
     monkeypatch.setattr("sys.argv", ["pilot.py", "next"])
     with pytest.raises(sqlite3.OperationalError):
@@ -245,6 +246,7 @@ def test_quota_dry_run_does_not_authorize_or_charge(tmp_path, monkeypatch, capsy
     initial = path.read_bytes()
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr(pilot, "LEGACY", set())
     monkeypatch.setattr("sys.argv", ["pilot.py", "quota"])
     replies = iter(["FREE", "1 19904 7"])
     monkeypatch.setattr("builtins.input", lambda _: next(replies))
@@ -282,7 +284,7 @@ def test_source_screen_is_case_specific_and_does_not_grant_acceptance(lab, tmp_p
     claim = {"text": "Unverified", "citations": [cite]}
     row.update(schema=True, state="VALIDATED", payload={"text": claim["text"], "claims": [claim, claim]})
     export(rows, tmp_path)
-    with (tmp_path / "metrics.csv").open() as f:
+    with (tmp_path / "metrics-exploratory-v3.csv").open() as f:
         metrics = {r["metric"]: r for r in csv.DictReader(f) if r["arm"] == "B"}
     assert metrics["citation_in_scope"]["numerator"] == "2"
     assert metrics["claim_with_scoped_citation"]["denominator"] == "1"
@@ -317,6 +319,7 @@ def test_exploratory_cli_one_mock_dispatch_without_human_approval(tmp_path, monk
     with closing(sqlite3.connect(path)) as db:
         init(db)
     monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr(pilot, "LEGACY", set())
     monkeypatch.setattr("sys.argv", ["pilot.py", "next"])
     monkeypatch.setattr(pilot.os, "environ", dict(os.environ))
     monkeypatch.setattr("app.infrastructure.provider_configuration.environ", pilot.os.environ)

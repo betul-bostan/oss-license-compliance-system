@@ -18,6 +18,7 @@ def batch(tmp_path, monkeypatch):
     with closing(sqlite3.connect(path)) as db:
         pilot.init(db)
     monkeypatch.setattr(pilot, "LEDGER", path)
+    monkeypatch.setattr(pilot, "LEGACY", set())
     monkeypatch.setattr("sys.argv", ["pilot.py", "auto"])
     for name, value in {"OSS_AI_PROVIDER": "gemini", "OSS_AI_MODEL": pilot.GEMINI_MODEL,
                         "GEMINI_API_KEY": "mock-only", "OSS_AI_BUDGET_MICROS": "0",
@@ -52,7 +53,7 @@ def batch(tmp_path, monkeypatch):
         monkeypatch.setattr(pilot, "PilotGemini", lambda key: PilotGemini(key, transport=httpx.MockTransport(respond)))
         pilot.main()
 
-    return run, calls, prompts, tmp_path / "pilot-export"
+    return run, calls, prompts, tmp_path / "pilot-export-v3"
 
 
 def answer(text, tokens=400):
@@ -66,7 +67,7 @@ def valid(request):
     if "sources" in data:
         claims = [{"text": s["choices"][0], "sectionIds": [s["sectionId"]]} for s in data["sources"]]
         return answer(json.dumps({"text": "\n".join(c["text"] for c in claims), "claims": claims}))
-    return answer(json.dumps({"technical": "UNKNOWN", "policy": "REVIEW", "text": "sample",
+    return answer(json.dumps({"technical": "UNKNOWN", "policy": "REVIEW", "abstain": False, "text": "sample",
                              "claims": [{"text": "sample", "sectionIds": ["MIT|unversioned-v3.29.0|permission-notice"]}]}))
 
 

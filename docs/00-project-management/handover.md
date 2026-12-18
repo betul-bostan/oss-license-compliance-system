@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.41 |
+| Sürüm | 0.2.42 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-18 |
 
@@ -234,9 +234,13 @@ Kullanıcının v2 terminal kanıtı bütünlük ok, 0 rezervasyon, 30 bekleyen,
 
 Kullanıcının exploratory-v2 koşusu salt okunur incelendi. [İlk üç rezervasyon](../06-testing/academic-pilot.md#ilk-gerçek-koşu-ve-durma-nedeni) içinde iki B adayı boş iddia listesi nedeniyle reddedildi. Teknik 1/2, kurum 2/2, aday şeması 0/2. EV09-02-C-1 zaman aşımı nedeniyle UNCERTAIN. Yayımlanan açıklama yok. Tanı sırasında yeni gönderim veya gerçek uzlaştırma yapılmadı. 319 backend testi geçti.
 
+## 18 Aralık 2026 — Keşifsel v3 onayı
+
+Kullanıcı [v3 protokolünü](../06-testing/academic-pilot.md#onaylanan-exploratory-v3-protokolü) onayladı. Akademik süre 45 saniye oldu, B kolu açık çekimserlik kullanıyor. V2 etiketleri ve kayıtları korundu. Üç eski yer ve 27 yeni yer ayrı raporlanıyor. Geçici sayaç ve sahte sağlayıcıyla uzlaştırma ve devam sınandı. 337 backend, 29 frontend testi ve TypeScript kontrolü geçti. Canlı çağrı ve gerçek uzlaştırma yapılmadı.
+
 ## Sonraki görev
 
-TST-008 ve TST-009 açık. [Uzlaştırma](../06-testing/academic-pilot.md#güvenli-uzlaştırma) öncesinde sağlayıcı kullanım ve ücret kayıtlarını doğrulayın. 3/30 rezervasyon korunur, 27 yer kalır. Belirsiz gözlemi yeniden göndermeyin. v3 istem ve 45 saniye önerisi onay bekliyor. v2 değişmedi. İki bağımsız insan değerlendirmesi yapılmadı. SUC-001, SUC-004–006 ve nihai kabul açık. TST-010 ve Aşama 10 başlatılmadı.
+TST-008 ve TST-009 açık. EV09-02-C-1 hâlâ UNCERTAIN. [Uzlaştırma](../06-testing/academic-pilot.md#güvenli-uzlaştırma) yalnız kullanıcı güncel proje, ücretsiz kullanım, ücret ve kota koşullarını teyit ettiğinde yapılabilir. Tahmin kesin bakiye sayılmaz. Yeni açık onaydan sonra ilk v3 yeri EV09-03-B-1. Toplam sınır 30. İnsan puanlaması yok. SUC-001, SUC-004–006 ve nihai kabul açık. TST-010 ve Aşama 10 başlatılmadı.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -295,3 +299,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.39 | 2026-12-18 | Kullanıcı ön kontrolü, keşifsel v2 ve koşullu yürütüm kaydedildi. |
 | 0.2.40 | 2026-12-18 | Kullanıcı v2 ve Usage kanıtları, otomatik pilot ve sahte sağlayıcı testleri işlendi. |
 | 0.2.41 | 2026-12-18 | İlk canlı pilot kesintisi ve uzlaştırma engeli kaydedildi. |
+| 0.2.42 | 2026-12-18 | V3 onayı, ayrı raporlar ve açık rezervasyon kaydedildi. |

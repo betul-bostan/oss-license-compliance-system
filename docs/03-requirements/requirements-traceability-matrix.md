@@ -4,7 +4,7 @@
 |---|---|
 | Doküman kimliği | REQ-008 |
 | Başlık | Gereksinim izlenebilirlik matrisi |
-| Sürüm | 0.23 |
+| Sürüm | 0.24 |
 | Durum | Aktif |
 | Oluşturulma tarihi | 2026-12-15 |
 | Güncellenme tarihi | 2026-12-18 |
@@ -495,6 +495,8 @@ TST-008/009 [otomatik pilot testleri](../../backend/tests/test_pilot_batch.py) A
 
 [İlk canlı pilotta](../06-testing/academic-pilot.md#ilk-gerçek-koşu-ve-durma-nedeni) iki B adayı yerel şemadan geçmedi. C zaman aşımı gözlemi açık rezervasyondur. AC-025 için adaylar 0/2, yayımlanan açıklama paydası boş. AC-031 ve AC-037 açık. [Sahte kurtarma deneyi](../../backend/tests/test_pilot_batch.py) gerçek uzlaştırma kanıtı sayılmadı.
 
+[Keşifsel v3](../06-testing/academic-pilot.md#onaylanan-exploratory-v3-protokolü) için [sahte sağlayıcı testleri](../../backend/tests/test_pilot_v3.py) AC-020–030 kapsamında çekimserliği, karar korumasını ve zaman aşımını sınar. AC-025 için çekimserlik şema başarısı değildir. AC-031 bağımsız kalite ve AC-037 nihai kabul açık. V2 ve v3 etiket başarıları birleştirilmez.
+
 ### İleride doldurulacak alanlar
 
 | Alan | Kaydedileceği aşama | Bu teslimdeki durum |
@@ -562,3 +564,4 @@ Matristeki bağlantılar belge düzeyinde doğrulandı. Tasarım eşleştirmesi 
 | 0.21 | 2026-12-18 | Keşifsel pilot ile bağımsız kabul ayrıldı. | TST-008–009 |
 | 0.22 | 2026-12-18 | Otomatik akademik deney güvenlik kanıtları bağlandı. | TST-008–009 |
 | 0.23 | 2026-12-18 | İlk keşifsel pilot retleri ve zaman aşımı bağlandı. | TST-008–009 |
+| 0.24 | 2026-12-18 | V3 çekimserlik ve sürüm ayrımı testleri bağlandı. | TST-008–009 |

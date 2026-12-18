@@ -17,12 +17,15 @@ from app.domain.spdx_normalization import SENSITIVE
 from app.infrastructure.gemini_provider import GEMINI_MODEL
 from app.infrastructure.provider_configuration import gemini_profile
 from test_explanations import MockProvider
-from pilot_batch import Budget, authorize_batch, run_batch
-from pilot_arms import PilotGemini, decide, evaluate, frozen, inputs, prepare, reader, unique
+from pilot_batch import Budget, authorize_batch, confirm_closure, run_batch
+from pilot_arms import PILOT_TIMEOUT, PilotGemini, decide, evaluate, frozen, inputs, prepare, reader, unique
 
 REFERENCE_PIN = "c3b7aa9eb624ca0670d7792bdac52b8a23afaefbf8b04ab666066061e78ace7f"
 LEDGER = Path(__file__).resolve().parents[1] / ".data/academic-v1.sqlite3"
-SETTINGS = {"model": GEMINI_MODEL, "temperature": 0, "output_limit": 4096, "protocol": "exploratory-v2"}
+SETTINGS = {"model": GEMINI_MODEL, "temperature": 0, "output_limit": 4096, "protocol": "exploratory-v3",
+            "timeout_seconds": PILOT_TIMEOUT}
+PROJECT = sha256(b"OSS License Compliance").hexdigest()
+LEGACY = {"EV09-01-B-1", "EV09-02-B-1", "EV09-02-C-1"}
 
 
 
@@ -51,6 +54,8 @@ def plan(kb):
                         rec["state"] = "SIMULATED_TIMEOUT"
                     else:
                         raise ValueError("EXPECTED_TIMEOUT")
+                if rec["state"] != "WAITING":
+                    rec["protocol"] = "offline"
                 yield rec
 
 
@@ -87,7 +92,7 @@ def authorize(env):
 def confirm(action):
     start = monotonic()
     rpm, tpm, rpd = quota_snapshot()
-    if input(f"Exploratory v2, one action only [{action}]: ") != action or monotonic() - start >= 60:
+    if input(f"Exploratory v3, one action only [{action}]: ") != action or monotonic() - start >= 60:
         raise ValueError("CANCELLED")
     # Only this subprocess, after explicit current confirmation. No reviewer attestation.
     os.environ.update(
@@ -179,7 +184,7 @@ def send_one(db, kb, provider, project, rpd, budget=None):
             if "model_candidate" not in record:
                 raise ValueError("WITHHELD")
             evaluate(answer.candidate, context, row, kb, record)
-            record["state"] = "VALIDATED"
+            record["state"] = "ABSTAINED" if record.get("validation_detail") == "ABSTAINED" else "VALIDATED"
         except (KeyError, TypeError, ValueError, IndexError, ExplanationGate, RuntimeError, RecursionError):
             record.setdefault("error", "LOCAL_VALIDATION")
     except ProviderError as exc:
@@ -195,7 +200,7 @@ def send_one(db, kb, provider, project, rpd, budget=None):
     return record["state"]
 
 
-def reconcile(db, project, expected_slot=None):
+def reconcile(db, project, expected_slot=None, budget=None):
     # Count an interrupted reservation permanently. Never dispatch it again.
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -208,6 +213,10 @@ def reconcile(db, project, expected_slot=None):
                 or time() - max(row[2], row[3] or row[2]) < 120):
             raise ValueError("NOT_READY")
         record = json.loads(row[1])
+        if budget is not None:
+            guard_estimate(db, budget)
+            record.update(closure_basis=budget.basis, closure_snapshot=budget.snapshot,
+                          charged_reservation=True, closed_at=time())
         record.update(original_state=record["state"], original_ended=row[3], state="CLOSED_UNKNOWN")
         db.execute("UPDATE attempts SET ended=?,result=? WHERE slot=?", (time(), json.dumps(record), row[0]))
 
@@ -221,7 +230,7 @@ def validation_detail(record):
     return record.get("validation_detail")
 
 
-def preflight(path, kb, *, inspect=False):
+def preflight(path, kb, *, inspect=False, legacy=frozenset()):
     # Do not create a replacement counter or access credentials during inspection.
     if path.is_symlink():
         raise ValueError("LEDGER_LINK")
@@ -234,17 +243,20 @@ def preflight(path, kb, *, inspect=False):
     if (len(eligible) != 30 or len({project for _, project, _, _ in rows}) > 1
             or len({slot for slot, *_ in rows}) != len(rows)):
         raise ValueError("LEDGER_MISMATCH")
+    if legacy and (not legacy.issubset({r[0] for r in rows}) or any(r[1] != PROJECT for r in rows)):
+        raise ValueError("MISSING_HISTORY")
     blocked, rejected = [], []
     for slot, _, end, result in rows:
         rec = json.loads(result)
-        if rec.get("protocol") != SETTINGS["protocol"] or slot not in eligible:
+        expected = "exploratory-v2" if slot in legacy else SETTINGS["protocol"]
+        if rec.get("protocol") != expected or slot not in eligible:
             raise ValueError("PROTOCOL_MISMATCH")
         state = rec.get("state")
         if state in ("RESERVED", "UNCERTAIN"):
             blocked.append({"slot": slot, "state": state,
                             "reason": "PROVIDER_TIMEOUT" if rec.get("error") == "PROVIDER_TIMEOUT"
                             else "CHECK_RESERVATION"})
-        elif end is None or state not in ("VALIDATED", "REJECTED", "CLOSED_UNKNOWN"):
+        elif end is None or state not in ("VALIDATED", "REJECTED", "ABSTAINED", "CLOSED_UNKNOWN"):
             raise ValueError("CHECK_RESERVATION")
         if state == "REJECTED":
             rejected.append({"slot": slot, "reason": validation_detail(rec) or "REJECTED"})
@@ -257,6 +269,21 @@ def preflight(path, kb, *, inspect=False):
     return report
 
 
+def guard_estimate(db, budget):
+    if budget.basis != "LOCAL_ESTIMATE":
+        return
+    requests, tokens = budget.snapshot
+    recent = [json.loads(r) for r, in db.execute(
+        "SELECT result FROM attempts WHERE started >= ?", (time() - 28 * 86400,))]
+    known = [r for r in recent if r.get("sent") is True]
+    if requests < len(known) or tokens < sum(r.get("input_tokens") or 0 for r in known):
+        raise ValueError("STALE_USAGE")
+    # Also reserve a full input window for each unresolved or written-off attempt.
+    unknown = sum(r["state"] in ("RESERVED", "UNCERTAIN", "CLOSED_UNKNOWN") for r in recent)
+    if 125000 - tokens - unknown * 19904 < 19904:
+        raise ValueError("TOKEN_HEADROOM")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("auto", "quota", "check", "offline", "next", "export", "reconcile"))
@@ -264,7 +291,7 @@ def main():
     os.umask(0o077)
     if mode in ("check", "quota"):
         with closing(sqlite3.connect(":memory:")) as memory:
-            state = preflight(LEDGER, reader(memory), inspect=mode == "check")
+            state = preflight(LEDGER, reader(memory), inspect=mode == "check", legacy=LEGACY)
             if mode == "quota":
                 _, _, rpd = quota_snapshot()
                 state.update(quota="USER_REPORTED", daily_upper_bound=min(rpd, state["waiting"]))
@@ -284,13 +311,14 @@ def main():
         kb = reader(memory)
         if mode == "auto":
             from pilot_report import export
-            status = preflight(LEDGER, kb)
+            status = preflight(LEDGER, kb, legacy=LEGACY)
             if not status["waiting"]:
-                export(list(observations(db, kb)), LEDGER.parent / "pilot-export")
+                export(list(observations(db, kb)), LEDGER.parent / "pilot-export-v3")
                 print("DONE")
                 return
-            project = sha256(b"OSS License Compliance").hexdigest()
+            project = PROJECT
             budget = authorize_batch(status["reservations"])
+            guard_estimate(db, budget)
             provider = PilotGemini(os.environ["GEMINI_API_KEY"].strip())
             def dispatch(left):
                 return send_one(db, kb, provider, project, left, budget)
@@ -298,21 +326,22 @@ def main():
             try:
                 result = run_batch(db, status["reservations"], budget, dispatch)
             finally:
-                export(list(observations(db, kb)), LEDGER.parent / "pilot-export")
+                export(list(observations(db, kb)), LEDGER.parent / "pilot-export-v3")
             print(result)
             if result == "UNCERTAIN":
                 raise SystemExit("Stopped. Inspect the local ledger and quota before reconciliation.")
         elif mode == "reconcile":
-            print("Only after the old process stopped and usage was reconciled.")
-            blocked = preflight(LEDGER, kb, inspect=True)["blocked"]
+            print("Stop the old process. Do not close if billing or the usage snapshot is uncertain.")
+            blocked = preflight(LEDGER, kb, inspect=True, legacy=LEGACY)["blocked"]
             if len(blocked) != 1:
                 raise ValueError("NOT_READY")
             slot = blocked[0]["slot"]
-            project, _ = confirm(f"CLOSE {slot}")
-            reconcile(db, project, slot)
+            reserved = db.execute("SELECT count(*) FROM attempts").fetchone()[0]
+            budget = confirm_closure(slot, reserved)
+            reconcile(db, PROJECT, slot, budget)
             print(slot, "CLOSED_UNKNOWN")
         elif mode == "next":
-            if not preflight(LEDGER, kb)["waiting"]:
+            if not preflight(LEDGER, kb, legacy=LEGACY)["waiting"]:
                 print("DONE")
                 return
             last = db.execute("SELECT max(ended) FROM attempts").fetchone()[0]
@@ -324,7 +353,7 @@ def main():
         else:
             from pilot_report import export
             items = list(plan(kb) if mode == "offline" else observations(db, kb))
-            export(items, LEDGER.parent / ("pilot-" + mode))
+            export(items, LEDGER.parent / ("pilot-" + mode + "-v3"))
 
 
 if __name__ == "__main__":
