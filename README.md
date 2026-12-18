@@ -2,7 +2,7 @@
 
 Yazılım bağımlılıklarının lisanslarını analiz etmeyi ve olası uyumluluk risklerini raporlamayı amaçlayan akademik bir Yazılım Mühendisliği projesidir. Müfredat odağı **OSS Governance**'dır.
 
-> Bu proje hukuki danışmanlık sunmaz. Üretilen lisans bulguları teknik analiz niteliğindedir; kurum politikası değerlendirmesi ayrıca ele alınacaktır.
+> Bu proje hukuki danışmanlık sunmaz. Üretilen lisans bulguları teknik analiz niteliğindedir. Örnek kurum politikası ayrı bir karar üretir.
 
 ## Amaç ve MVP
 
@@ -12,7 +12,7 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 - lisans eşleştirme,
 - raporlama.
 
-Öğretim elemanının 14 Aralık 2026 tarihli beklentisiyle yapay zekâ entegrasyonu akademik teslim kapsamına eklendi. Entegrasyonun görevi, MVP’deki yeri ve teknoloji seçimi araştırma ve yapılabilirlik aşamalarında belirlenecek.
+Öğretim elemanının 14 Aralık 2026 tarihli beklentisiyle yapay zekâ entegrasyonu akademik teslim kapsamına eklendi. Kaynaklı açıklama isteğe bağlıdır. AI sağlayıcısı varsayılan olarak kapalıdır.
 
 ## Akademik teslim çıktıları
 
@@ -20,9 +20,15 @@ Asgari uygulanabilir ürün (MVP) aşağıdaki yetenekleri kapsar:
 - Profesyonel proje dokümantasyonu
 - Kullanılan bütün teknolojilerin çalışma mantığını ve projedeki görevini açıklayan 10–15 dakikalık sunum
 
+## Uygulamayı kullanma
+
+- [Kurulum, güvenli başlangıç ve kayıtlı Gemini örneği](docs/07-deployment/README.md)
+- [Ekran görüntüleriyle Türkçe kullanıcı kılavuzu](docs/08-user-guide/README.md)
+- [Teknik rehber, 13 modül ve sekiz REST işlemi](docs/04-architecture/technical-guide.md)
+
 ## Mevcut aşama
 
-Aşama 05 tasarım taban çizgisi v0.1 belge düzeyinde onaylandı. Aşama 06’da SQLite geçmişi ve raporlar, sürümlü lisans kararları ve Türkçe açıklama akışı yerel sahte sağlayıcıyla doğrulandı. Aşama 06 koşullu geliştirme kabulü aldı. Aşama 07 [kontrol paneli, yükleme, analiz ayrıntıları, AI açıklaması, rapor ve geçmiş](frontend/README.md) için geliştirme ve yerel doğrulama kabul edildi. [Aşama 08 entegrasyonu](docs/06-testing/README.md#aşama-08-grup-3) kabul edildi. [Aşama 09 Grup 1](docs/06-testing/README.md#aşama-09-grup-1) kabul edildi. [Grup 2](docs/06-testing/group-two-evaluation.md) rapor üzerinden kabul edildi. [Grup 3 akademik pilotu](docs/06-testing/academic-pilot.md) çevrimdışı yürütüldü. Canlı deney ayrı onay bekliyor. Nihai kabul açık. Kullanıcının canlı Gemini denemesi doğrulandı. [Kayıtlı açıklama](backend/README.md#gemini-kaydını-web-arayüzünde-kontrol-etme) yeni çağrı yapmadan incelenebilir. ADR-003 koşullu, bağımsız kalite ölçümleri açık. [Tasarım](docs/05-design/system-design-baseline.md), [çalıştırma rehberi](backend/README.md) ve [teslim kaydı](docs/00-project-management/progress-log.md#aşama-08-uygulama-planı).
+Aşama 10 Grup 1 incelemeye hazır. [Aşama 09 test teslimi](docs/06-testing/final-test-evaluation.md) sınırlılıklarıyla kabul edildi. 377 otomatik test geçti. Zorunlu kabul sonucu 29/39, nihai sistem kabulü açık. [ADR-003](docs/adr/ADR-003-ai-and-rag-approach.md) koşullu. Kullanıcının önceki canlı Gemini örneği, [tamamlanamamış keşifsel pilottan](docs/06-testing/academic-pilot.md) ayrıdır.
 
 Alan araştırması çıktıları. [Bütünleşik araştırma raporu](docs/01-domain-research/domain-research-report.md), [kavram sözlüğü](docs/01-domain-research/glossary.md) ve [kaynak dizini](docs/01-domain-research/references.md).
 

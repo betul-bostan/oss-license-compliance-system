@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.44 |
+| Sürüm | 0.2.45 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-19 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 0.1.37 | Aktif | 00 |
+| ROOT-RDM-001 | `README.md` | 0.1.38 | Aktif | 00 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
 | ROOT-CHG-001 | `CHANGELOG.md` | 0.1.37 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.44 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.44 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.45 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.45 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.44 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.45 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -104,7 +104,8 @@
 | TECH-026 | `docs/03-requirements/technology-study/metadata-rag.md` | 0.1 | Öneri | 03 |
 | TECH-027 | `docs/03-requirements/technology-study/ai-output-and-source-validation.md` | 0.1 | Öneri | 03 |
 | TECH-028 | `docs/03-requirements/technology-study/analysis-report-and-history.md` | 0.1 | Öneri | 03 |
-| DIR-ARC-001 | `docs/04-architecture/README.md` | 0.2.0 | Aktif | 05 |
+| DIR-ARC-001 | `docs/04-architecture/README.md` | 0.2.1 | Aktif | 05, 10 |
+| FIN-002 | `docs/04-architecture/technical-guide.md` | 0.1 | İncelemeye hazır | 10 |
 | DIR-DSN-001 | `docs/05-design/README.md` | 0.5.0 | Aktif | 05 |
 | DES-001 | `docs/04-architecture/system-architecture-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-002 | `docs/04-architecture/modular-layered-architecture.md` | 0.1 | İncelemeye hazır | 05 |
@@ -120,7 +121,7 @@
 | TST-001 | `docs/06-testing/group-one-test-plan.md` | 0.1 | Rapor üzerinden kabul edildi | 09 |
 | TST-RPT-002 | `docs/06-testing/group-two-evaluation.md` | 0.1 | Rapor üzerinden kabul edildi | 09 |
 | TST-RPT-003 | `docs/06-testing/academic-pilot.md` | 0.8 | Tamamlanamamış keşifsel pilot · sınırlılıklarla kabul edildi | 09 |
-| TST-RPT-004 | `docs/06-testing/final-test-evaluation.md` | 0.1 | Kullanıcı incelemesine hazır | 09 |
+| TST-RPT-004 | `docs/06-testing/final-test-evaluation.md` | 0.2 | Test teslimi sınırlılıklarla kabul edildi | 09 |
 | DES-010 | `docs/05-design/llm-and-rag-architecture-design.md` | 0.2 | İncelemeye hazır | 05 |
 | DES-011 | `docs/05-design/ai-output-validation-and-security-design.md` | 0.1 | İncelemeye hazır | 05 |
 | DES-012 | `docs/05-design/web-ui-prototype-design.md` | 0.1 | İncelemeye hazır | 05 |
@@ -128,8 +129,8 @@
 | DES-013 | `docs/05-design/system-design-baseline.md` | 0.1 | Belge düzeyinde onaylandı | 05 |
 | UI-GDE-001 | `frontend/README.md` | 0.5 | Aktif | 07–08 |
 | DEV-GDE-001 | `backend/README.md` | 0.8 | Aktif | 06–08 |
-| DIR-DEP-001 | `docs/07-deployment/README.md` | 0.1.0 | Yer tutucu | 08–10 |
-| DIR-USR-001 | `docs/08-user-guide/README.md` | 0.1.0 | Yer tutucu | 10 |
+| DIR-DEP-001 | `docs/07-deployment/README.md` | 1.0 | İncelemeye hazır | 08–10 |
+| DIR-USR-001 | `docs/08-user-guide/README.md` | 1.0 | İncelemeye hazır | 10 |
 | DIR-FIN-001 | `docs/09-final-report/README.md` | 0.1.0 | Yer tutucu | 10 |
 | ADR-IDX-001 | `docs/adr/README.md` | 0.4.1 | Aktif | 03–10 |
 | ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.2 | Onaylandı | 03 |
@@ -147,6 +148,8 @@ TST-001 veri ekleri [pilot girdiler](../06-testing/evaluation-inputs-v1.csv), [a
 TST-RPT-003 ekleri [v2 sonuçları](../06-testing/metrics-exploratory-v2.csv), [v3 dördüncü rezervasyon](../06-testing/metrics-exploratory-v3.csv), [v2 girdi](../06-testing/evaluation-inputs-v2.csv), [v2 referans](../06-testing/evaluation-reference-v2.csv), [Türkçe inceleme formu](../06-testing/reference-review-form.txt), [gözlemler](../06-testing/observations.csv), [ölçümler](../06-testing/metrics.csv), [referans](../06-testing/reference-review.csv), [kör inceleme](../06-testing/blind-review.csv) ve [geçmiş kayıt](../06-testing/historical-review.csv) formlarıdır.
 
 TST-RPT-004 ekleri [kabul](../06-testing/acceptance-status.csv), [sunum ölçümleri](../06-testing/presentation-measures.csv) ve [gecikmeler](../06-testing/latency-percentiles.csv).
+
+FIN-001 için DIR-DEP-001, FIN-003 için DIR-USR-001 güncellendi. [Sekiz ekran görüntüsü](../08-user-guide/screens/) kullanıcı kılavuzunun ekleridir.
 
 ## Değişiklik geçmişi
 
@@ -198,3 +201,4 @@ TST-RPT-004 ekleri [kabul](../06-testing/acceptance-status.csv), [sunum ölçüm
 | 0.2.42 | 2026-12-18 | V3 onayı, ayrı raporlar ve açık rezervasyon kaydedildi. |
 | 0.2.43 | 2026-12-18 | Tamamlanamamış pilot ve dördüncü rezervasyon kaydedildi. |
 | 0.2.44 | 2026-12-19 | TST-010–012 değerlendirmesi ve açık kabul koşulları kaydedildi. |
+| 0.2.45 | 2026-12-19 | Aşama 09 test kabulü ve FIN-001–003 teslimi kaydedildi. |

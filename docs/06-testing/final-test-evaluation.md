@@ -4,14 +4,14 @@
 |---|---|
 | Doküman kimliği | TST-RPT-004 |
 | Başlık | TST-010–TST-012 |
-| Sürüm | 0.1 |
-| Durum | Kullanıcı incelemesine hazır |
+| Sürüm | 0.2 |
+| Durum | Test teslimi sınırlılıklarla kabul edildi |
 | Oluşturulma tarihi | 2026-12-19 |
 | Güncellenme tarihi | 2026-12-19 |
 
 ## Amaç
 
-Test tesliminin kanıt yeterliliğini değerlendirmek. **377 otomatik test geçti. Zorunlu kabul sonucu 29/39.** Aşama kapanışı inceleme bekliyor, nihai sistem kabulü verilmedi.
+Test tesliminin kanıt yeterliliğini değerlendirmek. **377 otomatik test geçti. Zorunlu kabul sonucu 29/39.** Kullanıcı e27cb82 sonuçlarına dayanarak test teslimini açık kriterlerle kabul etti. Nihai sistem kabulü verilmedi.
 
 ## Kapsam
 
@@ -126,11 +126,11 @@ Kabul ve kural dosyalarının SHA-256 değerleri planla eşleşti. Her satır i�
 | TST-009 | Kısmi, sınırlılıkları kabul edildi | Ön ölçümler var, bağımsız insan puanı yok |
 | TST-010 | Değerlendirme tamamlandı, kabul kısmi | 39 satır incelendi, 10 satır geçmedi |
 | TST-011 | Rapor hazır | Ölçümler ve grafik verileri |
-| TST-012 | İncelemede | Aşama kararı kullanıcıda |
+| TST-012 | Kabul edildi | Test ve değerlendirme teslimi |
 
 ## İlgili gereksinimler ve kararlar
 
-[ADR-003](../adr/ADR-003-ai-and-rag-approach.md) koşullu kalır. Geliştirme ve entegrasyon teslimi kabul edildi. Test teslimi yol haritasındaki kanıt ve açık sınırlılık kaydı koşulunu karşılıyor. Aşama kapanışı kullanıcı incelemesinde. Nihai kabul verilmedi.
+[ADR-003](../adr/ADR-003-ai-and-rag-approach.md) koşullu kalır. Geliştirme ve entegrasyon teslimi kabul edildi. Test teslimi yol haritasındaki kanıt ve açık sınırlılık kaydı koşulunu karşılıyor. Kullanıcı Aşama 09 kapanışını açık maddelerle kabul etti. Nihai kabul verilmedi.
 
 ## Doğrulama kriterleri
 
@@ -148,7 +148,7 @@ Kabul ve kural dosyalarının SHA-256 değerleri planla eşleşti. Her satır i�
 
 [Risk kaydı](../03-requirements/risk-register.md) kapsamında RSK-001/007 için 15 kural vakası örneklem dışını garanti etmez. RSK-004/005/006/009 için erişim, maliyet ve kaynak desteği açık. RSK-010/011/012 için günlükler, üretim sınırları ve temiz hedef ortam açık. Sonuçlar hukuki görüş sağlamaz.
 
-Aşama 10 için yalnız girdiler belirlendi. Nihai rapora kabul tablosu ve yöntem sınırlılıkları, kullanıcı kılavuzuna yükleme ve kesinti akışları, teknik belgeye SRS/RTM, ADR ve sürüm kilitleri, sunuma CSV ölçümleri ve örnek kayıt, teslim paketine commit, çalıştırma adımları ve açık riskler aktarılabilir. Aşama başlatılmadı.
+Aşama 10 için yalnız girdiler belirlendi. Nihai rapora kabul tablosu ve yöntem sınırlılıkları, kullanıcı kılavuzuna yükleme ve kesinti akışları, teknik belgeye SRS/RTM, ADR ve sürüm kilitleri, sunuma CSV ölçümleri ve örnek kayıt, teslim paketine commit, çalıştırma adımları ve açık riskler aktarılabilir. Bu liste Aşama 09 teslimindeki hazırlığı gösterir. Sonraki durum [devir belgesindedir](../00-project-management/handover.md).
 
 ## Kaynakça
 
@@ -159,3 +159,4 @@ Yukarıdaki bağlantılar, [kural referansları](../../backend/tests/fixtures/ru
 | Sürüm | Tarih | Değişiklik | Görev |
 |---|---|---|---|
 | 0.1 | 2026-12-19 | Kabul, akademik değerlendirme ve kapanış önerisi. | TST-010–012 |
+| 0.2 | 2026-12-19 | Kullanıcı test teslimini kabul etti. Ölçümler değişmedi. | FIN-001 |

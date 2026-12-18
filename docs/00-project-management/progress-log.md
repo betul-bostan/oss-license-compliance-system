@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.44 |
+| Sürüm | 0.2.45 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-19 |
 
@@ -483,9 +483,21 @@ Kullanıcı TST-007 geliştirme teslimini ve TST-008/009 çalışmalarının tam
 | TST-011 | Yerel ölçümler ile pilot dilimleri ayrıldı. Karşılaştırılabilir çift ve yayın yok. | [Rapor](../06-testing/final-test-evaluation.md) |
 | TST-012 | SUC-002/003/007 karşılandı. SUC-001 sağlanmadı, SUC-004–006 ölçülemedi. ADR-003 koşullu. | [Ölçütler](../06-testing/final-test-evaluation.md#doğrulama-kriterleri) |
 
+## Aşama 09 kabulü ve Aşama 10 Grup 1
+
+19 Aralık 2026 tarihinde kullanıcı [e27cb82 test teslimini](../06-testing/final-test-evaluation.md) açık kriterleriyle kabul etti. Nihai sistem kabulü açık. 348 backend ve 29 frontend testi, %95,14 çekirdek ve %95,28 geniş kapsam, 8/8 REST, 68/68 gereksinim izi, 29/39 kabul (%74,36), 15/15 kural ve 0/14 yanlış ALLOW kaydedildi. Önceki 82 paketli analiz p50 115,139 ms ve p95 265,030 ms. Tekil Türkçe Gemini kaydı dört atıf içeriyor. ADR-003 koşullu, TST-008/009 kısmi. RES-014 tamamlanamadı, bağımsız değerlendirme yok. Dört rezervasyon ve 26 bekleyen yer korundu.
+
+[PLAN-001](PLAN-001-roadmap-baseline.md) ve [yol haritası](roadmap.md) aşama düzeyinde kaldı. Kullanıcının belirlediği uygulama sırası ve gerçekleşen kapsam aşağıdadır.
+
+| Görev | Çıktı | Doğrulama |
+|---|---|---|
+| FIN-001 | [Teslim ve çalıştırma](../07-deployment/README.md) | Temiz kopyada çevrimdışı kurulum, 377/377 regresyon, tip ve derleme geçti. Geçici 8026/5196 portlarında yerel çalışma doğrulandı. |
+| FIN-002 | [Teknik rehber](../04-architecture/technical-guide.md) | Dört katman, 13 modül, sekiz REST işlemi, 12 SQLite tablosu ve karar sınırları uygulamayla karşılaştırıldı. |
+| FIN-003 | [Türkçe kılavuz](../08-user-guide/README.md) | Chrome 159 ile sekiz ekran görüntüsü incelendi. Registry ve sağlayıcı kapalıydı. Kayıtlı açıklama ayrı geçici kopyadan okundu. |
+
 ## Sonraki görev
 
-Aşama 09 kapanışı için kullanıcı incelemesini bekle. Geliştirme teslimi kabul edildi. Nihai sistem kabulü açık. Pilotu sürdürme. Aşama 10 girdileri raporda listelendi, kullanıcı onayı olmadan başlama.
+FIN-001–003 için kullanıcı incelemesini bekle. FIN-004 başlatılmadı. Yeni canlı çağrı veya pilot yürütümü yapma.
 
 ## Değişiklik geçmişi
 
@@ -537,3 +549,4 @@ Aşama 09 kapanışı için kullanıcı incelemesini bekle. Geliştirme teslimi 
 | 0.2.42 | 2026-12-18 | V3 onayı, ayrı raporlar ve açık rezervasyon kaydedildi. |
 | 0.2.43 | 2026-12-18 | Tamamlanamamış pilot ve dördüncü rezervasyon kaydedildi. |
 | 0.2.44 | 2026-12-19 | TST-010–012 değerlendirmesi ve açık kabul koşulları kaydedildi. |
+| 0.2.45 | 2026-12-19 | Aşama 09 test kabulü ve FIN-001–003 teslimi kaydedildi. |

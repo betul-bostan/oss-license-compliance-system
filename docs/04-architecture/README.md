@@ -1,6 +1,6 @@
 # Mimari
 
-Aşama 05 için katmanlı modüler monolitin bağlamı, güven sınırları ve modül sözleşmeleri. Grup 1 belgeleri incelemeye hazır.
+Aşama 05 için katmanlı modüler monolitin bağlamı, güven sınırları ve modül sözleşmeleri. Çalışan sürüm için [FIN-002 teknik rehberine](technical-guide.md) bakın.
 
 | Görev | Belge |
 |---|---|
