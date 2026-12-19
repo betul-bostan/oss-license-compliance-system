@@ -1,6 +1,6 @@
 # Teknik rehber · Dosyadan karara
 
-FIN-002 · 0.1 · 19 Aralık 2026 · İncelemeye hazır
+FIN-002 · 0.1 · 19 Aralık 2026 · Sonuç raporu üzerinden kabul edildi
 
 [Kurulum](../07-deployment/README.md) · [Kullanıcı kılavuzu](../08-user-guide/README.md) · [SRS](../03-requirements/software-requirements-specification.md) · [Tasarım taban çizgisi](../05-design/system-design-baseline.md) · [RTM](../03-requirements/requirements-traceability-matrix.md)
 

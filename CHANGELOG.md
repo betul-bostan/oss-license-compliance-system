@@ -4,6 +4,10 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ## [Unreleased]
 
+### Documentation
+
+- FIN-004–006 kapsamında [Türkçe proje raporu](docs/09-final-report/academic-report.md), [ölçüm görselleri](docs/09-final-report/README.md) ve [İngilizce proje tanıtımı](README.md) hazırlandı. Test kabulü ve bilimsel sınırlılıklar korundu.
+
 ### Fixed
 
 - Bozuk JSON gönderiminden sonra form yeniden etkinleştiğinde odak hatalı dosya alanına dönüyor.

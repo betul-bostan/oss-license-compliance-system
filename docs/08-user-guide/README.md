@@ -1,6 +1,6 @@
 # İlk lisans analiziniz
 
-FIN-003 · DIR-USR-001 · 1.0 · 19 Aralık 2026 · İncelemeye hazır
+FIN-003 · DIR-USR-001 · 1.0 · 19 Aralık 2026 · Sonuç raporu üzerinden kabul edildi
 
 Bir projeyi paylaşmadan önce hangi paketlerin hangi koşullarla geldiğini ve hangi konuların inceleme istediğini bu kılavuzla kontrol edebilirsiniz. İlk denemede uygulamayla birlikte gelen örnek dosyaları kullanın. **API anahtarı gerekmez.**
 

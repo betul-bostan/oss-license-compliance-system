@@ -1,6 +1,6 @@
 # Yerel kurulum ve teslim kontrolü
 
-FIN-001 · DIR-DEP-001 · 1.0 · 19 Aralık 2026 · İncelemeye hazır
+FIN-001 · DIR-DEP-001 · 1.0 · 19 Aralık 2026 · Sonuç raporu üzerinden kabul edildi
 
 [İlk analiz](../08-user-guide/README.md) · [Teknik rehber](../04-architecture/technical-guide.md) · [Test kanıtları](../06-testing/final-test-evaluation.md)
 

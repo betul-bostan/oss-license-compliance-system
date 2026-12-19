@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.45 |
+| Sürüm | 0.2.46 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-19 |
 
@@ -43,7 +43,7 @@ Tam kurallar kök [AGENTS.md](../../AGENTS.md) dosyasındadır. Özetle: doküma
 
 ## Mevcut aşama
 
-**Aşama 09 test teslimi kabul edildi. Aşama 10 Grup 1 incelemede.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
+**Aşama 09 test teslimi kabul edildi. Aşama 10 Grup 1 kabul edildi. Grup 2 incelemede.** Güncel sonuçlar ve beklenen onay belgenin sonundadır.
 
 Aşama 01 sonuç raporu 14 Aralık 2026’da kullanıcı tarafından incelendi ve Aşama 02’ye geçiş uygun bulundu. İnceleme paylaşılan sonuç raporuna dayanır. Gerçekleştirilmeyen Mermaid görsel doğrulamaları doküman ve tasarım doğrulamasına, ayrıştırıcı ve paket/SBOM testleri uygulama ve test çalışmalarına, arama/model ölçümleri ve AI deneyi ilgili yapılabilirlik ve değerlendirme çalışmalarına bırakıldı.
 
@@ -264,9 +264,23 @@ Kullanıcı TST-007 geliştirme teslimini ve TST-008/009 çalışmalarının tam
 | FIN-002 | [Teknik rehber](../04-architecture/technical-guide.md) | Dört katman, 13 modül, sekiz REST işlemi, 12 SQLite tablosu ve karar sınırları uygulamayla karşılaştırıldı. |
 | FIN-003 | [Türkçe kılavuz](../08-user-guide/README.md) | Chrome 159 ile sekiz ekran görüntüsü incelendi. Registry ve sağlayıcı kapalıydı. Kayıtlı açıklama ayrı geçici kopyadan okundu. |
 
+## Aşama 10 Grup 1 kabulü ve Grup 2
+
+19 Aralık 2026 tarihinde kullanıcı f9628b2e4144c4bd69f607a122d257957cb28010 teslimini paylaşılan rapora dayanarak kabul etti. FIN-001 temiz geçici kurulumda 348/348 backend ve 29/29 frontend testi, FIN-002 teknik rehber, FIN-003 Türkçe kılavuz ve sekiz gerçek ekran bu kabulün kapsamındadır. Dört atıflı canlı kayıt yeni istek olmadan görüntülenmişti.
+
+Sabit yol haritasında ayrıntılı görev ayrımı bulunmadığından kullanıcının Grup 2 dağılımı uygulandı.
+
+| Görev | İncelemeye hazır çıktı | Kanıt |
+|---|---|---|
+| FIN-004 | [Akademik rapor](../09-final-report/academic-report.md) | Düzenlenebilir Markdown ve Word, 19 sayfalık PDF, beş boş kapak alanı, 15 kaynak. |
+| FIN-005 | [Ölçümler ve şekil dizini](../09-final-report/README.md) | Dokuz yeni PNG ve iki mevcut uygulama görüntüsü. Veriler TST-006, TST-008–010 ve önceki INT-006 kaydına dayanır. |
+| FIN-006 | [İngilizce README](../../README.md) | Profil başlık düzeni, kurulum ve değerlendirme sınırları. Depoda proje lisans dosyası veya paket lisans beyanı saptanmadı. Lisans seçilmedi. |
+
+Grup 2 dokümantasyon çalışmasıdır. 377 otomatik test önceki koşuya aittir. Nihai kabul 29/39, ADR-003 koşullu ve SUC-004–006 açık. Tamamlanamamış RES-014 pilotunda 4 rezervasyon, 26 bekleyen yer ve sıfır karşılaştırılabilir çift korundu. Bağımsız insan puanlaması ve hibrit üstünlüğü kanıtı yok.
+
 ## Sonraki görev
 
-FIN-001–003 için kullanıcı incelemesini bekle. FIN-004 başlatılmadı. Yeni canlı çağrı veya pilot yürütümü yapma.
+FIN-004–006 incelemesini bekle. FIN-007 ve sunum çalışmaları başlatılmadı. Yeni canlı istek gönderme, pilotu sürdürme.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -329,3 +343,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.43 | 2026-12-18 | Tamamlanamamış pilot ve dördüncü rezervasyon kaydedildi. |
 | 0.2.44 | 2026-12-19 | TST-010–012 değerlendirmesi ve açık kabul koşulları kaydedildi. |
 | 0.2.45 | 2026-12-19 | Aşama 09 test kabulü ve FIN-001–003 teslimi kaydedildi. |
+| 0.2.46 | 2026-12-19 | FIN-001–003 kabulü ve FIN-004–006 teslimi kaydedildi. |
