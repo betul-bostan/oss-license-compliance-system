@@ -6,6 +6,7 @@ Bu dosyada projedeki kayda değer değişiklikler izlenecektir. Sürümleme yakl
 
 ### Documentation
 
+- FIN-007–009 için [sunum](docs/09-final-report/presentation/project.pptx), [konuşma metni](docs/09-final-report/presentation/speaker-script.md), [teknik hazırlık](docs/09-final-report/presentation/technical-preparation.md) ve [demo](docs/09-final-report/presentation/demo.md) eklendi.
 - FIN-004–006 kapsamında [Türkçe proje raporu](docs/09-final-report/academic-report.md), [ölçüm görselleri](docs/09-final-report/README.md) ve [İngilizce proje tanıtımı](README.md) hazırlandı. Test kabulü ve bilimsel sınırlılıklar korundu.
 
 ### Fixed

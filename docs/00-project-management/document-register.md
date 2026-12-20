@@ -3,21 +3,21 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.46 |
+| Sürüm | 0.2.47 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-19 |
+| Güncellenme tarihi | 2026-12-20 |
 
 | Doküman kimliği | Dosya yolu | Sürüm | Durum | İlgili aşama |
 |---|---|---|---|---|
-| ROOT-RDM-001 | `README.md` | 1.0 | İncelemeye hazır | 00, 10 |
+| ROOT-RDM-001 | `README.md` | 1.0 | Kullanıcı kabul etti | 00, 10 |
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
-| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.38 | Aktif | Tümü |
+| ROOT-CHG-001 | `CHANGELOG.md` | 0.1.39 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
 | PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.46 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.46 | Aktif | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.47 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.47 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.46 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.47 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -131,8 +131,13 @@
 | DEV-GDE-001 | `backend/README.md` | 0.8 | Aktif | 06–08 |
 | DIR-DEP-001 | `docs/07-deployment/README.md` | 1.0 | Sonuç raporu üzerinden kabul edildi | 08–10 |
 | DIR-USR-001 | `docs/08-user-guide/README.md` | 1.0 | Sonuç raporu üzerinden kabul edildi | 10 |
-| DIR-FIN-001 | `docs/09-final-report/README.md` | 1.0 | İncelemeye hazır | 10 |
-| FIN-004 | `docs/09-final-report/academic-report.md` | 0.1 | İncelemeye hazır | 10 |
+| DIR-FIN-001 | `docs/09-final-report/README.md` | 1.0 | Kullanıcı kabul etti | 10 |
+| FIN-004 | `docs/09-final-report/academic-report.md` | 0.1 | Kullanıcı kabul etti | 10 |
+| FIN-007 | `docs/09-final-report/presentation/project.pptx` | 1.0 | İncelemeye hazır | 10 |
+| FIN-007-PDF | `docs/09-final-report/presentation/project.pdf` | 1.0 | İncelemeye hazır | 10 |
+| FIN-008 | `docs/09-final-report/presentation/speaker-script.md` | 1.0 | İncelemeye hazır | 10 |
+| FIN-008-TECH | `docs/09-final-report/presentation/technical-preparation.md` | 1.0 | İncelemeye hazır | 10 |
+| FIN-009 | `docs/09-final-report/presentation/demo.md` | 1.0 | İncelemeye hazır | 10 |
 | ADR-IDX-001 | `docs/adr/README.md` | 0.4.1 | Aktif | 03–10 |
 | ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.2 | Onaylandı | 03 |
 | ADR-002 | `docs/adr/ADR-002-software-technology-stack.md` | 0.2 | Onaylandı | 03 |
@@ -206,3 +211,4 @@ FIN-004 ekleri [Word](../09-final-report/academic-report.docx) ve [PDF](../09-fi
 | 0.2.44 | 2026-12-19 | TST-010–012 değerlendirmesi ve açık kabul koşulları kaydedildi. |
 | 0.2.45 | 2026-12-19 | Aşama 09 test kabulü ve FIN-001–003 teslimi kaydedildi. |
 | 0.2.46 | 2026-12-19 | FIN-001–003 kabulü ve FIN-004–006 teslimi kaydedildi. |
+| 0.2.47 | 2026-12-20 | FIN-004–006 kabulü ve FIN-007–009 sunum, teknik hazırlık ve demo teslimleri. |

@@ -3,9 +3,9 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.46 |
+| Sürüm | 0.2.47 |
 | Durum | Aktif |
-| Güncellenme tarihi | 2026-12-19 |
+| Güncellenme tarihi | 2026-12-20 |
 
 ## Projenin tanımı ve amacı
 
@@ -278,9 +278,21 @@ Sabit yol haritasında ayrıntılı görev ayrımı bulunmadığından kullanıc
 
 Grup 2 dokümantasyon çalışmasıdır. 377 otomatik test önceki koşuya aittir. Nihai kabul 29/39, ADR-003 koşullu ve SUC-004–006 açık. Tamamlanamamış RES-014 pilotunda 4 rezervasyon, 26 bekleyen yer ve sıfır karşılaştırılabilir çift korundu. Bağımsız insan puanlaması ve hibrit üstünlüğü kanıtı yok.
 
+## Aşama 10 Grup 3 uygulama planı ve teslimi
+
+20 Aralık 2026 tarihinde kullanıcı FIN-004–006 teslimini (f4879fa) kabul etti. Görev dağılımı mevcut yol haritası kapsamında tutuldu. Aşağıdaki üç teslim incelemeye hazırdır.
+
+| Görev | Çıktı | Kontrol |
+|---|---|---|
+| FIN-007 | [Sunum](../09-final-report/presentation/project.pptx) ve [PDF](../09-final-report/presentation/project.pdf) | 15 slayt, 15 konuşmacı notu, düzenlenebilir grafik, iki gerçek ekran kesiti. LibreOffice üzerinden görsel kontrol. |
+| FIN-008 | [Konuşma metni](../09-final-report/presentation/speaker-script.md) ve [teknik hazırlık](../09-final-report/presentation/technical-preparation.md) | 15 bölüm ve 35 soru. Süre hedefi demo dahil 10–15 dakika. |
+| FIN-009 | [Demo ve yedek akış](../09-final-report/presentation/demo.md) | Geçici SQLite kopyasında kayıtlı rapor 200, yeni analiz 201, 82 bağımlılık. Yeniden başlatma testi 1/1. |
+
+Önceki 377/377 otomatik test ve 29/39 kabul sonucu korundu. Bu grupta tam regresyon ve süreli prova yapılmadı. INT-006 önceki kayıttır. Yeni çağrı yok. RES-014 tamamlanamadı. Dört rezervasyon ve 26 bekleyen gönderim korundu. Bağımsız değerlendirme yok, hibrit üstünlük kanıtlanmadı. SUC-004–006 açık, ADR-003 koşullu.
+
 ## Sonraki görev
 
-FIN-004–006 incelemesini bekle. FIN-007 ve sunum çalışmaları başlatılmadı. Yeni canlı istek gönderme, pilotu sürdürme.
+Grup 3 incelemesini bekle. Kullanıcı onayı olmadan FIN-010 başlatma. Pilotu sürdürme.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -344,3 +356,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.44 | 2026-12-19 | TST-010–012 değerlendirmesi ve açık kabul koşulları kaydedildi. |
 | 0.2.45 | 2026-12-19 | Aşama 09 test kabulü ve FIN-001–003 teslimi kaydedildi. |
 | 0.2.46 | 2026-12-19 | FIN-001–003 kabulü ve FIN-004–006 teslimi kaydedildi. |
+| 0.2.47 | 2026-12-20 | FIN-004–006 kabulü ve FIN-007–009 sunum, teknik hazırlık ve demo teslimleri. |
