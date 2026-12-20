@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-LOG-001 |
-| Sürüm | 0.2.48 |
+| Sürüm | 0.2.49 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-20 |
 
@@ -529,6 +529,10 @@ Grup 2 dokümantasyon çalışmasıdır. 377 otomatik test önceki koşuya aitti
 
 Yeni test koşusu veya canlı AI çağrısı yapılmadı. Mevcut 377/377 otomatik test, 29/39 kabul ve tamamlanamayan pilotun bilimsel sınırları korundu.
 
+## FIN-004 ders raporu biçim revizyonu • 1.1
+
+Öğretim elemanının sağladığı DOCX kopyasıyla [ders raporu](../09-final-report/course-final-report.docx) yeniden düzenlendi. Önceki 19 sayfalık sürümün yerini 17 A4 sayfa aldı. [PDF](../09-final-report/course-final-report.pdf) görsel denetiminde logo dışındaki içerik tek renkli. MoSCoW, REST, doğrulama ve sunum planı tabloları [kontrol listesine](../09-final-report/course-requirements-checklist.md) bağlandı. Kapsamlı rapor, renkli ekran asılları ve test sonuçları korunuyor. Yeni deney veya API çağrısı yapılmadı.
+
 ## Sonraki görev
 
 Ders raporunun kullanıcı incelemesini bekle. FIN-010 kesin kapanışı için onay verilmedi. Pilotu sürdürme.
@@ -587,3 +591,4 @@ Ders raporunun kullanıcı incelemesini bekle. FIN-010 kesin kapanışı için o
 | 0.2.46 | 2026-12-19 | FIN-001–003 kabulü ve FIN-004–006 teslimi kaydedildi. |
 | 0.2.47 | 2026-12-20 | FIN-004–006 kabulü ve FIN-007–009 sunum, teknik hazırlık ve demo teslimleri. |
 | 0.2.48 | 2026-12-20 | FIN-007–009 kabulü ve ayrı ders raporu sürümü kaydedildi. |
+| 0.2.49 | 2026-12-20 | Ders raporu 1.1 öğretim elemanının Word şablonuna uyarlandı. |
