@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-REG-001 |
-| Sürüm | 0.2.49 |
+| Sürüm | 0.2.50 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-20 |
 
@@ -13,11 +13,11 @@
 | ROOT-AGT-001 | `AGENTS.md` | 1.0.0 | Aktif | Tümü |
 | ROOT-CHG-001 | `CHANGELOG.md` | 0.1.39 | Aktif | Tümü |
 | PM-CHR-001 | `docs/00-project-management/project-charter.md` | 0.1.5 | Başlangıç taslağı | 00–03 |
-| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.7 | Aktif taslak | Tümü |
-| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.49 | Aktif | Tümü |
-| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.49 | Aktif | Tümü |
+| PM-RMP-001 | `docs/00-project-management/roadmap.md` | 0.2.8 | Geliştirme kapanışı kayıtlı | Tümü |
+| PM-LOG-001 | `docs/00-project-management/progress-log.md` | 0.2.50 | Aktif | Tümü |
+| PM-HND-001 | `docs/00-project-management/handover.md` | 0.2.50 | Aktif | Tümü |
 | PM-ENV-001 | `docs/00-project-management/environment-report.md` | 1.0.0 | Doğrulandı | 00 |
-| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.49 | Aktif | Tümü |
+| PM-REG-001 | `docs/00-project-management/document-register.md` | 0.2.50 | Aktif | Tümü |
 | RES-PLN-001 | `docs/01-domain-research/research-plan.md` | 0.1.10 | Aktif | 01 |
 | RES-001 | `docs/01-domain-research/open-source-fundamentals.md` | 0.1 | Sonuç raporu incelendi | 01 |
 | RES-002 | `docs/01-domain-research/gnu-fsf-linux.md` | 0.1 | Sonuç raporu incelendi | 01 |
@@ -138,20 +138,21 @@
 | FIN-008 | `docs/09-final-report/presentation/speaker-script.md` | 1.0 | Kullanıcı kabul etti | 10 |
 | FIN-008-TECH | `docs/09-final-report/presentation/technical-preparation.md` | 1.0 | Kullanıcı kabul etti | 10 |
 | FIN-009 | `docs/09-final-report/presentation/demo.md` | 1.0 | Kullanıcı kabul etti | 10 |
-| FIN-004-COURSE-MD | `docs/09-final-report/course-final-report.md` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-DOCX | `docs/09-final-report/course-final-report.docx` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-PDF | `docs/09-final-report/course-final-report.pdf` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-CHECK | `docs/09-final-report/course-requirements-checklist.md` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-UC | `docs/09-final-report/figures/course-use-case.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-COMP | `docs/09-final-report/figures/course-components.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-ER | `docs/09-final-report/figures/course-er.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-LOGO | `docs/09-final-report/figures/course-logo.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-ARCHITECTURE | `docs/09-final-report/figures/course-architecture.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-UML-SEQUENCE | `docs/09-final-report/figures/course-uml-sequence.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-DECISION-RAG | `docs/09-final-report/figures/course-decision-rag.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-UPLOAD | `docs/09-final-report/figures/course-upload.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-RECORDED-EXPLANATION | `docs/09-final-report/figures/course-recorded-explanation.png` | 1.1 | İncelemeye hazır | 10 |
-| FIN-004-COURSE-LATENCY | `docs/09-final-report/figures/course-latency.png` | 1.1 | İncelemeye hazır | 10 |
+| FIN-004-COURSE-MD | `docs/09-final-report/course-final-report.md` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-DOCX | `docs/09-final-report/course-final-report.docx` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-PDF | `docs/09-final-report/course-final-report.pdf` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-CHECK | `docs/09-final-report/course-requirements-checklist.md` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-UC | `docs/09-final-report/figures/course-use-case.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-COMP | `docs/09-final-report/figures/course-components.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-ER | `docs/09-final-report/figures/course-er.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-LOGO | `docs/09-final-report/figures/course-logo.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-ARCHITECTURE | `docs/09-final-report/figures/course-architecture.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-UML-SEQUENCE | `docs/09-final-report/figures/course-uml-sequence.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-DECISION-RAG | `docs/09-final-report/figures/course-decision-rag.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-UPLOAD | `docs/09-final-report/figures/course-upload.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-004-COURSE-RECORDED-EXPLANATION | `docs/09-final-report/figures/course-recorded-explanation.png` | 1.1 | Kullanıcı kabul etti | 10 |
+| FIN-010 | `docs/09-final-report/final-delivery.md` | 1.0 | Kullanıcı incelemesine sunuldu | 10 |
+| FIN-004-COURSE-LATENCY | `docs/09-final-report/figures/course-latency.png` | 1.1 | Kullanıcı kabul etti | 10 |
 | ADR-IDX-001 | `docs/adr/README.md` | 0.4.1 | Aktif | 03–10 |
 | ADR-001 | `docs/adr/ADR-001-manifest-ecosystem.md` | 0.2 | Onaylandı | 03 |
 | ADR-002 | `docs/adr/ADR-002-software-technology-stack.md` | 0.2 | Onaylandı | 03 |
@@ -228,3 +229,4 @@ FIN-004 ekleri [Word](../09-final-report/academic-report.docx) ve [PDF](../09-fi
 | 0.2.47 | 2026-12-20 | FIN-004–006 kabulü ve FIN-007–009 sunum, teknik hazırlık ve demo teslimleri. |
 | 0.2.48 | 2026-12-20 | FIN-007–009 kabulü ve ayrı ders raporu sürümü kaydedildi. |
 | 0.2.49 | 2026-12-20 | Ders raporu 1.1 öğretim elemanının Word şablonuna uyarlandı. |
+| 0.2.50 | 2026-12-20 | FIN-010 geliştirme kapanışı ve nihai teslim rehberi kaydedildi. |

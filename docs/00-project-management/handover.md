@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.49 |
+| Sürüm | 0.2.50 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-20 |
 
@@ -302,9 +302,11 @@ Yeni test koşusu veya canlı AI çağrısı yapılmadı. Mevcut 377/377 otomati
 
 Öğretim elemanının sağladığı DOCX kopyasıyla [ders raporu](../09-final-report/course-final-report.docx) yeniden düzenlendi. Önceki 19 sayfalık sürümün yerini 17 A4 sayfa aldı. [PDF](../09-final-report/course-final-report.pdf) görsel denetiminde logo dışındaki içerik tek renkli. MoSCoW, REST, doğrulama ve sunum planı tabloları [kontrol listesine](../09-final-report/course-requirements-checklist.md) bağlandı. Kapsamlı rapor, renkli ekran asılları ve test sonuçları korunuyor. Yeni deney veya API çağrısı yapılmadı.
 
-## Sonraki görev
+## FIN-010 nihai geliştirme kapanışı
 
-Ders raporunun kullanıcı incelemesini bekle. FIN-010 kesin kapanışı için onay verilmedi. Pilotu sürdürme.
+Kullanıcı, şablona uyarlanan siyah-beyaz 1.1 raporu ve FIN-007–009 teslimlerini kabul etti. Canva sunumunu kullanıcı hazırlıyor. [Kapanış ve teslim rehberi](../09-final-report/final-delivery.md) kullanıcı incelemesinde.
+
+Yeni koşuda 348/348 backend, 29/29 frontend, TypeScript ve üretim derlemesi geçti. Chrome ve geçici SQLite ile 82 bağımlılıklı analiz, rapor, geçmiş ve önceki dört atıflı INT-006 kaydı doğrulandı. Sekiz REST işlemi doğrulandı. Önceki %95,14 çekirdek kapsamı ve 29/39 kabul sonucu geçerliliğini koruyor. Tam kabul açık. Dört pilot rezervasyonu, 26 bekleyen gönderim ve SUC-004–006 sınırları korundu. Yeni canlı çağrı yapılmadı.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -371,3 +373,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.47 | 2026-12-20 | FIN-004–006 kabulü ve FIN-007–009 sunum, teknik hazırlık ve demo teslimleri. |
 | 0.2.48 | 2026-12-20 | FIN-007–009 kabulü ve ayrı ders raporu sürümü kaydedildi. |
 | 0.2.49 | 2026-12-20 | Ders raporu 1.1 öğretim elemanının Word şablonuna uyarlandı. |
+| 0.2.50 | 2026-12-20 | FIN-010 geliştirme kapanışı ve nihai teslim rehberi kaydedildi. |
