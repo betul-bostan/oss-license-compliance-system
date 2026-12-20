@@ -3,7 +3,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman kimliği | PM-HND-001 |
-| Sürüm | 0.2.47 |
+| Sürüm | 0.2.48 |
 | Durum | Aktif |
 | Güncellenme tarihi | 2026-12-20 |
 
@@ -290,9 +290,17 @@ Grup 2 dokümantasyon çalışmasıdır. 377 otomatik test önceki koşuya aitti
 
 Önceki 377/377 otomatik test ve 29/39 kabul sonucu korundu. Bu grupta tam regresyon ve süreli prova yapılmadı. INT-006 önceki kayıttır. Yeni çağrı yok. RES-014 tamamlanamadı. Dört rezervasyon ve 26 bekleyen gönderim korundu. Bağımsız değerlendirme yok, hibrit üstünlük kanıtlanmadı. SUC-004–006 açık, ADR-003 koşullu.
 
+## Grup 3 kabulü ve FIN-004 ders teslim sürümü
+
+20 Aralık 2026 tarihinde kullanıcı FIN-007–009 teslimini (0065321) kabul etti. Canva sunumunu kullanıcı hazırlayacak. Kapsamlı akademik rapor korundu. Yeni geliştirme görevi açılmadı.
+
+[Ders raporu](../09-final-report/course-final-report.md), [Word](../09-final-report/course-final-report.docx), [PDF](../09-final-report/course-final-report.pdf) ve [yönerge kontrol listesi](../09-final-report/course-requirements-checklist.md) incelemeye hazır. Yedi ana bölüm ve 19 A4 sayfa var. Kapakta öğrenci numarası, ders sorumlusu ve teslim tarihi boş. Örneğin yerelde bulunan numarasız kopyası kullanıldı. MoSCoW, kapsam kararlarının geriye dönük yorumudur.
+
+Yeni test koşusu veya canlı AI çağrısı yapılmadı. Mevcut 377/377 otomatik test, 29/39 kabul ve tamamlanamayan pilotun bilimsel sınırları korundu.
+
 ## Sonraki görev
 
-Grup 3 incelemesini bekle. Kullanıcı onayı olmadan FIN-010 başlatma. Pilotu sürdürme.
+Ders raporunun kullanıcı incelemesini bekle. FIN-010 kesin kapanışı için onay verilmedi. Pilotu sürdürme.
 
 ## Yeni sohbet açıldığında okunacak dosyalar
 
@@ -357,3 +365,4 @@ Yeni görevden önce `git status` ve uzak branch durumu kontrol edilmelidir.
 | 0.2.45 | 2026-12-19 | Aşama 09 test kabulü ve FIN-001–003 teslimi kaydedildi. |
 | 0.2.46 | 2026-12-19 | FIN-001–003 kabulü ve FIN-004–006 teslimi kaydedildi. |
 | 0.2.47 | 2026-12-20 | FIN-004–006 kabulü ve FIN-007–009 sunum, teknik hazırlık ve demo teslimleri. |
+| 0.2.48 | 2026-12-20 | FIN-007–009 kabulü ve ayrı ders raporu sürümü kaydedildi. |
